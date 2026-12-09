@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="author" content="Dr. Renae Azziz">
+<title>Week 8 Systems 4 CVR: Set 1 | T4 Weekly Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root {
+  --navy:#14294B; --teal:#1F7A8C; --aqua:#E8F4F6; --yellow:#F5C518; --ink:#16202E; --muted:#4F5D6E; --rule:#C9D6DD;
+  --bg:#FBFCFC; --paper:#FFFFFF; --on:#FFFFFF; --red:#B8392F; --redbg:#FBECEA; --green:#2E7D4F; --greenbg:#E7F3EC;
+  --serif:Caladea, Cambria, Georgia, serif; --sans:"Source Sans 3", "Segoe UI", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --navy:#A9C7E8; --teal:#62B7C8; --aqua:#1A3140; --ink:#E4EAF0; --muted:#A6B4C2; --rule:#33465C;
+    --bg:#0F1826; --paper:#14202F; --on:#0F1826; --red:#F0948A; --redbg:#3A1F1E; --green:#86CDA2; --greenbg:#17301F;
+  }
+}
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; font-family:var(--serif); color:var(--ink); background:var(--bg); font-size:17px; line-height:1.55; overflow-wrap:break-word; }
+header { background:var(--bg); border-bottom:3px solid var(--navy); position:sticky; top:0; z-index:5; }
+.hwrap { max-width:760px; margin:0 auto; padding:10px 16px 9px; }
+.kicker { font-family:var(--sans); font-size:13px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--teal); text-decoration:none; }
+header h1 { font-size:21px; margin:0; color:var(--navy); line-height:1.25; }
+main { max-width:760px; margin:0 auto; padding:18px 16px 32px; }
+section.sheet { background:var(--paper); border:1px solid var(--rule); border-radius:2px; padding:22px 24px; margin-bottom:18px; }
+h2 { color:var(--navy); margin:0 0 12px; font-size:26px; line-height:1.25; }
+h3 { color:var(--navy); margin:22px 0 8px; font-size:19px; padding-bottom:4px; border-bottom:1px solid var(--rule); }
+p { margin:0 0 12px; }
+a { color:var(--teal); font-weight:600; }
+button, .btn { font-family:var(--sans); font-size:16px; font-weight:600; border-radius:3px; border:1px solid var(--navy); background:var(--paper); color:var(--navy); padding:9px 16px; cursor:pointer; line-height:1.3; text-decoration:none; display:inline-block; text-align:center; }
+button.primary { background:var(--navy); color:var(--on); }
+button.teal { background:var(--teal); border-color:var(--teal); color:var(--on); }
+button:disabled { opacity:.4; cursor:default; }
+button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible { outline:3px solid var(--yellow); outline-offset:2px; }
+ol.steps { padding-left:22px; }
+ol.steps li { margin-bottom:8px; }
+.notice { border-left:4px solid var(--yellow); background:var(--aqua); padding:14px 16px; margin:0 0 16px; }
+.notice p:last-child { margin-bottom:0; }
+.agree { font-family:var(--sans); font-size:17px; font-weight:600; display:flex; align-items:center; gap:10px; margin:6px 0 4px; cursor:pointer; }
+.agree input { width:22px; height:22px; margin:0; accent-color:var(--navy); }
+.qhead { display:flex; justify-content:space-between; align-items:baseline; gap:6px 12px; flex-wrap:wrap; margin-bottom:8px; }
+.qnum { color:var(--navy); font-weight:700; font-size:21px; }
+.meta { font-family:var(--sans); color:var(--muted); font-size:14px; }
+.prog { height:8px; background:var(--aqua); border:1px solid var(--rule); overflow:hidden; margin:0 0 14px; }
+.prog i { display:block; height:100%; background:var(--teal); }
+.stem { margin:0 0 16px; padding-top:10px; border-top:1px solid var(--rule); white-space:pre-wrap; }
+.opt { display:flex; align-items:flex-start; gap:12px; width:100%; text-align:left; border:1px solid var(--rule); background:var(--paper); color:var(--ink); border-radius:3px; padding:10px 12px; margin-bottom:8px; font-family:var(--serif); font-weight:400; font-size:inherit; }
+.opt .let { flex:0 0 30px; height:30px; border:1px solid var(--navy); border-radius:50%; color:var(--navy); font-family:var(--sans); font-weight:700; display:flex; align-items:center; justify-content:center; }
+.opt.sel { border-color:var(--navy); background:var(--aqua); box-shadow:inset 3px 0 0 var(--navy); }
+.opt.sel .let { background:var(--navy); color:var(--on); }
+.opt.correct { border-color:var(--green); background:var(--greenbg); }
+.opt.correct .let { background:var(--green); border-color:var(--green); color:var(--on); }
+.opt.wrongpick { border-color:var(--red); background:var(--redbg); }
+.opt.wrongpick .let { background:var(--red); border-color:var(--red); color:var(--on); }
+.opt .txt { padding-top:2px; min-width:0; }
+.navrow { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-top:16px; }
+.grid { display:grid; grid-template-columns:repeat(15, minmax(0, 1fr)); gap:5px; }
+.grid button { padding:6px 0; font-size:14px; font-weight:600; min-width:0; }
+.grid button.cur { outline:3px solid var(--teal); outline-offset:1px; }
+.grid button.r-ok { background:var(--greenbg); border-color:var(--green); color:var(--green); }
+.grid button.r-bad { background:var(--redbg); border-color:var(--red); color:var(--red); }
+.grid button.skip { opacity:.45; }
+.legend { font-family:var(--sans); font-size:14px; color:var(--muted); margin-top:8px; }
+.big { font-size:42px; font-weight:700; color:var(--navy); line-height:1.2; margin-bottom:6px; }
+table { table-layout:fixed; border-collapse:collapse; width:100%; font-size:16px; margin-bottom:10px; }
+th { font-family:var(--sans); font-size:14px; text-transform:uppercase; letter-spacing:.04em; color:var(--navy); text-align:left; padding:6px 8px; border-bottom:2px solid var(--navy); }
+td { border-bottom:1px solid var(--rule); padding:7px 8px; vertical-align:top; }
+td.num, th.num { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+th.c1 { width:70%; } th.c2 { width:30%; }
+tr.low td { background:var(--redbg); }
+tr.low td:first-child { box-shadow:inset 4px 0 0 var(--red); }
+.callout { border:1px solid var(--red); background:var(--redbg); padding:12px 14px; margin:12px 0; }
+.callout b { color:var(--red); }
+.callout.ok { border-color:var(--green); background:var(--greenbg); }
+.callout.ok b { color:var(--green); }
+.callout ul { margin:6px 0 0; padding-left:20px; }
+.why { background:var(--aqua); border-left:4px solid var(--navy); padding:12px 14px; margin-top:12px; }
+.why b { color:var(--navy); }
+.pick { border:1px solid var(--red); border-left-width:4px; padding:12px 14px; margin-top:10px; }
+details.others { margin-top:12px; }
+details.others summary { cursor:pointer; font-family:var(--sans); font-weight:600; color:var(--navy); }
+details.others p { margin:10px 0 0; }
+.pill { display:inline-block; font-family:var(--sans); border:1px solid var(--teal); color:var(--teal); border-radius:2px; padding:1px 8px; font-size:14px; font-weight:600; }
+.links { font-family:var(--sans); font-size:16px; margin:16px 0 0; display:flex; gap:8px 18px; flex-wrap:wrap; }
+.hidden { display:none !important; }
+footer { max-width:760px; margin:0 auto; text-align:center; color:var(--muted); font-size:14px; padding:14px 16px 28px; border-top:1px solid var(--rule); }
+@media (max-width:600px) {
+  body { font-size:16px; }
+  .grid { grid-template-columns:repeat(8, minmax(0, 1fr)); }
+  h2 { font-size:22px; }
+  .big { font-size:34px; }
+  section.sheet { padding:16px 14px; }
+  .navrow button { flex:1 1 40%; }
+  header h1 { font-size:18px; }
+  table { font-size:15px; }
+}
+@media print {
+  header { position:static; }
+  .navrow, .grid, .legend, .prog { display:none !important; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap"><a class="kicker" href="index.html">T4 Weekly Practice</a><h1>Week 8 Systems 4 CVR: Set 1</h1></div>
+</header>
+<main id="app"></main>
+<footer>Question design framework by Dr. R. Azziz, Board Review Strategist, SGU SVM. Study tool only.</footer>
+<script>
+var CFG = {"id":"w8s1","title":"Week 8 Systems 4 CVR: Set 1","other":"week-8-set-2.html","otherLabel":"Try Set 2 for Week 8"};
+var QS = [{"lec":"Arrhythmias Part 1","stem":"A 3-year-old male neutered cat has strained in the litter box without passing urine for 2 days. He is weak, with a heart rate of 110 bpm. The ECG is read as atrial standstill, and serum potassium is 9.2 mmol/L (reference interval 3.5-5.5). Which of the following should be given first?","options":["Atropine","Pacemaker placement","IV lidocaine","Diltiazem","Calcium gluconate"],"correct":4,"why":"A urethral obstruction (\"blocked cats\") is one of the lecture's two examples of elevated K+, along with hypoadrenocorticism. The first rule on the atrial standstill slide is to rule out hyperkalemia, and this cat's K+ is markedly high. The hyperkalemia slide is direct: calcium gluconate FIRST. Its action potential diagram shows high K+ raising the resting potential toward threshold, while high Ca++ raises the threshold and restores the gap.","wrong":{"0":"Anticholinergics can be tried for atrial standstill, which makes this tempting. The slide's first step is to rule out hyperkalemia, and this cat's K+ must be treated with calcium gluconate first.","1":"A pacemaker is the definitive treatment for persistent atrial standstill. Here the standstill has a correctable cause, and the lecture says to rule out hyperkalemia before anything else.","2":"Lidocaine is first line for VPCs and ventricular tachycardia. This is a slow rhythm driven by high K+, not a ventricular tachyarrhythmia.","3":"Diltiazem slows AV conduction to control SVT and atrial fibrillation. Slowing conduction further would worsen this cat's bradycardia."}},{"lec":"Congenital Cardiac Conditions","stem":"A 2-year-old female Cocker Spaniel has exercise intolerance. Her oral mucous membranes are pink, but her vulvar mucous membranes are cyanotic. Echocardiography shows a patent ductus arteriosus with right-to-left flow, right ventricular enlargement, and pulmonary hypertension. Which of the following is the recommended treatment?","options":["Sildenafil","Hydroxyurea","Pimobendan","Atenolol","Spironolactone"],"correct":0,"why":"Differential cyanosis, hypoxemia, and RV enlargement are the slide's signs of a reversed PDA (Eisenmenger's physiology). Rising pulmonary artery pressures reverse the normal left-to-right shunt, and the slide flags Cockers. Pulmonary hypertension drives the reversal, so the slide's treatment is sildenafil. A normal (left-to-right) PDA is instead closed by coils, an Amplatz ductal occluder, or surgical ligation.","wrong":{"1":"Hydroxyurea also treats a cyanotic congenital defect, so it is tempting. It is the slide's option for erythrocytosis in tetralogy of Fallot, not for a reversed PDA.","2":"Pimobendan is listed for cats with a VSD and volume overload and for tricuspid dysplasia. It does not target the pulmonary hypertension that reverses a PDA.","3":"Beta-blockers are the medical management for subaortic stenosis (relaxation, lower afterload, fewer arrhythmias). They are not the slide's treatment for a reversed PDA.","4":"Spironolactone appears in the tricuspid dysplasia treatment list. It does not address pulmonary hypertension."}},{"lec":"Congestive Heart Failure","stem":"A 7-year-old Boxer has had three collapsing episodes in the past month. The owner saw only the end of one and is unsure what happened. You need to decide whether these events are syncope or seizures. Which additional observation would most strongly point to seizures?","options":["Collapse with exertion","Urination while down","Post-ictal dementia","Forelimb rigidity, opisthotonos","Vocalization"],"correct":2,"why":"The syncope slide lists what syncope looks like and what it generally does NOT include, with the note \"Think seizures with these!\" Post-ictal dementia is on the \"generally not seen\" list, along with tonic/clonic motion, facial fits, defecation, aura, and neurologic deficits. Syncope comes from hypoxia, often with exertion or excitement, and the dog recovers without a post-ictal phase. Getting this right steers the workup toward the heart (ECG, Holter, echo) or toward a complete neuro exam.","wrong":{"0":"Collapse during exertion or excitement is a classic syncope trigger on the slide. It points toward a cardiac cause, not a seizure.","1":"Micturition can occur during syncope and is on the slide's syncope list. Only defecation is listed among the findings that suggest seizures.","3":"Stiffening of the forelimbs and opisthotonos can look like a seizure, but the slide lists both as features of syncope.","4":"Vocalization is on the slide's syncope list, so it does not separate syncope from seizures."}},{"lec":"Acquired Cardiac Diseases","stem":"A 6-year-old male English Cocker Spaniel has exercise intolerance and a cough. He has always eaten a WSAVA-compliant commercial diet and has never received chemotherapy. Echocardiography shows dilated chambers with poor myocardial contractility. Which secondary cause should be investigated first?","options":["PDK4 and titin mutations","L-carnitine deficiency","Doxorubicin toxicity","Striatin mutation","Taurine deficiency"],"correct":1,"why":"Poor contractility with dilated chambers is DCM. The secondary DCM slide lists L-carnitine deficiency in Cockers, Goldens, and Newfies, which fits this breed. The other secondary causes are ruled out by the history: no doxorubicin and no boutique diet. When a dietary cause is found, the prognosis slide says change the diet, which increases median survival time.","wrong":{"0":"PDK4 and titin mutations are the slide's primary (genetic) DCM causes in Dobermans, not Cocker Spaniels.","2":"Doxorubicin causes a DCM-like toxic myocardial disease with cumulative dose. This dog has never received chemotherapy.","3":"Striatin is the mutation the slides list for Boxers. Cockers appear only under L-carnitine deficiency.","4":"Taurine deficiency is the historic feline cause, and in dogs the slides link taurine (with question marks) to boutique diets. This dog eats a WSAVA-compliant diet."}},{"lec":"Thoracic Imaging","stem":"A 2-year-old Labrador Retriever is pulled from a swimming pool after nearly drowning and is now tachypneic. Thoracic radiographs show an alveolar pattern with air bronchograms in the caudodorsal lung fields. Which of the following is the most likely cause of the pattern?","options":["Cardiogenic edema","Pneumonia","Pulmonary hemorrhage","Non-cardiogenic edema","Pulmonary thromboembolism"],"correct":3,"why":"An air bronchogram is the hallmark of an alveolar pattern, in which alveolar air is replaced by fluid, exudate, or blood. The lecture's distribution table places non-cardiogenic pulmonary edema in the caudodorsal lungs. Near-drowning is one of the four listed causes, with seizure, electrocution, and upper airway obstruction. Both the history and the distribution therefore point the same way.","wrong":{"0":"Cardiogenic edema also makes an alveolar pattern, but its distribution in the table is variable. Near-drowning is listed as a non-cardiogenic cause.","1":"Pneumonia is the alveolar cause with a ventral distribution in the lecture's table, not caudodorsal.","2":"Hemorrhage follows trauma or coagulopathy and has a variable distribution. Neither fits this history.","4":"Thromboembolism is on the table with a variable distribution. The history names a listed non-cardiogenic edema cause instead."}},{"lec":"Interpreting ECGs","stem":"A 4-year-old Border Collie has a regular rhythm on a lead II recording made at 50 mm/sec. The R-R interval is a constant 15 small boxes. What is the heart rate?","options":["100 bpm","1,000 bpm","200 bpm","40 bpm","20 bpm"],"correct":2,"why":"The rate slide gives 3000 divided by the number of small squares between two R waves at 50 mm/sec. Here 3000 / 15 = 200 bpm. As a check, 15 small boxes are 3 large boxes, and 600 / 3 = 200. Each small box is 0.02 seconds at 50 mm/sec, so each beat takes 0.3 seconds. This is above the adult canine range of 70-160 bpm on the measurement table.","wrong":{"0":"1500 divided by the small squares is the formula for 25 mm/sec paper. This strip ran at 50 mm/sec.","1":"15 small boxes are 3 large boxes, and 3000 / 3 mixes the small-box numerator with a large-box count. With large boxes the formula is 600 / 3, which also gives 200.","3":"600 divided by the count applies to large squares at 50 mm/sec, not small squares.","4":"300 divided by the count applies to large squares at 25 mm/sec. Both the box size and the paper speed are wrong."}},{"lec":"CBL","stem":"A 12-year-old male neutered domestic longhair cat is presented for open-mouth breathing that began this morning. His breaths are short and shallow, his heart rate is 210 bpm, and no lung sounds are heard on either side. He has been placed on oxygen and given butorphanol. Which procedure is indicated now?","options":["Thoracocentesis","Thoracic radiographs","Echocardiography","NT-proBNP test","Tracheal wash"],"correct":0,"why":"Short and shallow breathing is the restrictive breathing pattern, and the feline respiratory distress slide says \"Short and shallow? thoracocentesis.\" The CBL cat with absent lung sounds was stabilized with oxygen, butorphanol, and thoracocentesis, which removed 200 mL of fluid. Pleural effusion is more common in cats and can come from left- or right-sided backward heart failure. Draining it relieves the distress before any further diagnostics.","wrong":{"1":"Radiographs are on the feline respiratory distress slide only \"IF possible.\" This cat is unstable, and her breathing pattern already points to pleural fluid.","2":"Echocardiography is how cardiomyopathy is diagnosed, but it can wait until he is stable. The slide's step for short, shallow breathing is thoracocentesis.","3":"An elevated NT-proBNP supports heart disease, but the slide urges caution with it, and the result would not relieve the distress.","4":"A tracheal wash was used in the CBL horse to look for infection and hemorrhage. It does not treat pleural effusion."}},{"lec":"Acquired Cardiac Diseases","stem":"A 9-year-old male neutered Ragdoll is rechecked 2 months after treatment for an aortic thromboembolism in a hind limb. He has never shown signs of congestive heart failure. Echocardiography shows an HCM phenotype with moderate left atrial enlargement. Which consensus stage applies?","options":["Stage B2","Stage B1","Stage D","Stage A","Stage C"],"correct":4,"why":"In the feline consensus staging table, stage C is \"current or previous CHF or ATE.\" A past ATE moves the cat to stage C even though he has never had CHF. Stage C cats get a recheck in 3-10 days and then every 2-4 months. Ragdolls are a genetic HCM breed (R820W), and ATE is a listed sequela of HCM.","wrong":{"0":"B2 is subclinical with moderate to severe atrial enlargement, which matches his echo. A previous ATE, however, places him in stage C.","1":"B1 is subclinical with only mild atrial enlargement. This cat has moderate enlargement and a past ATE.","2":"Stage D is CHF refractory to treatment. This cat has never had CHF.","3":"Stage A is a predisposed cat with no disease. This cat has an HCM phenotype on echo."}},{"lec":"Arrhythmias Part 1","stem":"A 9-year-old Great Dane is in the ICU the day after surgery for gastric dilatation-volvulus. He is bright, with pink mucous membranes and strong pulses. The ECG shows ventricular complexes at 120 bpm, close to his underlying sinus rate of 115 bpm. Which plan is most appropriate for this rhythm?","options":["IV lidocaine bolus","Monitoring only","IV procainamide","DC cardioversion","Mexiletine with sotalol"],"correct":1,"why":"Ventricular beats at a rate similar to the sinus rate, after GDV, describe an accelerated idioventricular rhythm (AIVR). The AIVR slide notes it is common after GDV and needs no specific treatment unless it becomes rapid. This dog is stable, with strong pulses, so the plan is to monitor. Treatment would follow the lecture's VPC generalities only if he became compromised or the rate climbed.","wrong":{"0":"IV lidocaine is the emergent first-line drug for ventricular tachycardia. AIVR is not rapid, so the slide gives no specific treatment.","2":"IV procainamide is another emergent VT drug. It is not needed for a slow, well-tolerated AIVR.","3":"DC cardioversion is on the VT therapy slide for refractory tachycardia. AIVR runs at about the sinus rate.","4":"Mexiletine plus sotalol is the slide's example of chronic VT combination therapy. This dog has neither VT nor a need for long-term drugs."}},{"lec":"Congestive Heart Failure","stem":"A 5-year-old Labrador Retriever with a new murmur has a right lateral thoracic radiograph. Counted from the cranial edge of T4, the cardiac long axis spans 6.1 vertebrae and the short axis spans 5.4 vertebrae. Which interpretation is correct?","options":["11.5, within normal","6.1, within normal","0.7, within normal","11.5, above normal","32.9, above normal"],"correct":3,"why":"The vertebral heart score slide gives VHS = L + S, each measured with calipers and transferred to the vertebrae from the cranial edge of T4. Here 6.1 + 5.4 = 11.5. The slide's normal range for dogs is 8.7-10.7, so this heart is enlarged. VHS is a standardized, quantitative estimate of heart size that accounts for body size.","wrong":{"0":"The sum is right, but 11.5 is above the slide's normal range of 8.7-10.7.","1":"6.1 is only the long axis. VHS adds the short axis to it.","2":"0.7 is the difference between the axes. The slide sums them.","4":"32.9 is the product of the axes. VHS is L + S, not L x S."}},{"lec":"Congenital Cardiac Conditions","stem":"A 1-year-old male Keeshond has exertional weakness, and his mucous membranes are cyanotic at rest. PCV is 72% (reference interval 37-55%). Echocardiography confirms tetralogy of Fallot with severe pulmonic stenosis, and the owner declines surgery. Which procedure directly addresses the hyperviscosity?","options":["Balloon valvuloplasty","Sildenafil therapy","Furosemide diuresis","Subclavian artery anastomosis","Periodic phlebotomy"],"correct":4,"why":"Keeshonds are a listed TOF breed. Chronic hypoxia causes an absolute polycythemia and hyperviscosity syndrome, which this PCV shows. The TOF treatment slide lists medical CHF management, periodic phlebotomy, and hydroxyurea. Phlebotomy lowers the red cell mass directly, and the prognosis depends on the severity of the pulmonic stenosis and erythrocytosis.","wrong":{"0":"Balloon valvuloplasty is the slide's repair for isolated pulmonic stenosis. It does not reduce red cell mass.","1":"Sildenafil treats the pulmonary hypertension of a reversed PDA, not erythrocytosis.","2":"Furosemide is part of medical CHF therapy, but it does not lower PCV or hyperviscosity.","3":"A subclavian-to-pulmonary artery window is a TOF surgical option, and the owner has declined surgery."}},{"lec":"Interpreting ECGs","stem":"A 4-year-old, 32-kg Boxer has a lead II ECG recorded at 50 mm/sec. The R wave is 3.6 mV and the QRS duration is 0.05 seconds. P waves are 0.03 seconds and 0.2 mV, and there are no deep S waves. Which interpretation is best supported?","options":["Left ventricular enlargement","Left bundle branch block","Right ventricular enlargement","Left atrial enlargement","Right bundle branch block"],"correct":0,"why":"For a dog over 20 kg, the measurement table sets the lead II R-wave amplitude below 3.0 mV, so 3.6 mV is increased. The \"quick and dirty\" slide links increased R amplitude to left ventricular enlargement and increased R duration to left bundle branch block. This QRS is 0.05 seconds, under the 0.06 limit for dogs over 20 kg, so the duration is normal. Tall R waves are also on the DCM clinical signs list.","wrong":{"1":"LBBB is the R-wave abnormality of increased duration. This QRS is 0.05 seconds, which is normal for a dog over 20 kg.","2":"RV enlargement shows as increased S-wave amplitude, and this tracing has no deep S waves.","3":"Atrial enlargement shows as a P wave of increased amplitude or duration. These P waves are normal (under 0.04 seconds and 0.4 mV).","4":"RBBB is the S-wave abnormality of increased duration. There are no deep or wide S waves here."}},{"lec":"Acquired Cardiac Diseases","stem":"A 5-year-old male Labrador Retriever has fever, lameness in several joints, and a new heart murmur. Echocardiography shows a vegetative lesion on the mitral valve. Three sets of blood cultures are negative. Which organism should be pursued?","options":["Streptococcus","Staphylococcus","Bartonella","Escherichia coli","Erysipelothrix"],"correct":2,"why":"Fever, polyarthritis, and a newly diagnosed murmur in a young large-breed dog fit bacterial endocarditis, and the aortic and mitral valves are most often affected in small animals. The infective agents slide lists Strep, Staph, and E. coli, then singles out \"Bartonella esp if culture negative.\" Treatment is IV antibiotics for at least the first week, culture-based or combination, for at least 6-8 weeks in total. Bartonella also appears on the myocarditis slide as a bacterial cause.","wrong":{"0":"Streptococcus is a listed cause of endocarditis, but the slide singles out Bartonella when cultures are negative.","1":"Staphylococcus is on the same list, and the negative cultures point away from it.","3":"E. coli is a listed agent, but the slide ties culture-negative endocarditis to Bartonella.","4":"Erysipelothrix causes endocarditis in pigs after diamond skin disease. It is not the small-animal culture-negative agent."}},{"lec":"Thoracic Imaging","stem":"A 4-year-old female spayed domestic shorthair cat has chronic intermittent coughing and wheezes. Radiographs show increased ring shadows and tram lines, a flattened diaphragm on the lateral view, and a collapsed lung lobe. Which lobe is most often affected in this condition?","options":["Left cranial lobe, caudal part","Right middle lobe","Right cranial lobe","Accessory lobe","Right caudal lobe"],"correct":1,"why":"Ring shadows (donuts) and tram lines are the bronchial pattern, and a flattened diaphragm reflects pulmonary hyperinflation from air trapping, both features of feline asthma. The asthma slide states that lobar collapse follows chronic bronchial obstruction and that the right middle lobe is affected most often. Allergic airway disease is listed as the common cause of a bronchial pattern.","wrong":{"0":"The caudal part of the left cranial lobe can collapse too, but the slide names the right middle lobe as most often affected.","2":"The right cranial lobe is not the lobe the asthma slide singles out. It names the right middle lobe.","3":"The accessory lobe is not the lobe named on the asthma slide.","4":"The right caudal lobe is not the lobe the slide names for lobar collapse in feline asthma."}},{"lec":"CBL","stem":"A 10-year-old Cavalier King Charles Spaniel with myxomatous mitral valve disease is panting in the exam room. The first Doppler reading is 190 mmHg. You need to decide whether she is truly hypertensive. Which approach should determine her blood pressure?","options":["Doppler mean arterial pressure","Highest single reading","Retinal exam alone","Average of several readings","First reading only"],"correct":3,"why":"In the CBL workups, blood pressure was reported as the average of several readings: five measurements averaging about 175 mmHg in the MMVD dog, and multiple measurements of about 150 mmHg in the DCM dog. Averaging limits the effect of a single stressed reading. The CHF lecture adds that Doppler evaluates systolic pressure, and that a high BP threatens the kidneys, eyes, brain, and heart.","wrong":{"0":"Doppler measures systolic pressure, as the CHF lecture states. It does not give a mean arterial pressure.","1":"Taking the highest value would overstate her pressure. The CBL cases used an average of several readings.","2":"A retinal exam looks for target-organ damage (retinopathy). It does not measure blood pressure.","4":"One reading in a panting dog is what averaging is meant to correct. The CBL cases used several readings."}}];
+var LET = ["A", "B", "C", "D", "E"];
+var N = QS.length;
+
+function pctOf(right, n) { return n ? Math.round(100 * right / n) : 0; }
+function band(p) { return p < 50 ? "under-50" : (p < 70 ? "50-69" : (p < 85 ? "70-84" : "85-up")); }
+function gc(name) { try { if (window.goatcounter && window.goatcounter.count) { window.goatcounter.count({ path: name, title: name, event: true }); } } catch (e) {} }
+function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function toTop() { try { window.scrollTo(0, 0); } catch (e) {} }
+function blank() { var a = []; for (var i = 0; i < N; i++) a.push(null); return a; }
+function allIdx() { var a = []; for (var i = 0; i < N; i++) a.push(i); return a; }
+
+// first: first-try answer per question for this attempt; answers: latest answer (retries update it)
+// round: question indices in the current pass; fired: GoatCounter events already sent this attempt
+function freshAttempt() { return { first: blank(), answers: blank(), round: allIdx(), retry: false, cur: 0, sel: null, done: false, fired: {}, roundDone: {} }; }
+var S = freshAttempt();
+S.screen = "disclaimer";
+var KEY = "t4-weekly-" + CFG.id;
+function store(val) { try { window.localStorage.setItem(KEY, JSON.stringify(val)); } catch (e) {} }
+function loadSaved() { try { var v = window.localStorage.getItem(KEY); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+function save() { store({ first: S.first, answers: S.answers, round: S.round, retry: S.retry, cur: S.cur, done: S.done, fired: S.fired, roundDone: S.roundDone || {} }); }
+function validSaved(v) { return v && v.first && v.first.length === N && v.answers && v.answers.length === N && v.round && v.round.length && v.fired; }
+function fire(ev) { if (S.fired[ev]) return; S.fired[ev] = true; gc(CFG.id + "-" + ev); }
+
+function roundAnswered() { return S.round.filter(function (i) { return isCheckedInRound(i); }).length; }
+function isCheckedInRound(i) { return S.retry ? !!(S.roundDone && S.roundDone[i]) : S.first[i] !== null; }
+function shownAnswer(i) { return S.retry && S.round.indexOf(i) >= 0 && !(S.roundDone && S.roundDone[i]) ? null : S.answers[i]; }
+
+function score() {
+  var R = { right: 0, now: 0, byLec: {}, order: [] };
+  QS.forEach(function (q, i) {
+    var ok = S.first[i] === q.correct;
+    if (ok) R.right++;
+    if (S.answers[i] === q.correct) R.now++;
+    if (!R.byLec[q.lec]) { R.byLec[q.lec] = { right: 0, n: 0 }; R.order.push(q.lec); }
+    R.byLec[q.lec].n++; if (ok) R.byLec[q.lec].right++;
+  });
+  R.pct = pctOf(R.right, N);
+  R.review = R.order.filter(function (l) { return R.byLec[l].right < R.byLec[l].n; });
+  return R;
+}
+function stillMissed() { var m = []; QS.forEach(function (q, i) { if (S.answers[i] !== q.correct) m.push(i); }); return m; }
+
+var app = document.getElementById("app");
+
+function disclaimerScreen() {
+  app.innerHTML = '<section class="sheet"><h2>Before you start</h2><div class="notice">' +
+    '<p>This practice set is a resource to help you pinpoint where to spend more time fixing knowledge gaps.</p>' +
+    '<p>The questions are AI generated and based on the lecture slides. Faculty are the experts. They likely shared more context in lecture that is not on the slides.</p>' +
+    '<p><b>Best practice:</b> review your class notes and talk with faculty about any topic you are unsure about.</p>' +
+    '<p>Think of this resource as a tool to help you decide how to spend your study time. Do not make this resource, or any AI resource, the only tool you use to prepare for your final exam.</p>' +
+    '<p><b>Your privacy:</b> your answers and scores are not collected, saved by us, or shared. They stay in this browser on your device. The site only counts visits anonymously, with no names or personal information.</p></div>' +
+    '<label class="agree"><input type="checkbox" id="agree"> I understand</label>' +
+    '<div class="navrow"><span></span><button class="primary" type="button" id="cont" disabled>Continue</button></div></section>';
+  var a = document.getElementById("agree"), c = document.getElementById("cont");
+  a.onchange = function () { c.disabled = !a.checked; };
+  c.onclick = function () {
+    if (!a.checked) return;
+    gc(CFG.id + "-disclaimer-ok");
+    var v = loadSaved();
+    if (validSaved(v) && (v.done || v.first.some(function (x) { return x !== null; }))) { S.screen = "resume"; S.saved = v; }
+    else beginAttempt();
+    render(); toTop();
+  };
+}
+
+function resumeScreen() {
+  var v = S.saved, n = v.first.filter(function (x) { return x !== null; }).length;
+  app.innerHTML = '<section class="sheet"><h2>' + esc(CFG.title) + '</h2>' +
+    '<p>' + (v.done ? "You finished this set on this device before." : "You have checked " + n + " of " + N + " questions in this set on this device.") + '</p>' +
+    '<div class="navrow"><button type="button" id="fresh">Start over</button><button class="primary" type="button" id="resume">' + (v.done ? "See your results" : "Resume where you left off") + '</button></div></section>';
+  document.getElementById("fresh").onclick = function () { beginAttempt(); render(); toTop(); };
+  document.getElementById("resume").onclick = function () {
+    S.first = v.first; S.answers = v.answers; S.round = v.round; S.retry = !!v.retry; S.cur = v.cur || 0; S.done = !!v.done; S.fired = v.fired; S.sel = null;
+    S.roundDone = {};
+    if (S.retry) S.round.forEach(function (i) { if (S.answers[i] !== null && v.roundDone && v.roundDone[i]) S.roundDone[i] = true; });
+    S.screen = S.done && !S.retry ? "results" : "quiz";
+    if (S.screen === "quiz") fire("start");
+    render(); toTop();
+  };
+}
+
+function beginAttempt() {
+  S = freshAttempt(); S.screen = "quiz";
+  fire("start"); save();
+}
+
+function gridHtml() {
+  var h = '<div class="grid">';
+  QS.forEach(function (q, i) {
+    var c = [], a = shownAnswer(i), out = S.retry && S.round.indexOf(i) < 0;
+    if (a !== null) c.push(a === q.correct ? "r-ok" : "r-bad");
+    if (out) c.push("skip");
+    if (S.screen === "quiz" && i === S.cur) c.push("cur");
+    var st = a === null ? "not answered" : (a === q.correct ? "correct" : "missed");
+    h += '<button type="button" class="' + c.join(" ") + '" data-go="' + i + '" aria-label="Question ' + (i + 1) + ', ' + st + '">' + (i + 1) + '</button>';
+  });
+  return h + '</div>';
+}
+function bindGrid() { Array.prototype.forEach.call(document.querySelectorAll("[data-go]"), function (b) { b.onclick = function () { S.cur = +b.getAttribute("data-go"); S.sel = null; S.screen = "quiz"; save(); render(); toTop(); }; }); }
+
+function nextUnanswered() { for (var k = 0; k < S.round.length; k++) { if (!isCheckedInRound(S.round[k])) return S.round[k]; } return -1; }
+
+function quizScreen() {
+  var i = S.cur, q = QS[i], a = shownAnswer(i), done = a !== null, inRound = S.round.indexOf(i) >= 0;
+  var cnt = roundAnswered(), tot = S.round.length;
+  var h = '<section class="sheet"><div class="qhead"><span class="qnum">Question ' + (i + 1) + ' of ' + N + '</span><span class="meta">' + (S.retry ? "Retry round: " : "") + cnt + ' of ' + tot + ' checked</span></div>' +
+    '<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="' + tot + '" aria-valuenow="' + cnt + '"><i style="width:' + pctOf(cnt, tot) + '%"></i></div>' +
+    '<p class="stem">' + esc(q.stem) + '</p>';
+  if (!done && !inRound) {
+    h += '<p class="meta">This question is not part of the retry round.</p>';
+  }
+  if (!done) {
+    q.options.forEach(function (o, j) { h += '<button type="button" class="opt' + (S.sel === j ? " sel" : "") + '" data-opt="' + j + '" aria-pressed="' + (S.sel === j) + '"' + (inRound ? "" : " disabled") + '><span class="let">' + LET[j] + '</span><span class="txt">' + esc(o) + '</span></button>'; });
+  } else {
+    q.options.forEach(function (o, j) {
+      var c = j === q.correct ? " correct" : (j === a ? " wrongpick" : "");
+      var tag = j === q.correct ? " (correct answer)" : (j === a ? " (your answer)" : "");
+      h += '<div class="opt' + c + '"><span class="let">' + LET[j] + '</span><span class="txt">' + esc(o) + '<b>' + tag + '</b></span></div>';
+    });
+    var ok = a === q.correct;
+    h += '<div class="callout' + (ok ? " ok" : "") + '" id="verdict"><b>' + (ok ? "Correct." : "Not quite. The answer is " + LET[q.correct] + ".") + '</b></div>' +
+      '<p><span class="meta">Lecture:</span> <span class="pill" id="lec">' + esc(q.lec) + '</span></p>' +
+      '<div class="why"><b>Why ' + LET[q.correct] + '. ' + esc(q.options[q.correct]) + ' is correct:</b> ' + esc(q.why) + '</div>';
+    if (!ok) h += '<div class="pick"><b>Why your answer, ' + LET[a] + '. ' + esc(q.options[a]) + ', misses:</b> ' + esc(q.wrong[a]) + '</div>';
+    h += '<details class="others" id="others"><summary>Why the other options miss</summary>';
+    q.options.forEach(function (o, j) { if (j !== q.correct) h += '<p><b>' + LET[j] + '. ' + esc(o) + ':</b> ' + esc(q.wrong[j]) + '</p>'; });
+    h += '</details>';
+  }
+  var nu = nextUnanswered(), pos = S.round.indexOf(i);
+  h += '<div class="navrow"><span></span>';
+  if (!done && inRound) h += '<button type="button" class="primary" id="check"' + (S.sel === null ? " disabled" : "") + '>Check answer</button>';
+  else if (nu < 0) h += '<button type="button" class="teal" id="finish">See results</button>';
+  else h += '<button type="button" class="primary" id="next">Next question</button>';
+  h += '</div></section>' +
+    '<section class="sheet"><h3 style="margin-top:0">Question navigator</h3>' + gridHtml() +
+    '<div class="legend">Green = correct, red = missed. Select a number to go to that question.</div></section>';
+  app.innerHTML = h;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-opt]"), function (b) { b.onclick = function () { S.sel = +b.getAttribute("data-opt"); render(); }; });
+  var ck = document.getElementById("check");
+  if (ck) ck.onclick = function () {
+    if (S.sel === null) return;
+    S.answers[i] = S.sel;
+    if (!S.retry) S.first[i] = S.sel; else S.roundDone[i] = true;
+    S.sel = null; save(); render();
+  };
+  var nx = document.getElementById("next");
+  if (nx) nx.onclick = function () {
+    var target = -1;
+    for (var k = pos + 1; k < S.round.length; k++) { if (!isCheckedInRound(S.round[k])) { target = S.round[k]; break; } }
+    if (target < 0) target = nu;
+    S.cur = target; S.sel = null; save(); render(); toTop();
+  };
+  var fn = document.getElementById("finish");
+  if (fn) fn.onclick = finish;
+  bindGrid();
+}
+
+function finish() {
+  S.done = true; S.screen = "results"; S.sel = null;
+  if (!S.fired.complete) { var R = score(); fire("complete"); fire("score-" + band(R.pct)); }
+  if (S.retry) S.lastRetry = { right: S.round.filter(function (i) { return S.answers[i] === QS[i].correct; }).length, n: S.round.length };
+  S.retry = false; S.round = allIdx(); S.roundDone = {};
+  save(); render(); toTop();
+}
+
+function resultsScreen() {
+  var R = score(), miss = stillMissed();
+  var h = '<section class="sheet"><h2>Your results</h2><div class="big" id="score">' + R.right + ' of ' + N + ' (' + R.pct + '%)</div>' +
+    '<p class="meta">First try on each question.' + (R.now !== R.right ? ' After retrying missed questions: ' + R.now + ' of ' + N + '.' : '') + '</p>';
+  if (S.lastRetry) h += '<p class="meta">Last retry round: ' + S.lastRetry.right + ' of ' + S.lastRetry.n + ' correct.</p>';
+  if (R.review.length) {
+    h += '<div class="callout" id="review"><b>Review these lectures</b><ul>';
+    R.review.forEach(function (l) { h += '<li>' + esc(l) + ' (' + R.byLec[l].right + ' of ' + R.byLec[l].n + ')</li>'; });
+    h += '</ul></div>';
+  } else h += '<div class="callout ok" id="review"><b>No misses in this set.</b> Try the other set for this week to keep testing yourself.</div>';
+  h += '<h3>Score by lecture</h3><table id="bylec"><tr><th class="c1">Lecture</th><th class="num c2">Score</th></tr>';
+  R.order.forEach(function (l) { var r = R.byLec[l]; h += '<tr class="' + (r.right < r.n ? "low" : "") + '"><td>' + esc(l) + '</td><td class="num">' + r.right + ' / ' + r.n + '</td></tr>'; });
+  h += '</table>' +
+    '<h3>What to do next</h3><ol class="steps"><li><b>Go back to the lectures listed above.</b> Check those topics against your class notes and bring questions to faculty.</li>' +
+    '<li><b>Retry your misses.</b> Read the last line of the question first, then read the case looking for the clues it asks about.</li>' +
+    '<li><b>Try the other set.</b> It covers the same week with new questions.</li></ol>' +
+    '<div class="navrow"><button type="button" id="again">Start over</button>' + (miss.length ? '<button type="button" class="primary" id="retry">Retry missed questions only (' + miss.length + ')</button>' : '<span></span>') + '</div>' +
+    '<div class="links"><a href="' + CFG.other + '">' + esc(CFG.otherLabel) + '</a><a href="index.html">All weekly sets</a></div></section>' +
+    '<section class="sheet"><h3 style="margin-top:0">Review any question</h3>' + gridHtml() + '<div class="legend">Green = correct, red = missed. Select a number to see the question and explanation.</div></section>';
+  app.innerHTML = h;
+  var rt = document.getElementById("retry");
+  if (rt) rt.onclick = function () {
+    S.round = stillMissed(); S.retry = true; S.roundDone = {}; S.done = false; S.cur = S.round[0]; S.sel = null; S.screen = "quiz"; S.lastRetry = null;
+    save(); render(); toTop();
+  };
+  document.getElementById("again").onclick = function () { beginAttempt(); render(); toTop(); };
+  bindGrid();
+}
+
+function render() {
+  if (S.screen === "disclaimer") disclaimerScreen();
+  else if (S.screen === "resume") resumeScreen();
+  else if (S.screen === "quiz") quizScreen();
+  else resultsScreen();
+}
+render();
+</script>
+<script data-goatcounter="https://learningwithdra.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="author" content="Dr. Renae Azziz">
+<title>Week 10 Systems 4 CVR: Set 1 | T4 Weekly Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root {
+  --navy:#14294B; --teal:#1F7A8C; --aqua:#E8F4F6; --yellow:#F5C518; --ink:#16202E; --muted:#4F5D6E; --rule:#C9D6DD;
+  --bg:#FBFCFC; --paper:#FFFFFF; --on:#FFFFFF; --red:#B8392F; --redbg:#FBECEA; --green:#2E7D4F; --greenbg:#E7F3EC;
+  --serif:Caladea, Cambria, Georgia, serif; --sans:"Source Sans 3", "Segoe UI", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --navy:#A9C7E8; --teal:#62B7C8; --aqua:#1A3140; --ink:#E4EAF0; --muted:#A6B4C2; --rule:#33465C;
+    --bg:#0F1826; --paper:#14202F; --on:#0F1826; --red:#F0948A; --redbg:#3A1F1E; --green:#86CDA2; --greenbg:#17301F;
+  }
+}
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; font-family:var(--serif); color:var(--ink); background:var(--bg); font-size:17px; line-height:1.55; overflow-wrap:break-word; }
+header { background:var(--bg); border-bottom:3px solid var(--navy); position:sticky; top:0; z-index:5; }
+.hwrap { max-width:760px; margin:0 auto; padding:10px 16px 9px; }
+.kicker { font-family:var(--sans); font-size:13px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--teal); text-decoration:none; }
+header h1 { font-size:21px; margin:0; color:var(--navy); line-height:1.25; }
+main { max-width:760px; margin:0 auto; padding:18px 16px 32px; }
+section.sheet { background:var(--paper); border:1px solid var(--rule); border-radius:2px; padding:22px 24px; margin-bottom:18px; }
+h2 { color:var(--navy); margin:0 0 12px; font-size:26px; line-height:1.25; }
+h3 { color:var(--navy); margin:22px 0 8px; font-size:19px; padding-bottom:4px; border-bottom:1px solid var(--rule); }
+p { margin:0 0 12px; }
+a { color:var(--teal); font-weight:600; }
+button, .btn { font-family:var(--sans); font-size:16px; font-weight:600; border-radius:3px; border:1px solid var(--navy); background:var(--paper); color:var(--navy); padding:9px 16px; cursor:pointer; line-height:1.3; text-decoration:none; display:inline-block; text-align:center; }
+button.primary { background:var(--navy); color:var(--on); }
+button.teal { background:var(--teal); border-color:var(--teal); color:var(--on); }
+button:disabled { opacity:.4; cursor:default; }
+button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible { outline:3px solid var(--yellow); outline-offset:2px; }
+ol.steps { padding-left:22px; }
+ol.steps li { margin-bottom:8px; }
+.notice { border-left:4px solid var(--yellow); background:var(--aqua); padding:14px 16px; margin:0 0 16px; }
+.notice p:last-child { margin-bottom:0; }
+.agree { font-family:var(--sans); font-size:17px; font-weight:600; display:flex; align-items:center; gap:10px; margin:6px 0 4px; cursor:pointer; }
+.agree input { width:22px; height:22px; margin:0; accent-color:var(--navy); }
+.qhead { display:flex; justify-content:space-between; align-items:baseline; gap:6px 12px; flex-wrap:wrap; margin-bottom:8px; }
+.qnum { color:var(--navy); font-weight:700; font-size:21px; }
+.meta { font-family:var(--sans); color:var(--muted); font-size:14px; }
+.prog { height:8px; background:var(--aqua); border:1px solid var(--rule); overflow:hidden; margin:0 0 14px; }
+.prog i { display:block; height:100%; background:var(--teal); }
+.stem { margin:0 0 16px; padding-top:10px; border-top:1px solid var(--rule); white-space:pre-wrap; }
+.opt { display:flex; align-items:flex-start; gap:12px; width:100%; text-align:left; border:1px solid var(--rule); background:var(--paper); color:var(--ink); border-radius:3px; padding:10px 12px; margin-bottom:8px; font-family:var(--serif); font-weight:400; font-size:inherit; }
+.opt .let { flex:0 0 30px; height:30px; border:1px solid var(--navy); border-radius:50%; color:var(--navy); font-family:var(--sans); font-weight:700; display:flex; align-items:center; justify-content:center; }
+.opt.sel { border-color:var(--navy); background:var(--aqua); box-shadow:inset 3px 0 0 var(--navy); }
+.opt.sel .let { background:var(--navy); color:var(--on); }
+.opt.correct { border-color:var(--green); background:var(--greenbg); }
+.opt.correct .let { background:var(--green); border-color:var(--green); color:var(--on); }
+.opt.wrongpick { border-color:var(--red); background:var(--redbg); }
+.opt.wrongpick .let { background:var(--red); border-color:var(--red); color:var(--on); }
+.opt .txt { padding-top:2px; min-width:0; }
+.navrow { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-top:16px; }
+.grid { display:grid; grid-template-columns:repeat(15, minmax(0, 1fr)); gap:5px; }
+.grid button { padding:6px 0; font-size:14px; font-weight:600; min-width:0; }
+.grid button.cur { outline:3px solid var(--teal); outline-offset:1px; }
+.grid button.r-ok { background:var(--greenbg); border-color:var(--green); color:var(--green); }
+.grid button.r-bad { background:var(--redbg); border-color:var(--red); color:var(--red); }
+.grid button.skip { opacity:.45; }
+.legend { font-family:var(--sans); font-size:14px; color:var(--muted); margin-top:8px; }
+.big { font-size:42px; font-weight:700; color:var(--navy); line-height:1.2; margin-bottom:6px; }
+table { table-layout:fixed; border-collapse:collapse; width:100%; font-size:16px; margin-bottom:10px; }
+th { font-family:var(--sans); font-size:14px; text-transform:uppercase; letter-spacing:.04em; color:var(--navy); text-align:left; padding:6px 8px; border-bottom:2px solid var(--navy); }
+td { border-bottom:1px solid var(--rule); padding:7px 8px; vertical-align:top; }
+td.num, th.num { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+th.c1 { width:70%; } th.c2 { width:30%; }
+tr.low td { background:var(--redbg); }
+tr.low td:first-child { box-shadow:inset 4px 0 0 var(--red); }
+.callout { border:1px solid var(--red); background:var(--redbg); padding:12px 14px; margin:12px 0; }
+.callout b { color:var(--red); }
+.callout.ok { border-color:var(--green); background:var(--greenbg); }
+.callout.ok b { color:var(--green); }
+.callout ul { margin:6px 0 0; padding-left:20px; }
+.why { background:var(--aqua); border-left:4px solid var(--navy); padding:12px 14px; margin-top:12px; }
+.why b { color:var(--navy); }
+.pick { border:1px solid var(--red); border-left-width:4px; padding:12px 14px; margin-top:10px; }
+details.others { margin-top:12px; }
+details.others summary { cursor:pointer; font-family:var(--sans); font-weight:600; color:var(--navy); }
+details.others p { margin:10px 0 0; }
+.pill { display:inline-block; font-family:var(--sans); border:1px solid var(--teal); color:var(--teal); border-radius:2px; padding:1px 8px; font-size:14px; font-weight:600; }
+.links { font-family:var(--sans); font-size:16px; margin:16px 0 0; display:flex; gap:8px 18px; flex-wrap:wrap; }
+.hidden { display:none !important; }
+footer { max-width:760px; margin:0 auto; text-align:center; color:var(--muted); font-size:14px; padding:14px 16px 28px; border-top:1px solid var(--rule); }
+@media (max-width:600px) {
+  body { font-size:16px; }
+  .grid { grid-template-columns:repeat(8, minmax(0, 1fr)); }
+  h2 { font-size:22px; }
+  .big { font-size:34px; }
+  section.sheet { padding:16px 14px; }
+  .navrow button { flex:1 1 40%; }
+  header h1 { font-size:18px; }
+  table { font-size:15px; }
+}
+@media print {
+  header { position:static; }
+  .navrow, .grid, .legend, .prog { display:none !important; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap"><a class="kicker" href="index.html">T4 Weekly Practice</a><h1>Week 10 Systems 4 CVR: Set 1</h1></div>
+</header>
+<main id="app"></main>
+<footer>Question design framework by Dr. R. Azziz, Board Review Strategist, SGU SVM. Study tool only.</footer>
+<script>
+var CFG = {"id":"w10s1","title":"Week 10 Systems 4 CVR: Set 1","other":"week-10-set-2.html","otherLabel":"Try Set 2 for Week 10"};
+var QS = [{"lec":"Effusions","stem":"A 5-year-old neutered male domestic shorthair cat is presented for rapid, shallow breathing and a poor appetite. He has a poor body condition and muffled heart and lung sounds ventrally. After oxygen and stabilization, thoracocentesis yields a turbid, foul-smelling septic exudate with mixed bacteria, consistent with pyothorax. He has no known wounds and is retrovirus negative. Which source accounts for the organisms in most feline cases of this disease?","options":["Oropharyngeal flora","Migrating grass awns","Nocardia from bite wounds","Thoracic duct leakage","Esophageal tear"],"correct":0,"why":"A septic exudate in a young to middle-aged cat with poor body condition is pyothorax. The lecture states that obligate and facultative anaerobes are the most common isolates in cats (about 80%) and that they resemble oropharyngeal flora. The slides also list aspiration and parapneumonic spread as routes, and about 50% of affected cats have concurrent pneumonia.","wrong":{"1":"Inhalation and migration of grass awns is the route the lecture lists for dogs, not cats. This cat has no foreign body history, and the slide ties the feline pattern to oropharyngeal anaerobes.","2":"Nocardia and Actinomyces appear on the slide under dogs with wounds. This cat has no known wounds, and these organisms are not the feline majority.","3":"Thoracic duct leakage causes chylothorax, which is confirmed by comparing triglycerides and cholesterol in fluid and serum. A septic exudate with bacteria is pyothorax.","4":"Esophageal tears are one listed cause of pyothorax, so this is a half-truth. Most feline cases are credited to anaerobes that resemble oropharyngeal flora (about 80%)."}},{"lec":"Respiratory Emergency Considerations","stem":"A 3-year-old male Labrador Retriever is brought in 20 minutes after being hit by a car. He is anxious, with rapid, shallow breathing, pale mucous membranes, a CRT of 3 seconds, and weak femoral pulses at a heart rate of 190 beats/min. Breath sounds are markedly decreased dorsally on both sides and get worse over the next few minutes. Systolic blood pressure is 70 mmHg. Tension pneumothorax is suspected. Which mechanism best explains his hypotension?","options":["Blood loss into the pleural space","Pericardial tamponade","Reduced venous return","Myocardial contusion with arrhythmia","Hypoxic pulmonary vasoconstriction"],"correct":2,"why":"In a tension pneumothorax the defect acts as a one-way valve: air enters the pleural space on inspiration, and the valve closes on expiration, trapping it. Intrathoracic pressure rises, venous return falls, and blood pools in capacitance vessels, which leads to shock. The lecture warns that these animals will die while you take radiographs, so a critical patient with a restrictive pattern gets thoracocentesis before imaging.","wrong":{"0":"Hemothorax can make a patient hypovolemic and shocky, so this is tempting after trauma. The tension mechanism causes shock by lowering venous return, and the worsening dorsal loss of breath sounds fits trapped air, which accumulates dorsally.","1":"Pericardial effusion can present in shock, with muffled heart sounds, pulsus paradoxus, and jugular pulses. This dog's key finding is a worsening loss of breath sounds, which points to the pleural space.","3":"Traumatic myocarditis causes arrhythmias with weak pulses and pulse deficits, but the lecture notes it can present 12-36 hours later. It does not explain breath sounds that fade minutes after impact.","4":"Hypoxic pulmonary vasoconstriction is on the restrictive-pattern list and leads to pulmonary hypertension and right heart compromise. It is not the immediate cause of shock in a tension pneumothorax."}},{"lec":"Small Animal Nasal Disorders","stem":"A 6-year-old spayed female Golden Retriever has had a unilateral mucopurulent nasal discharge with intermittent epistaxis for 3 months. CBC, platelet count, coagulation panel, and blood pressure are normal. CT shows destruction of the turbinates on one side with an intact cribriform plate. Rhinoscopy shows fungal plaques, and culture grows Aspergillus fumigatus. The dog is not immunocompromised. Which treatment does the lecture name as the treatment of choice?","options":["Oral itraconazole alone","Amphotericin B lipid complex","Radiation therapy","Milbemycin oxime","Topical clotrimazole"],"correct":4,"why":"Aspergillus fumigatus is a ubiquitous filamentous fungus that causes a progressive, invasive infection of the nasal passages and frontal sinuses in young to middle-aged mesaticephalic and dolichocephalic dogs. The lecture lists topical clotrimazole as the treatment of choice, with about 85% of dogs cured after one treatment. Oral itraconazole, or fluconazole plus terbinafine, is an optional add-on.","wrong":{"0":"Oral itraconazole (or fluconazole plus terbinafine) appears on the slide only as a +/- adjunct to topical clotrimazole. It is not the treatment of choice for nasal disease.","1":"Amphotericin B lipid complex is listed for cryptococcosis and for disseminated aspergillosis in immunocompromised dogs, such as German Shepherds with IgA deficiency. This dog has local nasal disease and a normal immune status.","2":"Radiation therapy is the treatment for nasal tumors, which are highly radiation responsive. The plaques and culture here confirm a fungal cause, not neoplasia.","3":"Milbemycin oxime treats Pneumonyssoides caninum, the nasal mite that causes violent sneezing and epistaxis. It has no role against Aspergillus."}},{"lec":"Surgery of the Equine Airway Part 1","stem":"A 14-year-old Warmblood gelding has had an intermittent, blood-tinged serosanguinous discharge from the left nostril for 2 months. He is bright and eating, with no fever, no malodor, and no facial swelling. Endoscopy shows a smooth green, yellow, and red mass arising from the left ethmoid region. Which diagnosis best fits these findings?","options":["Fungal rhinitis","Progressive ethmoid hematoma","Sinus squamous cell carcinoma","Nasal atheroma","Guttural pouch mycosis"],"correct":1,"why":"PEH is a benign, progressive, non-neoplastic mass from the ethmoid mucosa that grows into the nasal passages or paranasal sinuses. It causes a serosanguinous or blood-tinged discharge, and a nasal cavity PEH looks like a green, yellow, or red lesion on the ethmoid at endoscopy. The lecture reminds you it can be bilateral, so check both sides, and CT is used to check the cribriform plate for intracranial extension.","wrong":{"0":"Fungal rhinitis can follow PEH, so it is a near neighbor. It causes a unilateral, purulent, blood-tinged, malodorous discharge, and endoscopy shows yellow or black plaques rather than a colored ethmoid mass.","2":"SCC is on the paranasal sinus neoplasia list, but the slides describe facial swelling with or without discharge or head shaking, often extensive at detection. A colored mass on the ethmoid without facial swelling is the PEH picture.","3":"A nasal atheroma is an epidermal inclusion cyst in the dorsolateral false nostril, containing keratin and squamous cells. It does not arise from the ethmoid or cause a bloody discharge.","4":"Guttural pouch mycosis causes epistaxis in over 80% of cases, but endoscopy shows blood from the pouch ostium and a plaque over the internal carotid artery, not a mass on the ethmoid."}},{"lec":"Surgical Approaches to the Thorax","stem":"A 12-week-old female Border Collie has a patent ductus arteriosus confirmed by echocardiography and is scheduled for surgical ligation. She is placed in lateral recumbency with a rolled towel under the thorax, caudal to the scapula, and the forelimb is extended and secured. Which approach does the lecture list for this procedure?","options":["Right 4th intercostal space","Left 5th intercostal space","Left 3rd intercostal space","Left 4th intercostal space","Median sternotomy"],"correct":3,"why":"The left lateral thoracotomy list places PDA, pulmonic stenosis, and PRAA at the 4th interspace. The worked example is a left 4th lateral thoracotomy: skin incision about 2 cm caudal to the scapula, incision or elevation of the latissimus dorsi, counting the ribs to confirm the space, and elevating the serratus ventralis from the rib caudal to the selected space. \"Count the ribs carefully\" is the first key point on the slide.","wrong":{"0":"The right 4th interspace is listed for an esophageal foreign body at the heart base, the pericardium, and cardiopulmonary bypass. The ductus is approached from the left.","1":"The left 5th interspace is for cranial lung lobectomy. Ending up one space too far caudal is why the lecture stresses counting the ribs carefully.","2":"The left 3rd interspace is listed for the cranial thoracic duct. It is one space too far cranial for the ductus.","4":"Median sternotomy gives wide bilateral access, for example to cranial mediastinal masses. The lecture lists PDA under left lateral thoracotomy, which gives targeted access to one hemithorax."}},{"lec":"Thoracic Trauma","stem":"A 4-year-old neutered male Border Terrier jumped from a second-floor balcony 2 hours ago. He is alert, with a respiratory rate of 48 breaths/min, a mild increase in effort, and pink mucous membranes. There are no external wounds. Imaging, done once he is stable, shows a moderate closed pneumothorax that is not getting worse. Which initial treatment does the lecture recommend for this degree of pneumothorax?","options":["Cage rest and observation","Tube thoracostomy","Exploratory thoracotomy","Thoracocentesis","Heimlich valve placement"],"correct":3,"why":"The thoracic trauma lecture grades closed pneumothorax by severity. Mild pneumothorax is treated with cage rest and observation, moderate pneumothorax by thoracocentesis initially, and severe pneumothorax with tube thoracostomy or exploratory thoracotomy. For air, the tap is made in the dorsal thorax, commonly around the 7th-9th intercostal spaces, because air accumulates dorsally.","wrong":{"0":"Cage rest and observation is the lecture's plan for mild pneumothorax. This dog's pneumothorax is moderate, which moves him to thoracocentesis.","1":"Tube thoracostomy is for severe pneumothorax, or when taps must be repeated (the lecture's cue is more than 3 times). It is not the first step for a moderate, stable pneumothorax.","2":"Exploratory thoracotomy is listed for severe pneumothorax. A moderate, non-progressive closed pneumothorax starts with a tap.","4":"The slide lists the Heimlich valve with thoracostomy tubes as an alternative to manual aspiration. It belongs to repeated or continuous drainage, not to the first tap for a moderate pneumothorax."}},{"lec":"Darth VADER (CBL)","stem":"A 3-year-old Thoroughbred filly in flat-race training makes an inspiratory noise during fast work, and her times are slipping. Her resting exam and heart rhythm are normal. Endoscopy shows grade IV collapse of the left arytenoid from recurrent laryngeal neuropathy. The trainer wants the procedure that improves airflow so she can keep racing. Which procedure fits this goal?","options":["Ventriculocordectomy alone","Prosthetic laryngoplasty","Tracheostomy","Partial arytenoidectomy","Laryngeal tie-forward"],"correct":1,"why":"Prosthetic laryngoplasty (\"tie-back\") permanently abducts the left arytenoid, and the CBL cites improvement in 70% of racehorses. The case summary contrasts grade I disease (no surgery required) with grade IV disease treated by prosthetic laryngoplasty, and the treatment goal (noise, airflow, or function) guides the choice. Warn the owner about complications: seroma, dehiscence, and infection in the short term, and dysphagia, coughing, aspiration pneumonia, implant failure, and arytenoid chondritis in the long term.","wrong":{"0":"Ventriculectomy or ventriculocordectomy (\"Hobday\") removes the ventricles with or without the vocal cord. The CBL states it reduces noise only, so it does not restore airflow for racing.","2":"Tracheostomy is on the list with a clear limit: light work only, not racing. It does not meet this trainer's goal.","3":"Partial arytenoidectomy is usually reserved for horses in which prosthetic laryngoplasty has failed. It is not the first procedure for this filly.","4":"The tie-forward is the most common surgery for DDSP, which causes an expiratory noise. This filly's problem is arytenoid collapse from RLN."}},{"lec":"Tyrannosnoreus (CBL)","stem":"A 2-year-old male English Bulldog has just had ala-vestibuloplasty, staphylectomy, and excision of everted laryngeal saccules. He is breathing on his own through the endotracheal tube, and his jaw tone is returning, but he is not yet alert or responsive. A technician asks whether the tube can come out now so he can recover in the general ward. Which recovery plan matches the CBL?","options":["Wait until BAR; recover in critical care","Extubate now; recover in the general ward","Extubate now; send home this evening","Wait until BAR; recover in the general ward","Extubate now; recover in critical care"],"correct":0,"why":"The CBL states that the patient must be BAR before extubation and that, regardless of the severity of the airway obstruction, the patient recovers in a critical care environment. Recovery is a period of high mortality, so these dogs are not left alone until BAR, instruments for an emergency tracheostomy are kept ready, and the patient is hospitalized for at least the first 24 hours. Monitor for difficulty breathing, coughing, regurgitation, and bleeding.","wrong":{"1":"Returning jaw tone is not the CBL's endpoint; the patient must be BAR before extubation. The general ward also breaks the rule that every BOAS patient recovers in critical care.","2":"Early extubation breaks the BAR rule, and same-day discharge breaks the minimum 24-hour hospital stay.","3":"Waiting until BAR is correct, but the CBL requires a critical care setting regardless of how severe the obstruction is.","4":"Critical care is correct, but extubation must wait until he is BAR, because recovery is a period of high mortality."}},{"lec":"What's the 411 (CBL)","stem":"A feedlot buys in a group of 9-month-old steers. A week after arrival several are coughing, febrile, and tachypneic, with purulent nasal discharge. Pooled transtracheal lavage grows Mannheimia haemolytica (penicillin S, oxytetracycline R, tulathromycin S, florfenicol S, ceftiofur S, tilmicosin S). The respiratory panel is IBR negative and PI3 negative, and a pooled fecal Baermann test is negative. Sick steers have been treated with oxytetracycline with a poor response. What best explains the treatment failure?","options":["Resistance to tulathromycin","Resistance to penicillin","Lungworm infection in the pen","IBR virus infection in the pen","Resistance to oxytetracycline"],"correct":4,"why":"The CBL's final diagnosis paired RSV with Mannheimia haemolytica, and its susceptibility table showed the isolate resistant to oxytetracycline but sensitive to penicillin, tulathromycin, florfenicol, ceftiofur, and tilmicosin. The same pattern here explains why oxytetracycline-treated steers are not responding. Choose a drug the isolate is sensitive to, then set route and duration for the individual and the group and plan monitoring and prevention, as the CBL asks.","wrong":{"0":"Tulathromycin is on the panel, but the isolate is sensitive to it. A sensitive result makes it a candidate drug, not a cause of failure.","1":"The isolate is sensitive to penicillin, as it was in the CBL. Penicillin was not the drug that failed here.","2":"The CBL checked for lungworm with a Baermann test on pooled feces, and that test is negative here. A negative Baermann does not support a parasitic cause.","3":"IBR is on the respiratory panel, and it is negative here. A virus that was not detected cannot explain the poor response to oxytetracycline."}},{"lec":"Effusions","stem":"A 7-year-old neutered male domestic shorthair cat has had progressive dyspnea for 2 weeks. Thoracocentesis yields an opaque white fluid with a total protein of 3.5 g/dL and 4,000 nucleated cells/µL. The heartworm test is negative. Chylothorax is suspected. Which test best confirms it?","options":["Fluid lipase and lactate","Fluid urea and creatinine","Fluid vs serum triglycerides","Lymphangiography","Bacterial culture of the fluid"],"correct":2,"why":"Chylothorax results from leakage from the thoracic duct. The lecture's diagnostic step is to compare triglycerides and cholesterol in the fluid with serum values. Causes to work up include idiopathic, congenital, trauma, neoplasia, cardiac and pericardial disease, heartworm, lung lobe torsion, and diaphragmatic hernia, so CBC, chemistry, UA, a heartworm test, and ultrasound before fluid removal belong in the plan.","wrong":{"0":"Lipase and lactate are additional tests listed for abdominal effusions. They do not identify chyle in the thorax.","1":"Urea and creatinine in fluid are also on the abdominal effusion list. They have no role in confirming chylothorax.","3":"Lymphangiography is on the chylothorax slide, but for preoperative and postoperative assessment of the thoracic duct. It is not the test that confirms the fluid is chyle.","4":"Culture is part of routine fluid analysis and essential for pyothorax. A culture result does not establish that the fluid is chylous."}},{"lec":"Respiratory Emergency Considerations","stem":"A 9-year-old spayed female cat has had a large-volume pleural effusion compressing both lungs for several days. Arterial blood gas shows a PaO2 of 58 mmHg (reference 85-100 mmHg). An echocardiogram now shows signs of right heart compromise. Which step on the lecture's restrictive-pattern list links the lung compression to the right heart changes?","options":["Increased lung compliance","Increased capillary hydrostatic pressure","Hypoxic pulmonary vasoconstriction","Myocardial contusion","Tension pneumothorax"],"correct":2,"why":"A restrictive pattern compresses the lungs, causing decreased compliance, atelectasis, V/Q mismatch, and arterial hypoxia. The lecture's list continues with hypoxic pulmonary vasoconstriction, pulmonary hypertension, and right heart compromise and failure. Myocardial dysfunction, lactic acidosis, and hypercarbic acidosis complete the list, which is why the slide calls these respiratory and systemic complications.","wrong":{"0":"The slide lists a decrease in compliance with restrictive disease, not an increase. Compressed lungs are stiffer, and that is the start of the cascade.","1":"Increased capillary hydrostatic pressure is one cause of effusion, for example congestive heart failure. It is not the step that links lung compression to right heart compromise.","3":"Myocardial contusion is a traumatic injury that causes arrhythmias. This cat has no trauma, and contusion is not on the restrictive-pattern list.","4":"Tension pneumothorax is one restrictive process, and it causes shock by lowering venous return. This cat's restrictive process is fluid, and her right heart change follows pulmonary hypertension."}},{"lec":"Small Animal Nasal Disorders","stem":"A 1-year-old female domestic shorthair cat had stertor and mucopurulent nasal discharge from a pink polypoid mass above the soft palate, which was removed by traction. The next day the owner notices that the right eye looks sunken, the pupil is small, the upper eyelid droops, and the third eyelid is raised. There is no ocular discharge. Which complication do these signs represent?","options":["Regrowth of the polyp","Otitis interna","Nasopharyngeal stenosis","Feline herpesvirus keratitis","Horner syndrome"],"correct":4,"why":"Enophthalmos, miosis, ptosis, and an elevated nictitans are Horner syndrome; the equine airway lecture lists ptosis, miosis, and enophthalmos as its signs. The nasal lecture lists transient Horner syndrome as a possible outcome after nasopharyngeal polyp removal. The overall prognosis is excellent, although the polyp may return, especially after traction, and bulla osteotomy with or without rhinotomy is the alternative surgery.","wrong":{"0":"Polyps can regrow after traction, but regrowth brings back stertor and nasal discharge, not eye signs.","1":"Polyps can involve the middle ear and cause otitis or neurologic signs, so this is tempting. The specific combination of enophthalmos, miosis, ptosis, and a raised third eyelid is Horner syndrome.","2":"Nasopharyngeal stenosis can follow anesthesia or a foreign body and causes airway obstruction. It does not produce eye changes.","3":"FHV causes conjunctivitis and ocular discharge, and corneal ulcers are treated with trifluridine or idoxuridine. This cat has no discharge, and the eye signs began right after polyp traction."}},{"lec":"Surgery of the Equine Airway Part 1","stem":"A 4-month-old Arabian filly has a soft, non-painful swelling of the left parotid region that has grown over 3 weeks. She has no fever. Endoscopy shows collapse of the pharyngeal roof on the left, and radiographs show an air-distended left guttural pouch with a normal right pouch. The surgeon wants a laser fenestration that connects the affected pouch with the normal pouch. Which technique fits?","options":["Salpingopharyngeal fistula","Fenestration of the median septum","Indwelling Foley catheter","Needle decompression","Proximal and distal arterial occlusion"],"correct":1,"why":"Guttural pouch tympany comes from one-way valve function of the ostium and causes non-painful parotid distension in foals up to 1 year old. Laser fenestration can be made through the pharynx (a salpingopharyngeal fistula, for unilateral or bilateral cases) or through the median septum between the pouches, which the lecture reserves for unilateral cases like this one. The prognosis is good.","wrong":{"0":"A salpingopharyngeal fistula is also a laser fenestration, but it is made via the pharynx, not between the two pouches. It suits unilateral or bilateral disease.","2":"An indwelling Foley catheter through the ostium for 2-6 weeks is a temporary option intended to scar the ostium. It is not a fenestration.","3":"Needle decompression (or tracheotomy) is for acute respiratory distress. This filly is stable, and decompression is not a lasting fix.","4":"Proximal and distal arterial occlusion treats guttural pouch mycosis with arterial bleeding. Tympany is an air problem, not a vascular one."}},{"lec":"Surgical Approaches to the Thorax","stem":"After a right 5th intercostal thoracotomy for a cranial lung lobectomy in a 30-kg dog, the surgeon makes a stab incision 2-3 intercostal spaces dorsal and caudal to the thoracotomy incision and tunnels the thoracostomy tube cranially 1-2 spaces before entering the pleural space. A student asks why the tube is tunneled rather than inserted straight through the chest wall. Which answer matches the lecture?","options":["Keeps all fenestrations in the pleural space","Avoids the intercostal neurovascular bundle","Allows intrapleural analgesia","Creates a flap valve against air leaks","Directs the tube into the mediastinum"],"correct":3,"why":"Tunneling offsets the skin incision from the pleural entry point, which creates a flap-valve effect and reduces air leakage around the tube. The tube is then secured with a purse-string and Chinese finger-trap suture, and radiographs confirm its position, that all fenestrations are inside the pleural space, and that it is not kinked. As the slide puts it, a chest tube is only useful if all drainage holes are actually inside the thorax.","wrong":{"0":"Keeping all fenestrations inside the pleural space comes from measuring the tube beforehand and confirming its position on radiographs, not from tunneling.","1":"Avoiding the neurovascular bundle comes from entering at the cranial aspect of the rib. Tunneling serves a different purpose.","2":"A chest tube can deliver intrapleural analgesia after thoracic surgery, but that is a use of the tube, not the reason for tunneling it.","4":"The lecture warns against advancing the tube too far cranially into the mediastinum. The tube should lie cranially and ventrally within the pleural cavity."}},{"lec":"Thoracic Trauma","stem":"A 2-year-old spayed female domestic shorthair cat is presented 3 hours after a fall from a balcony. She is dyspneic, and her breathing is getting worse despite oxygen. Radiographs show interruption of the diaphragmatic outline and a large, gas-filled stomach within the thorax. Which plan does the lecture recommend?","options":["Emergency surgical repair","Stabilize first, repair within days","Cage rest, then reassess in 1 week","Thoracocentesis and discharge","Delay repair for several months"],"correct":0,"why":"The lecture states that a diaphragmatic hernia on its own is not an indication for emergency surgery. The goal of initial management is to improve cardiorespiratory status, and accompanying injuries such as pulmonary contusions improve dramatically in 24-48 hours. The exception is the stomach in the thorax, which the slide labels an emergency, and this cat's gas-filled stomach in the chest with worsening dyspnea fits it.","wrong":{"1":"Stabilizing first and repairing at the earliest opportunity in a stable patient is the lecture's plan for most traumatic hernias. It fails here because the stomach is in the thorax, which is the listed emergency.","2":"Cage rest and observation is the plan for mild pneumothorax. It does not apply to a stomach in the chest.","3":"Thoracocentesis removes air or fluid, but it does not return the stomach to the abdomen. Discharging this cat ignores the emergency.","4":"Delay is tempting because the 1987 report found higher survival when surgery was delayed. That finding does not apply when the stomach is in the thorax."}}];
+var LET = ["A", "B", "C", "D", "E"];
+var N = QS.length;
+
+function pctOf(right, n) { return n ? Math.round(100 * right / n) : 0; }
+function band(p) { return p < 50 ? "under-50" : (p < 70 ? "50-69" : (p < 85 ? "70-84" : "85-up")); }
+function gc(name) { try { if (window.goatcounter && window.goatcounter.count) { window.goatcounter.count({ path: name, title: name, event: true }); } } catch (e) {} }
+function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function toTop() { try { window.scrollTo(0, 0); } catch (e) {} }
+function blank() { var a = []; for (var i = 0; i < N; i++) a.push(null); return a; }
+function allIdx() { var a = []; for (var i = 0; i < N; i++) a.push(i); return a; }
+
+// first: first-try answer per question for this attempt; answers: latest answer (retries update it)
+// round: question indices in the current pass; fired: GoatCounter events already sent this attempt
+function freshAttempt() { return { first: blank(), answers: blank(), round: allIdx(), retry: false, cur: 0, sel: null, done: false, fired: {}, roundDone: {} }; }
+var S = freshAttempt();
+S.screen = "disclaimer";
+var KEY = "t4-weekly-" + CFG.id;
+function store(val) { try { window.localStorage.setItem(KEY, JSON.stringify(val)); } catch (e) {} }
+function loadSaved() { try { var v = window.localStorage.getItem(KEY); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+function save() { store({ first: S.first, answers: S.answers, round: S.round, retry: S.retry, cur: S.cur, done: S.done, fired: S.fired, roundDone: S.roundDone || {} }); }
+function validSaved(v) { return v && v.first && v.first.length === N && v.answers && v.answers.length === N && v.round && v.round.length && v.fired; }
+function fire(ev) { if (S.fired[ev]) return; S.fired[ev] = true; gc(CFG.id + "-" + ev); }
+
+function roundAnswered() { return S.round.filter(function (i) { return isCheckedInRound(i); }).length; }
+function isCheckedInRound(i) { return S.retry ? !!(S.roundDone && S.roundDone[i]) : S.first[i] !== null; }
+function shownAnswer(i) { return S.retry && S.round.indexOf(i) >= 0 && !(S.roundDone && S.roundDone[i]) ? null : S.answers[i]; }
+
+function score() {
+  var R = { right: 0, now: 0, byLec: {}, order: [] };
+  QS.forEach(function (q, i) {
+    var ok = S.first[i] === q.correct;
+    if (ok) R.right++;
+    if (S.answers[i] === q.correct) R.now++;
+    if (!R.byLec[q.lec]) { R.byLec[q.lec] = { right: 0, n: 0 }; R.order.push(q.lec); }
+    R.byLec[q.lec].n++; if (ok) R.byLec[q.lec].right++;
+  });
+  R.pct = pctOf(R.right, N);
+  R.review = R.order.filter(function (l) { return R.byLec[l].right < R.byLec[l].n; });
+  return R;
+}
+function stillMissed() { var m = []; QS.forEach(function (q, i) { if (S.answers[i] !== q.correct) m.push(i); }); return m; }
+
+var app = document.getElementById("app");
+
+function disclaimerScreen() {
+  app.innerHTML = '<section class="sheet"><h2>Before you start</h2><div class="notice">' +
+    '<p>This practice set is a resource to help you pinpoint where to spend more time fixing knowledge gaps.</p>' +
+    '<p>The questions are AI generated and based on the lecture slides. Faculty are the experts. They likely shared more context in lecture that is not on the slides.</p>' +
+    '<p><b>Best practice:</b> review your class notes and talk with faculty about any topic you are unsure about.</p>' +
+    '<p>Think of this resource as a tool to help you decide how to spend your study time. Do not make this resource, or any AI resource, the only tool you use to prepare for your final exam.</p>' +
+    '<p><b>Your privacy:</b> your answers and scores are not collected, saved by us, or shared. They stay in this browser on your device. The site only counts visits anonymously, with no names or personal information.</p></div>' +
+    '<label class="agree"><input type="checkbox" id="agree"> I understand</label>' +
+    '<div class="navrow"><span></span><button class="primary" type="button" id="cont" disabled>Continue</button></div></section>';
+  var a = document.getElementById("agree"), c = document.getElementById("cont");
+  a.onchange = function () { c.disabled = !a.checked; };
+  c.onclick = function () {
+    if (!a.checked) return;
+    gc(CFG.id + "-disclaimer-ok");
+    var v = loadSaved();
+    if (validSaved(v) && (v.done || v.first.some(function (x) { return x !== null; }))) { S.screen = "resume"; S.saved = v; }
+    else beginAttempt();
+    render(); toTop();
+  };
+}
+
+function resumeScreen() {
+  var v = S.saved, n = v.first.filter(function (x) { return x !== null; }).length;
+  app.innerHTML = '<section class="sheet"><h2>' + esc(CFG.title) + '</h2>' +
+    '<p>' + (v.done ? "You finished this set on this device before." : "You have checked " + n + " of " + N + " questions in this set on this device.") + '</p>' +
+    '<div class="navrow"><button type="button" id="fresh">Start over</button><button class="primary" type="button" id="resume">' + (v.done ? "See your results" : "Resume where you left off") + '</button></div></section>';
+  document.getElementById("fresh").onclick = function () { beginAttempt(); render(); toTop(); };
+  document.getElementById("resume").onclick = function () {
+    S.first = v.first; S.answers = v.answers; S.round = v.round; S.retry = !!v.retry; S.cur = v.cur || 0; S.done = !!v.done; S.fired = v.fired; S.sel = null;
+    S.roundDone = {};
+    if (S.retry) S.round.forEach(function (i) { if (S.answers[i] !== null && v.roundDone && v.roundDone[i]) S.roundDone[i] = true; });
+    S.screen = S.done && !S.retry ? "results" : "quiz";
+    if (S.screen === "quiz") fire("start");
+    render(); toTop();
+  };
+}
+
+function beginAttempt() {
+  S = freshAttempt(); S.screen = "quiz";
+  fire("start"); save();
+}
+
+function gridHtml() {
+  var h = '<div class="grid">';
+  QS.forEach(function (q, i) {
+    var c = [], a = shownAnswer(i), out = S.retry && S.round.indexOf(i) < 0;
+    if (a !== null) c.push(a === q.correct ? "r-ok" : "r-bad");
+    if (out) c.push("skip");
+    if (S.screen === "quiz" && i === S.cur) c.push("cur");
+    var st = a === null ? "not answered" : (a === q.correct ? "correct" : "missed");
+    h += '<button type="button" class="' + c.join(" ") + '" data-go="' + i + '" aria-label="Question ' + (i + 1) + ', ' + st + '">' + (i + 1) + '</button>';
+  });
+  return h + '</div>';
+}
+function bindGrid() { Array.prototype.forEach.call(document.querySelectorAll("[data-go]"), function (b) { b.onclick = function () { S.cur = +b.getAttribute("data-go"); S.sel = null; S.screen = "quiz"; save(); render(); toTop(); }; }); }
+
+function nextUnanswered() { for (var k = 0; k < S.round.length; k++) { if (!isCheckedInRound(S.round[k])) return S.round[k]; } return -1; }
+
+function quizScreen() {
+  var i = S.cur, q = QS[i], a = shownAnswer(i), done = a !== null, inRound = S.round.indexOf(i) >= 0;
+  var cnt = roundAnswered(), tot = S.round.length;
+  var h = '<section class="sheet"><div class="qhead"><span class="qnum">Question ' + (i + 1) + ' of ' + N + '</span><span class="meta">' + (S.retry ? "Retry round: " : "") + cnt + ' of ' + tot + ' checked</span></div>' +
+    '<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="' + tot + '" aria-valuenow="' + cnt + '"><i style="width:' + pctOf(cnt, tot) + '%"></i></div>' +
+    '<p class="stem">' + esc(q.stem) + '</p>';
+  if (!done && !inRound) {
+    h += '<p class="meta">This question is not part of the retry round.</p>';
+  }
+  if (!done) {
+    q.options.forEach(function (o, j) { h += '<button type="button" class="opt' + (S.sel === j ? " sel" : "") + '" data-opt="' + j + '" aria-pressed="' + (S.sel === j) + '"' + (inRound ? "" : " disabled") + '><span class="let">' + LET[j] + '</span><span class="txt">' + esc(o) + '</span></button>'; });
+  } else {
+    q.options.forEach(function (o, j) {
+      var c = j === q.correct ? " correct" : (j === a ? " wrongpick" : "");
+      var tag = j === q.correct ? " (correct answer)" : (j === a ? " (your answer)" : "");
+      h += '<div class="opt' + c + '"><span class="let">' + LET[j] + '</span><span class="txt">' + esc(o) + '<b>' + tag + '</b></span></div>';
+    });
+    var ok = a === q.correct;
+    h += '<div class="callout' + (ok ? " ok" : "") + '" id="verdict"><b>' + (ok ? "Correct." : "Not quite. The answer is " + LET[q.correct] + ".") + '</b></div>' +
+      '<p><span class="meta">Lecture:</span> <span class="pill" id="lec">' + esc(q.lec) + '</span></p>' +
+      '<div class="why"><b>Why ' + LET[q.correct] + '. ' + esc(q.options[q.correct]) + ' is correct:</b> ' + esc(q.why) + '</div>';
+    if (!ok) h += '<div class="pick"><b>Why your answer, ' + LET[a] + '. ' + esc(q.options[a]) + ', misses:</b> ' + esc(q.wrong[a]) + '</div>';
+    h += '<details class="others" id="others"><summary>Why the other options miss</summary>';
+    q.options.forEach(function (o, j) { if (j !== q.correct) h += '<p><b>' + LET[j] + '. ' + esc(o) + ':</b> ' + esc(q.wrong[j]) + '</p>'; });
+    h += '</details>';
+  }
+  var nu = nextUnanswered(), pos = S.round.indexOf(i);
+  h += '<div class="navrow"><span></span>';
+  if (!done && inRound) h += '<button type="button" class="primary" id="check"' + (S.sel === null ? " disabled" : "") + '>Check answer</button>';
+  else if (nu < 0) h += '<button type="button" class="teal" id="finish">See results</button>';
+  else h += '<button type="button" class="primary" id="next">Next question</button>';
+  h += '</div></section>' +
+    '<section class="sheet"><h3 style="margin-top:0">Question navigator</h3>' + gridHtml() +
+    '<div class="legend">Green = correct, red = missed. Select a number to go to that question.</div></section>';
+  app.innerHTML = h;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-opt]"), function (b) { b.onclick = function () { S.sel = +b.getAttribute("data-opt"); render(); }; });
+  var ck = document.getElementById("check");
+  if (ck) ck.onclick = function () {
+    if (S.sel === null) return;
+    S.answers[i] = S.sel;
+    if (!S.retry) S.first[i] = S.sel; else S.roundDone[i] = true;
+    S.sel = null; save(); render();
+  };
+  var nx = document.getElementById("next");
+  if (nx) nx.onclick = function () {
+    var target = -1;
+    for (var k = pos + 1; k < S.round.length; k++) { if (!isCheckedInRound(S.round[k])) { target = S.round[k]; break; } }
+    if (target < 0) target = nu;
+    S.cur = target; S.sel = null; save(); render(); toTop();
+  };
+  var fn = document.getElementById("finish");
+  if (fn) fn.onclick = finish;
+  bindGrid();
+}
+
+function finish() {
+  S.done = true; S.screen = "results"; S.sel = null;
+  if (!S.fired.complete) { var R = score(); fire("complete"); fire("score-" + band(R.pct)); }
+  if (S.retry) S.lastRetry = { right: S.round.filter(function (i) { return S.answers[i] === QS[i].correct; }).length, n: S.round.length };
+  S.retry = false; S.round = allIdx(); S.roundDone = {};
+  save(); render(); toTop();
+}
+
+function resultsScreen() {
+  var R = score(), miss = stillMissed();
+  var h = '<section class="sheet"><h2>Your results</h2><div class="big" id="score">' + R.right + ' of ' + N + ' (' + R.pct + '%)</div>' +
+    '<p class="meta">First try on each question.' + (R.now !== R.right ? ' After retrying missed questions: ' + R.now + ' of ' + N + '.' : '') + '</p>';
+  if (S.lastRetry) h += '<p class="meta">Last retry round: ' + S.lastRetry.right + ' of ' + S.lastRetry.n + ' correct.</p>';
+  if (R.review.length) {
+    h += '<div class="callout" id="review"><b>Review these lectures</b><ul>';
+    R.review.forEach(function (l) { h += '<li>' + esc(l) + ' (' + R.byLec[l].right + ' of ' + R.byLec[l].n + ')</li>'; });
+    h += '</ul></div>';
+  } else h += '<div class="callout ok" id="review"><b>No misses in this set.</b> Try the other set for this week to keep testing yourself.</div>';
+  h += '<h3>Score by lecture</h3><table id="bylec"><tr><th class="c1">Lecture</th><th class="num c2">Score</th></tr>';
+  R.order.forEach(function (l) { var r = R.byLec[l]; h += '<tr class="' + (r.right < r.n ? "low" : "") + '"><td>' + esc(l) + '</td><td class="num">' + r.right + ' / ' + r.n + '</td></tr>'; });
+  h += '</table>' +
+    '<h3>What to do next</h3><ol class="steps"><li><b>Go back to the lectures listed above.</b> Check those topics against your class notes and bring questions to faculty.</li>' +
+    '<li><b>Retry your misses.</b> Read the last line of the question first, then read the case looking for the clues it asks about.</li>' +
+    '<li><b>Try the other set.</b> It covers the same week with new questions.</li></ol>' +
+    '<div class="navrow"><button type="button" id="again">Start over</button>' + (miss.length ? '<button type="button" class="primary" id="retry">Retry missed questions only (' + miss.length + ')</button>' : '<span></span>') + '</div>' +
+    '<div class="links"><a href="' + CFG.other + '">' + esc(CFG.otherLabel) + '</a><a href="index.html">All weekly sets</a></div></section>' +
+    '<section class="sheet"><h3 style="margin-top:0">Review any question</h3>' + gridHtml() + '<div class="legend">Green = correct, red = missed. Select a number to see the question and explanation.</div></section>';
+  app.innerHTML = h;
+  var rt = document.getElementById("retry");
+  if (rt) rt.onclick = function () {
+    S.round = stillMissed(); S.retry = true; S.roundDone = {}; S.done = false; S.cur = S.round[0]; S.sel = null; S.screen = "quiz"; S.lastRetry = null;
+    save(); render(); toTop();
+  };
+  document.getElementById("again").onclick = function () { beginAttempt(); render(); toTop(); };
+  bindGrid();
+}
+
+function render() {
+  if (S.screen === "disclaimer") disclaimerScreen();
+  else if (S.screen === "resume") resumeScreen();
+  else if (S.screen === "quiz") quizScreen();
+  else resultsScreen();
+}
+render();
+</script>
+<script data-goatcounter="https://learningwithdra.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

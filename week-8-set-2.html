@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="author" content="Dr. Renae Azziz">
+<title>Week 8 Systems 4 CVR: Set 2 | T4 Weekly Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root {
+  --navy:#14294B; --teal:#1F7A8C; --aqua:#E8F4F6; --yellow:#F5C518; --ink:#16202E; --muted:#4F5D6E; --rule:#C9D6DD;
+  --bg:#FBFCFC; --paper:#FFFFFF; --on:#FFFFFF; --red:#B8392F; --redbg:#FBECEA; --green:#2E7D4F; --greenbg:#E7F3EC;
+  --serif:Caladea, Cambria, Georgia, serif; --sans:"Source Sans 3", "Segoe UI", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --navy:#A9C7E8; --teal:#62B7C8; --aqua:#1A3140; --ink:#E4EAF0; --muted:#A6B4C2; --rule:#33465C;
+    --bg:#0F1826; --paper:#14202F; --on:#0F1826; --red:#F0948A; --redbg:#3A1F1E; --green:#86CDA2; --greenbg:#17301F;
+  }
+}
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; font-family:var(--serif); color:var(--ink); background:var(--bg); font-size:17px; line-height:1.55; overflow-wrap:break-word; }
+header { background:var(--bg); border-bottom:3px solid var(--navy); position:sticky; top:0; z-index:5; }
+.hwrap { max-width:760px; margin:0 auto; padding:10px 16px 9px; }
+.kicker { font-family:var(--sans); font-size:13px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--teal); text-decoration:none; }
+header h1 { font-size:21px; margin:0; color:var(--navy); line-height:1.25; }
+main { max-width:760px; margin:0 auto; padding:18px 16px 32px; }
+section.sheet { background:var(--paper); border:1px solid var(--rule); border-radius:2px; padding:22px 24px; margin-bottom:18px; }
+h2 { color:var(--navy); margin:0 0 12px; font-size:26px; line-height:1.25; }
+h3 { color:var(--navy); margin:22px 0 8px; font-size:19px; padding-bottom:4px; border-bottom:1px solid var(--rule); }
+p { margin:0 0 12px; }
+a { color:var(--teal); font-weight:600; }
+button, .btn { font-family:var(--sans); font-size:16px; font-weight:600; border-radius:3px; border:1px solid var(--navy); background:var(--paper); color:var(--navy); padding:9px 16px; cursor:pointer; line-height:1.3; text-decoration:none; display:inline-block; text-align:center; }
+button.primary { background:var(--navy); color:var(--on); }
+button.teal { background:var(--teal); border-color:var(--teal); color:var(--on); }
+button:disabled { opacity:.4; cursor:default; }
+button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible { outline:3px solid var(--yellow); outline-offset:2px; }
+ol.steps { padding-left:22px; }
+ol.steps li { margin-bottom:8px; }
+.notice { border-left:4px solid var(--yellow); background:var(--aqua); padding:14px 16px; margin:0 0 16px; }
+.notice p:last-child { margin-bottom:0; }
+.agree { font-family:var(--sans); font-size:17px; font-weight:600; display:flex; align-items:center; gap:10px; margin:6px 0 4px; cursor:pointer; }
+.agree input { width:22px; height:22px; margin:0; accent-color:var(--navy); }
+.qhead { display:flex; justify-content:space-between; align-items:baseline; gap:6px 12px; flex-wrap:wrap; margin-bottom:8px; }
+.qnum { color:var(--navy); font-weight:700; font-size:21px; }
+.meta { font-family:var(--sans); color:var(--muted); font-size:14px; }
+.prog { height:8px; background:var(--aqua); border:1px solid var(--rule); overflow:hidden; margin:0 0 14px; }
+.prog i { display:block; height:100%; background:var(--teal); }
+.stem { margin:0 0 16px; padding-top:10px; border-top:1px solid var(--rule); white-space:pre-wrap; }
+.opt { display:flex; align-items:flex-start; gap:12px; width:100%; text-align:left; border:1px solid var(--rule); background:var(--paper); color:var(--ink); border-radius:3px; padding:10px 12px; margin-bottom:8px; font-family:var(--serif); font-weight:400; font-size:inherit; }
+.opt .let { flex:0 0 30px; height:30px; border:1px solid var(--navy); border-radius:50%; color:var(--navy); font-family:var(--sans); font-weight:700; display:flex; align-items:center; justify-content:center; }
+.opt.sel { border-color:var(--navy); background:var(--aqua); box-shadow:inset 3px 0 0 var(--navy); }
+.opt.sel .let { background:var(--navy); color:var(--on); }
+.opt.correct { border-color:var(--green); background:var(--greenbg); }
+.opt.correct .let { background:var(--green); border-color:var(--green); color:var(--on); }
+.opt.wrongpick { border-color:var(--red); background:var(--redbg); }
+.opt.wrongpick .let { background:var(--red); border-color:var(--red); color:var(--on); }
+.opt .txt { padding-top:2px; min-width:0; }
+.navrow { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-top:16px; }
+.grid { display:grid; grid-template-columns:repeat(15, minmax(0, 1fr)); gap:5px; }
+.grid button { padding:6px 0; font-size:14px; font-weight:600; min-width:0; }
+.grid button.cur { outline:3px solid var(--teal); outline-offset:1px; }
+.grid button.r-ok { background:var(--greenbg); border-color:var(--green); color:var(--green); }
+.grid button.r-bad { background:var(--redbg); border-color:var(--red); color:var(--red); }
+.grid button.skip { opacity:.45; }
+.legend { font-family:var(--sans); font-size:14px; color:var(--muted); margin-top:8px; }
+.big { font-size:42px; font-weight:700; color:var(--navy); line-height:1.2; margin-bottom:6px; }
+table { table-layout:fixed; border-collapse:collapse; width:100%; font-size:16px; margin-bottom:10px; }
+th { font-family:var(--sans); font-size:14px; text-transform:uppercase; letter-spacing:.04em; color:var(--navy); text-align:left; padding:6px 8px; border-bottom:2px solid var(--navy); }
+td { border-bottom:1px solid var(--rule); padding:7px 8px; vertical-align:top; }
+td.num, th.num { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+th.c1 { width:70%; } th.c2 { width:30%; }
+tr.low td { background:var(--redbg); }
+tr.low td:first-child { box-shadow:inset 4px 0 0 var(--red); }
+.callout { border:1px solid var(--red); background:var(--redbg); padding:12px 14px; margin:12px 0; }
+.callout b { color:var(--red); }
+.callout.ok { border-color:var(--green); background:var(--greenbg); }
+.callout.ok b { color:var(--green); }
+.callout ul { margin:6px 0 0; padding-left:20px; }
+.why { background:var(--aqua); border-left:4px solid var(--navy); padding:12px 14px; margin-top:12px; }
+.why b { color:var(--navy); }
+.pick { border:1px solid var(--red); border-left-width:4px; padding:12px 14px; margin-top:10px; }
+details.others { margin-top:12px; }
+details.others summary { cursor:pointer; font-family:var(--sans); font-weight:600; color:var(--navy); }
+details.others p { margin:10px 0 0; }
+.pill { display:inline-block; font-family:var(--sans); border:1px solid var(--teal); color:var(--teal); border-radius:2px; padding:1px 8px; font-size:14px; font-weight:600; }
+.links { font-family:var(--sans); font-size:16px; margin:16px 0 0; display:flex; gap:8px 18px; flex-wrap:wrap; }
+.hidden { display:none !important; }
+footer { max-width:760px; margin:0 auto; text-align:center; color:var(--muted); font-size:14px; padding:14px 16px 28px; border-top:1px solid var(--rule); }
+@media (max-width:600px) {
+  body { font-size:16px; }
+  .grid { grid-template-columns:repeat(8, minmax(0, 1fr)); }
+  h2 { font-size:22px; }
+  .big { font-size:34px; }
+  section.sheet { padding:16px 14px; }
+  .navrow button { flex:1 1 40%; }
+  header h1 { font-size:18px; }
+  table { font-size:15px; }
+}
+@media print {
+  header { position:static; }
+  .navrow, .grid, .legend, .prog { display:none !important; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap"><a class="kicker" href="index.html">T4 Weekly Practice</a><h1>Week 8 Systems 4 CVR: Set 2</h1></div>
+</header>
+<main id="app"></main>
+<footer>Question design framework by Dr. R. Azziz, Board Review Strategist, SGU SVM. Study tool only.</footer>
+<script>
+var CFG = {"id":"w8s2","title":"Week 8 Systems 4 CVR: Set 2","other":"week-8-set-1.html","otherLabel":"Try Set 1 for Week 8"};
+var QS = [{"lec":"Acquired Cardiac Diseases","stem":"A 7-year-old male Boxer has had two episodes of collapse. Thoracic radiographs and echocardiography show normal heart size and function. A 24-hour Holter monitor records 2,400 VPCs with short runs of ventricular tachycardia. Which drug is indicated?","options":["Pimobendan","Sotalol","Diltiazem","Digoxin","Hyoscyamine"],"correct":1,"why":"Boxers, GSDs, and English Bulldogs are the ARVC breeds, and the slides note the heart can look normal on radiographs and echo. ARVC is a fibrotic myocarditis (fibrosis, atrophy, fatty infiltration) that causes VPCs, VT, and sudden death. The treatment slide sets the threshold at more than 50-100 VPCs per day on Holter, then sotalol, with a Holter recheck. Sotalol is a class III drug used to prevent ventricular tachycardias and sudden death.","wrong":{"0":"Pimobendan increases contractility and prolongs survival in DCM and DVD. This dog has normal myocardial function.","2":"Diltiazem is a class IV calcium channel blocker for SVT and rate control in atrial fibrillation. It is not the ARVC drug.","3":"Digoxin slows nodal conduction for SVT and AF and is also pro-arrhythmic. It does not suppress VPCs.","4":"Hyoscyamine is an oral anticholinergic for vagally mediated bradycardia. This dog has a ventricular tachyarrhythmia."}},{"lec":"Interpreting ECGs","stem":"A 9-year-old, 3-kg Chihuahua has a lead II ECG recorded at 50 mm/sec. Each P wave is 3 small boxes wide and 0.3 mV tall. The P-R interval is 0.10 seconds, the QRS is 0.04 seconds, and the R wave is 1.8 mV. Which interpretation is best supported?","options":["First-degree AV block","Left ventricular enlargement","Left bundle branch block","Atrial enlargement","Right ventricular enlargement"],"correct":3,"why":"At 50 mm/sec each small box is 0.02 seconds, so 3 boxes make a P wave 0.06 seconds long. The canine limit is under 0.04 seconds, and the \"quick and dirty\" slide links a P wave of increased amplitude or duration to right or left atrial enlargement. The amplitude of 0.3 mV is still under the 0.4 mV limit, so the duration is the abnormal finding. All the other values fall within the table's canine ranges for a dog under 20 kg.","wrong":{"0":"First-degree block is \"R far from P,\" but this P-R of 0.10 seconds is within the canine range of 0.06-0.13.","1":"LV enlargement shows as a tall R wave. This R wave of 1.8 mV is under the 2.5 mV limit for a dog under 20 kg.","2":"LBBB shows as increased R-wave duration. This QRS of 0.04 seconds is under the 0.05 limit for a dog under 20 kg.","4":"RV enlargement shows as increased S-wave amplitude, which is not described here."}},{"lec":"Congenital Cardiac Conditions","stem":"A 14-month-old male Newfoundland has a musical crescendo-decrescendo systolic murmur loudest over the left heart base. Echocardiography shows fibromuscular subaortic narrowing, concentric left ventricular hypertrophy, and a Doppler gradient of 140 mmHg. The owner cannot pursue ballooning or surgery. Which drug is part of medical management?","options":["Beta-blocker","Pimobendan","Spironolactone","Hydroxyurea","Sildenafil"],"correct":0,"why":"Newfoundlands top the SAS breed list, and this is the classic murmur and echo picture. The fixed obstruction causes LV pressure overload and concentric hypertrophy, with poor ventricular filling and coronary perfusion. The treatment slide lists beta-blockers for relaxation, decreasing afterload, and arrhythmias, plus exercise restriction with no bursts. A gradient over 100-125 mmHg carries a poor prognosis, with more than 50% dying suddenly within 3 years.","wrong":{"1":"Pimobendan is listed for tricuspid dysplasia and for cats with a VSD and volume overload. It is not on the SAS treatment slide.","2":"Spironolactone belongs to the tricuspid dysplasia treatment list, not SAS.","3":"Hydroxyurea treats erythrocytosis in tetralogy of Fallot.","4":"Sildenafil treats pulmonary hypertension in a reversed PDA."}},{"lec":"Arrhythmias Part 1","stem":"A 10-year-old male neutered German Shepherd Dog has VPCs 24 hours after a splenectomy. He is bright, with strong pulses and a systolic blood pressure of 120 mmHg. Which ECG finding, if present, would most support starting antiarrhythmic therapy?","options":["Escape beats after pauses","Ventricular rate near sinus rate","Respiratory variation in R-R","Prolonged P-R interval","R on T phenomenon"],"correct":4,"why":"The slide \"Generalities to treat\" lists patient compromise, sustained or rapid paroxysmal tachycardia, multiform complexes, and close coupling (R on T phenomenon). A VPC landing on the preceding T wave is close coupling, a lecture criterion for treatment. Arrhythmias after splenic disease usually resolve, so a stable dog without these features can be watched. When treatment is needed, lidocaine and beta-blockers are usually first line.","wrong":{"0":"Escape beats are not premature, so the slide says they are not VPCs at all.","1":"Ventricular beats at a rate similar to the sinus rate describe AIVR, which needs no specific treatment unless it becomes rapid.","2":"Rate that rises with inspiration and falls with expiration is sinus arrhythmia, a normal rhythm from vagal tone.","3":"A long P-R interval is first-degree AV block, a conduction finding that does not affect VPC treatment."}},{"lec":"Congestive Heart Failure","stem":"A 9-year-old male Labrador Retriever has labored breathing and abdominal distension. A POCUS exam shows ascites and right ventricular hypertrophy. There are no B-lines, and the left atrium is normal in size. Which interpretation fits these POCUS findings?","options":["Left-sided congestive heart failure","Right-sided congestive heart failure","Pulmonary hypertension","Pericardial disease","Tricuspid dysplasia"],"correct":2,"why":"The POCUS slide gives three canine patterns: B-lines with LA enlargement means treat for CHF, ascites with RA enlargement means treat for CHF, and ascites with RV hypertrophy means pulmonary hypertension. This dog has the third pattern. Pulmonary hypertension is also on the jugular pulse slide as a cause of right-sided failure.","wrong":{"0":"Left-sided CHF on POCUS is B-lines with LA enlargement. This dog has neither.","1":"Ascites with RA enlargement is the slide's pattern for right-sided CHF. RV hypertrophy with ascites points to pulmonary hypertension.","3":"Pericardial disease raises venous pressure and makes complexes small on ECG, but the slide's RV hypertrophy pattern is pulmonary hypertension.","4":"Tricuspid dysplasia is a congenital cause of right heart enlargement and right CHF. The slide's POCUS pattern for ascites with RV hypertrophy is pulmonary hypertension."}},{"lec":"CBL","stem":"A 7-year-old Standardbred mare has raced poorly in her last two starts. At rest she is bright, and her rhythm is irregular. A tracheal wash shows hemosiderin-laden macrophages and no white blood cells. What does the tracheal wash indicate?","options":["Respiratory infection","Allergic airway disease","Pulmonary edema","Previous hemorrhage","Myocardial damage"],"correct":3,"why":"In the CBL racehorse, the tracheal wash showed hemosiderin but no white blood cells. The diagnostic plan read this as evidence of previous hemorrhage (exercise-induced pulmonary hemorrhage on the slide image), with no evidence of a respiratory infection. Hemosiderin is a blood pigment left in macrophages after bleeding. The final diagnosis for that horse was atrial fibrillation with no underlying cause found.","wrong":{"0":"Infection would bring white blood cells. The CBL table reads \"no WBC\" as no evidence of a respiratory infection.","1":"Allergic airway disease is the common cause of a bronchial pattern on radiographs. Hemosiderin points to old bleeding.","2":"Pulmonary edema is fluid in the alveoli, not pigment left in macrophages after hemorrhage.","4":"Myocardial damage is assessed with cardiac troponins, which were within normal limits in the CBL horse."}},{"lec":"Thoracic Imaging","stem":"A 6-year-old dog has a fever and a soft cough. On radiographs, a region of increased opacity occupies the right cranial lung lobe and lacks the sharp margins of a mass. Which additional finding is the hallmark of an alveolar pattern?","options":["Ring shadows","Air bronchogram","Tram lines","Hazy heterogeneous opacity","Tail joining a vessel"],"correct":1,"why":"The alveolar pattern forms when alveolar air is replaced by exudate, hemorrhage, or edema fluid. Its features are an air bronchogram (the hallmark), a lobar sign, and intense opacity without the sharp margins of a mass. An air bronchogram is an air-filled bronchus crossing abnormal lung. It needs air left in the bronchi and enough alveolar change to provide contrast.","wrong":{"0":"Ring shadows (donuts) are bronchi seen end-on with thick walls, part of the bronchial pattern.","2":"Tram lines are thickened parallel bronchial walls, the other sign of a bronchial pattern.","3":"A hazy, heterogeneous opacity is the lecture's description of an interstitial pattern.","4":"A connecting \"tail\" identifies an end-on vessel next to an airway, not an alveolar pattern."}},{"lec":"Acquired Cardiac Diseases","stem":"An 11-year-old male neutered Shih Tzu has a grade III/VI holosystolic murmur at the left apex and has coughed for 3 weeks. His resting respiratory rate at home is normal. NT-proBNP is within the reference interval. What is the most likely cause of the cough?","options":["Left-sided congestive heart failure","Chordae tendineae rupture","Cardiogenic pulmonary edema","Pulmonary hypertension","Primary respiratory disease"],"correct":4,"why":"The valvular endocardiosis slide is explicit: a dog with a cough and clinical signs but a normal or near-normal NT-proBNP more likely has respiratory disease. NT-proBNP rises with ventricular stretch, so it should be elevated with significant heart disease. The normal resting respiratory rate, the earliest sign of pulmonary edema, supports this. The murmur fits MMVD, but it does not explain the cough.","wrong":{"0":"CHF should raise NT-proBNP and the resting respiratory rate, and neither is elevated.","1":"Chordae rupture is a listed sequela of endocardiosis, but it is a cardiac cause, and a normal NT-proBNP points away from heart disease.","2":"Pulmonary edema would raise the resting respiratory rate, which the slide calls its earliest sign.","3":"Pulmonary hypertension is a POCUS diagnosis (ascites with RV hypertrophy), and nothing here suggests it."}},{"lec":"Arrhythmias Part 1","stem":"A 12-year-old female spayed Cocker Spaniel has episodes of weakness. On lead II, every conducted beat has the same P-R interval, but some P waves are not followed by a QRS complex. Which rhythm is this?","options":["Second-degree, Mobitz II","Second-degree, Mobitz I","First-degree AV block","Third-degree (complete) AV block","Sick sinus syndrome"],"correct":0,"why":"Second-degree AV block is regularly irregular, with some P waves not conducted. In Mobitz type II the P-R interval stays steady, and the slide calls it more suggestive of nodal disease than type I. The heart block poem summarizes it: \"If some Ps don't get through, then you have Mobitz II.\" The slide's treatment is a pacemaker, since medical therapy is often ineffective.","wrong":{"1":"Mobitz type I (Wenckebach) lengthens the P-R before the dropped beat: \"longer, longer, longer, drop.\" This P-R is steady.","2":"In first-degree block every P is conducted, just with a long P-R (\"R far from P\"). Here some P waves are blocked.","3":"In third-degree block there is no relationship between P waves and QRS complexes. Here conducted beats keep a fixed P-R.","4":"Sick sinus syndrome is a bradycardia-tachycardia syndrome with prolonged asystole and paroxysmal SVT, not blocked P waves."}},{"lec":"Congenital Cardiac Conditions","stem":"A 1-year-old domestic shorthair cat has a split second heart sound. Echocardiography confirms an atrial septal defect with right atrial and right ventricular enlargement. Which type of atrial septal defect is more common in this species?","options":["Ostium secundum defect","Membranous VSD","Ostium primum defect","Tetralogy of Fallot","Tricuspid dysplasia"],"correct":2,"why":"The ASD slide separates the types by species: fossa ovalis or ostium secundum defects are more common in dogs, while ostium primum (endocardial cushion) defects are more common in cats. A split S2 is possible, and severe defects can show RA or RV enlargement, as here. ASDs are also listed in ruminants and pigs.","wrong":{"0":"Ostium secundum (fossa ovalis) defects are the type more common in dogs.","1":"A VSD is usually in the membranous septum, but this defect is between the atria.","3":"TOF includes a VSD, pulmonic stenosis, an overriding aorta, and RV hypertrophy, not an ASD.","4":"The slides warn that a VSD can look like tricuspid dysplasia on POCUS in cats, but echo here confirmed an ASD."}},{"lec":"Interpreting ECGs","stem":"A 7-year-old male neutered Golden Retriever has lethargy and exercise intolerance. His ECG shows sinus rhythm at 150 bpm, and the complexes are small in every lead. Which of the following could explain the small complexes?","options":["Pericardial effusion","Hyperkalemia","Left ventricular enlargement","Fever","Hyperthyroidism"],"correct":0,"why":"The \"Problems\" slide lists causes of low-amplitude complexes: pleural effusion, pericardial effusion, obesity, hypothyroidism, pneumothorax, diffuse myocardial disease, and normal variation. Pericardial effusion is the only listed cause among these options. Pericardial disease also raises venous pressure and is on the jugular pulse slide in the CHF lecture.","wrong":{"1":"Hyperkalemia is a cause of bradycardia and atrial standstill on the slides, not of low-amplitude complexes.","2":"LV enlargement makes the R wave taller, the opposite of small complexes.","3":"Fever is a cause of sinus tachycardia, not low-amplitude complexes.","4":"Hypothyroidism is on the low-amplitude list. Hyperthyroidism is a cause of sinus tachycardia instead."}},{"lec":"CBL","stem":"An 8-year-old male Irish Wolfhound has exercise intolerance. His heart rhythm is irregularly irregular with pulses of variable intensity, at 190 bpm. The ECG shows no recognizable P waves, only fine baseline undulations, with normal-looking QRS complexes. NT-proBNP is elevated, and echocardiography shows dilated chambers with poor contractility. Which final diagnosis best fits?","options":["DCM with VPCs","MMVD with atrial fibrillation","DCM with atrial fibrillation","ARVC with ventricular tachycardia","Sick sinus syndrome"],"correct":2,"why":"An irregularly irregular rhythm in which normal P waves are replaced by f waves is atrial fibrillation. Dilated chambers with poor contractility in a giant breed (Irish Wolfhounds are on the DCM list) is DCM, and the slides list AF and VPCs as common sequelae. This matches the CBL's final diagnosis for the Doberman: dilated cardiomyopathy with atrial fibrillation. AF is often found with marked atrial enlargement and lowers cardiac output.","wrong":{"0":"VPCs are a common DCM sequela too, but they are premature ventricular beats that look different from the normal complexes. This rhythm has no P waves and uniformly normal-looking QRS complexes.","1":"MMVD affects older small to mid-sized breeds, and CHF usually comes before pump function declines. This echo shows poor contractility in a giant breed.","3":"ARVC causes VPCs and VT, often with a normal-sized heart. This dog has dilated chambers and normal QRS complexes.","4":"Sick sinus syndrome alternates prolonged asystole with paroxysmal SVT, mainly in older female Miniature Schnauzers."}},{"lec":"Congestive Heart Failure","stem":"An 11-year-old Cavalier King Charles Spaniel with stage C myxomatous mitral valve disease is discharged on furosemide, pimobendan, benazepril, and spironolactone. Which value needs monitoring specifically because of the spironolactone?","options":["Serum creatinine","Resting respiratory rate","Systolic blood pressure","Packed cell volume","Serum potassium"],"correct":4,"why":"Spironolactone is an aldosterone antagonist, and the chronic CHF therapy slide's instruction for it is to monitor K+. Furosemide and ACE inhibitors carry the renal recheck at 3 days. Pimobendan is the positive inotrope (PDE III inhibitor, ionodilator). Each drug in a combination has its own monitoring point.","wrong":{"0":"Renal values are rechecked at 3 days for furosemide and for ACE inhibitors such as benazepril, not specifically for spironolactone.","1":"Resting respiratory rate is the owner's home check for pulmonary edema, not a drug-specific value.","2":"Blood pressure monitoring is the slides' note for IV amiodarone. The spironolactone point is potassium.","3":"PCV is followed in tetralogy of Fallot for erythrocytosis, not with spironolactone."}},{"lec":"Acquired Cardiac Diseases","stem":"A 10-year-old female Miniature Schnauzer has episodic weakness and fainting. A Holter recording shows long sinus pauses that alternate with bursts of supraventricular tachycardia. The owner asks whether medication alone can control it. Which treatment is ultimately recommended?","options":["Oral hyoscyamine","Diltiazem alone","Terbutaline with atenolol","Pacemaker implantation","Digoxin"],"correct":3,"why":"Older female Miniature Schnauzers with prolonged asystole and paroxysmal SVT have sick sinus syndrome (bradycardia-tachycardia syndrome). Signs include episodic weakness, syncope, and Stokes-Adams seizures. The treatment slide explains why drugs fail: drugs that help the bradycardia worsen the SVT, and drugs for the tachycardia worsen the bradycardia. Anticholinergics or sympathomimetics can be tried, but the treatment is ultimately a pacemaker.","wrong":{"0":"Anticholinergics can be tried for the bradycardia, but the slide warns they worsen the paroxysmal SVT.","1":"Diltiazem slows the tachycardia, but drugs for the tachycardia worsen the bradycardia.","2":"Pairing a sympathomimetic with a beta-blocker sets one drug against the other. The slide's answer is a pacemaker.","4":"Digoxin is a drug for tachycardia (SVT), and the slide warns that drugs for the tachycardia worsen the bradycardia."}},{"lec":"Thoracic Imaging","stem":"On a lateral thoracic radiograph of a healthy 8-year-old dog, several small round opacities are seen. One lies directly beside an airway and has a short linear \"tail\" joining it. What is the most likely identity of that opacity?","options":["Pulmonary osseous metaplasia","End-on pulmonary vessel","Metastatic nodule","Cavitary nodule","Bronchial mineralization"],"correct":1,"why":"The \"normal nodules\" slide separates these look-alikes. An end-on vessel lies next to an airway, and the connecting part of the vessel (the \"tail\") is often visible. Pulmonary osteomas (osseous metaplasia, heterotopic bone) are not next to a bronchus and have no tail. The lecture warns that not everything is neoplasia and that nodules must be read with the signalment and history.","wrong":{"0":"Osteomas (osseous metaplasia) are small and benign too, but they are not adjacent to a bronchus and have no tail.","2":"The lecture warns that not every nodule is neoplasia, and a tail joining an opacity next to an airway marks a vessel.","3":"Cavitary nodules (abscess or tumor) show a cavity, not a connecting vascular tail.","4":"Bronchial mineralization follows chronic bronchitis in cats or hyperadrenocorticism in dogs and appears in the bronchial wall, not as a tailed dot."}}];
+var LET = ["A", "B", "C", "D", "E"];
+var N = QS.length;
+
+function pctOf(right, n) { return n ? Math.round(100 * right / n) : 0; }
+function band(p) { return p < 50 ? "under-50" : (p < 70 ? "50-69" : (p < 85 ? "70-84" : "85-up")); }
+function gc(name) { try { if (window.goatcounter && window.goatcounter.count) { window.goatcounter.count({ path: name, title: name, event: true }); } } catch (e) {} }
+function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function toTop() { try { window.scrollTo(0, 0); } catch (e) {} }
+function blank() { var a = []; for (var i = 0; i < N; i++) a.push(null); return a; }
+function allIdx() { var a = []; for (var i = 0; i < N; i++) a.push(i); return a; }
+
+// first: first-try answer per question for this attempt; answers: latest answer (retries update it)
+// round: question indices in the current pass; fired: GoatCounter events already sent this attempt
+function freshAttempt() { return { first: blank(), answers: blank(), round: allIdx(), retry: false, cur: 0, sel: null, done: false, fired: {}, roundDone: {} }; }
+var S = freshAttempt();
+S.screen = "disclaimer";
+var KEY = "t4-weekly-" + CFG.id;
+function store(val) { try { window.localStorage.setItem(KEY, JSON.stringify(val)); } catch (e) {} }
+function loadSaved() { try { var v = window.localStorage.getItem(KEY); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+function save() { store({ first: S.first, answers: S.answers, round: S.round, retry: S.retry, cur: S.cur, done: S.done, fired: S.fired, roundDone: S.roundDone || {} }); }
+function validSaved(v) { return v && v.first && v.first.length === N && v.answers && v.answers.length === N && v.round && v.round.length && v.fired; }
+function fire(ev) { if (S.fired[ev]) return; S.fired[ev] = true; gc(CFG.id + "-" + ev); }
+
+function roundAnswered() { return S.round.filter(function (i) { return isCheckedInRound(i); }).length; }
+function isCheckedInRound(i) { return S.retry ? !!(S.roundDone && S.roundDone[i]) : S.first[i] !== null; }
+function shownAnswer(i) { return S.retry && S.round.indexOf(i) >= 0 && !(S.roundDone && S.roundDone[i]) ? null : S.answers[i]; }
+
+function score() {
+  var R = { right: 0, now: 0, byLec: {}, order: [] };
+  QS.forEach(function (q, i) {
+    var ok = S.first[i] === q.correct;
+    if (ok) R.right++;
+    if (S.answers[i] === q.correct) R.now++;
+    if (!R.byLec[q.lec]) { R.byLec[q.lec] = { right: 0, n: 0 }; R.order.push(q.lec); }
+    R.byLec[q.lec].n++; if (ok) R.byLec[q.lec].right++;
+  });
+  R.pct = pctOf(R.right, N);
+  R.review = R.order.filter(function (l) { return R.byLec[l].right < R.byLec[l].n; });
+  return R;
+}
+function stillMissed() { var m = []; QS.forEach(function (q, i) { if (S.answers[i] !== q.correct) m.push(i); }); return m; }
+
+var app = document.getElementById("app");
+
+function disclaimerScreen() {
+  app.innerHTML = '<section class="sheet"><h2>Before you start</h2><div class="notice">' +
+    '<p>This practice set is a resource to help you pinpoint where to spend more time fixing knowledge gaps.</p>' +
+    '<p>The questions are AI generated and based on the lecture slides. Faculty are the experts. They likely shared more context in lecture that is not on the slides.</p>' +
+    '<p><b>Best practice:</b> review your class notes and talk with faculty about any topic you are unsure about.</p>' +
+    '<p>Think of this resource as a tool to help you decide how to spend your study time. Do not make this resource, or any AI resource, the only tool you use to prepare for your final exam.</p>' +
+    '<p><b>Your privacy:</b> your answers and scores are not collected, saved by us, or shared. They stay in this browser on your device. The site only counts visits anonymously, with no names or personal information.</p></div>' +
+    '<label class="agree"><input type="checkbox" id="agree"> I understand</label>' +
+    '<div class="navrow"><span></span><button class="primary" type="button" id="cont" disabled>Continue</button></div></section>';
+  var a = document.getElementById("agree"), c = document.getElementById("cont");
+  a.onchange = function () { c.disabled = !a.checked; };
+  c.onclick = function () {
+    if (!a.checked) return;
+    gc(CFG.id + "-disclaimer-ok");
+    var v = loadSaved();
+    if (validSaved(v) && (v.done || v.first.some(function (x) { return x !== null; }))) { S.screen = "resume"; S.saved = v; }
+    else beginAttempt();
+    render(); toTop();
+  };
+}
+
+function resumeScreen() {
+  var v = S.saved, n = v.first.filter(function (x) { return x !== null; }).length;
+  app.innerHTML = '<section class="sheet"><h2>' + esc(CFG.title) + '</h2>' +
+    '<p>' + (v.done ? "You finished this set on this device before." : "You have checked " + n + " of " + N + " questions in this set on this device.") + '</p>' +
+    '<div class="navrow"><button type="button" id="fresh">Start over</button><button class="primary" type="button" id="resume">' + (v.done ? "See your results" : "Resume where you left off") + '</button></div></section>';
+  document.getElementById("fresh").onclick = function () { beginAttempt(); render(); toTop(); };
+  document.getElementById("resume").onclick = function () {
+    S.first = v.first; S.answers = v.answers; S.round = v.round; S.retry = !!v.retry; S.cur = v.cur || 0; S.done = !!v.done; S.fired = v.fired; S.sel = null;
+    S.roundDone = {};
+    if (S.retry) S.round.forEach(function (i) { if (S.answers[i] !== null && v.roundDone && v.roundDone[i]) S.roundDone[i] = true; });
+    S.screen = S.done && !S.retry ? "results" : "quiz";
+    if (S.screen === "quiz") fire("start");
+    render(); toTop();
+  };
+}
+
+function beginAttempt() {
+  S = freshAttempt(); S.screen = "quiz";
+  fire("start"); save();
+}
+
+function gridHtml() {
+  var h = '<div class="grid">';
+  QS.forEach(function (q, i) {
+    var c = [], a = shownAnswer(i), out = S.retry && S.round.indexOf(i) < 0;
+    if (a !== null) c.push(a === q.correct ? "r-ok" : "r-bad");
+    if (out) c.push("skip");
+    if (S.screen === "quiz" && i === S.cur) c.push("cur");
+    var st = a === null ? "not answered" : (a === q.correct ? "correct" : "missed");
+    h += '<button type="button" class="' + c.join(" ") + '" data-go="' + i + '" aria-label="Question ' + (i + 1) + ', ' + st + '">' + (i + 1) + '</button>';
+  });
+  return h + '</div>';
+}
+function bindGrid() { Array.prototype.forEach.call(document.querySelectorAll("[data-go]"), function (b) { b.onclick = function () { S.cur = +b.getAttribute("data-go"); S.sel = null; S.screen = "quiz"; save(); render(); toTop(); }; }); }
+
+function nextUnanswered() { for (var k = 0; k < S.round.length; k++) { if (!isCheckedInRound(S.round[k])) return S.round[k]; } return -1; }
+
+function quizScreen() {
+  var i = S.cur, q = QS[i], a = shownAnswer(i), done = a !== null, inRound = S.round.indexOf(i) >= 0;
+  var cnt = roundAnswered(), tot = S.round.length;
+  var h = '<section class="sheet"><div class="qhead"><span class="qnum">Question ' + (i + 1) + ' of ' + N + '</span><span class="meta">' + (S.retry ? "Retry round: " : "") + cnt + ' of ' + tot + ' checked</span></div>' +
+    '<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="' + tot + '" aria-valuenow="' + cnt + '"><i style="width:' + pctOf(cnt, tot) + '%"></i></div>' +
+    '<p class="stem">' + esc(q.stem) + '</p>';
+  if (!done && !inRound) {
+    h += '<p class="meta">This question is not part of the retry round.</p>';
+  }
+  if (!done) {
+    q.options.forEach(function (o, j) { h += '<button type="button" class="opt' + (S.sel === j ? " sel" : "") + '" data-opt="' + j + '" aria-pressed="' + (S.sel === j) + '"' + (inRound ? "" : " disabled") + '><span class="let">' + LET[j] + '</span><span class="txt">' + esc(o) + '</span></button>'; });
+  } else {
+    q.options.forEach(function (o, j) {
+      var c = j === q.correct ? " correct" : (j === a ? " wrongpick" : "");
+      var tag = j === q.correct ? " (correct answer)" : (j === a ? " (your answer)" : "");
+      h += '<div class="opt' + c + '"><span class="let">' + LET[j] + '</span><span class="txt">' + esc(o) + '<b>' + tag + '</b></span></div>';
+    });
+    var ok = a === q.correct;
+    h += '<div class="callout' + (ok ? " ok" : "") + '" id="verdict"><b>' + (ok ? "Correct." : "Not quite. The answer is " + LET[q.correct] + ".") + '</b></div>' +
+      '<p><span class="meta">Lecture:</span> <span class="pill" id="lec">' + esc(q.lec) + '</span></p>' +
+      '<div class="why"><b>Why ' + LET[q.correct] + '. ' + esc(q.options[q.correct]) + ' is correct:</b> ' + esc(q.why) + '</div>';
+    if (!ok) h += '<div class="pick"><b>Why your answer, ' + LET[a] + '. ' + esc(q.options[a]) + ', misses:</b> ' + esc(q.wrong[a]) + '</div>';
+    h += '<details class="others" id="others"><summary>Why the other options miss</summary>';
+    q.options.forEach(function (o, j) { if (j !== q.correct) h += '<p><b>' + LET[j] + '. ' + esc(o) + ':</b> ' + esc(q.wrong[j]) + '</p>'; });
+    h += '</details>';
+  }
+  var nu = nextUnanswered(), pos = S.round.indexOf(i);
+  h += '<div class="navrow"><span></span>';
+  if (!done && inRound) h += '<button type="button" class="primary" id="check"' + (S.sel === null ? " disabled" : "") + '>Check answer</button>';
+  else if (nu < 0) h += '<button type="button" class="teal" id="finish">See results</button>';
+  else h += '<button type="button" class="primary" id="next">Next question</button>';
+  h += '</div></section>' +
+    '<section class="sheet"><h3 style="margin-top:0">Question navigator</h3>' + gridHtml() +
+    '<div class="legend">Green = correct, red = missed. Select a number to go to that question.</div></section>';
+  app.innerHTML = h;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-opt]"), function (b) { b.onclick = function () { S.sel = +b.getAttribute("data-opt"); render(); }; });
+  var ck = document.getElementById("check");
+  if (ck) ck.onclick = function () {
+    if (S.sel === null) return;
+    S.answers[i] = S.sel;
+    if (!S.retry) S.first[i] = S.sel; else S.roundDone[i] = true;
+    S.sel = null; save(); render();
+  };
+  var nx = document.getElementById("next");
+  if (nx) nx.onclick = function () {
+    var target = -1;
+    for (var k = pos + 1; k < S.round.length; k++) { if (!isCheckedInRound(S.round[k])) { target = S.round[k]; break; } }
+    if (target < 0) target = nu;
+    S.cur = target; S.sel = null; save(); render(); toTop();
+  };
+  var fn = document.getElementById("finish");
+  if (fn) fn.onclick = finish;
+  bindGrid();
+}
+
+function finish() {
+  S.done = true; S.screen = "results"; S.sel = null;
+  if (!S.fired.complete) { var R = score(); fire("complete"); fire("score-" + band(R.pct)); }
+  if (S.retry) S.lastRetry = { right: S.round.filter(function (i) { return S.answers[i] === QS[i].correct; }).length, n: S.round.length };
+  S.retry = false; S.round = allIdx(); S.roundDone = {};
+  save(); render(); toTop();
+}
+
+function resultsScreen() {
+  var R = score(), miss = stillMissed();
+  var h = '<section class="sheet"><h2>Your results</h2><div class="big" id="score">' + R.right + ' of ' + N + ' (' + R.pct + '%)</div>' +
+    '<p class="meta">First try on each question.' + (R.now !== R.right ? ' After retrying missed questions: ' + R.now + ' of ' + N + '.' : '') + '</p>';
+  if (S.lastRetry) h += '<p class="meta">Last retry round: ' + S.lastRetry.right + ' of ' + S.lastRetry.n + ' correct.</p>';
+  if (R.review.length) {
+    h += '<div class="callout" id="review"><b>Review these lectures</b><ul>';
+    R.review.forEach(function (l) { h += '<li>' + esc(l) + ' (' + R.byLec[l].right + ' of ' + R.byLec[l].n + ')</li>'; });
+    h += '</ul></div>';
+  } else h += '<div class="callout ok" id="review"><b>No misses in this set.</b> Try the other set for this week to keep testing yourself.</div>';
+  h += '<h3>Score by lecture</h3><table id="bylec"><tr><th class="c1">Lecture</th><th class="num c2">Score</th></tr>';
+  R.order.forEach(function (l) { var r = R.byLec[l]; h += '<tr class="' + (r.right < r.n ? "low" : "") + '"><td>' + esc(l) + '</td><td class="num">' + r.right + ' / ' + r.n + '</td></tr>'; });
+  h += '</table>' +
+    '<h3>What to do next</h3><ol class="steps"><li><b>Go back to the lectures listed above.</b> Check those topics against your class notes and bring questions to faculty.</li>' +
+    '<li><b>Retry your misses.</b> Read the last line of the question first, then read the case looking for the clues it asks about.</li>' +
+    '<li><b>Try the other set.</b> It covers the same week with new questions.</li></ol>' +
+    '<div class="navrow"><button type="button" id="again">Start over</button>' + (miss.length ? '<button type="button" class="primary" id="retry">Retry missed questions only (' + miss.length + ')</button>' : '<span></span>') + '</div>' +
+    '<div class="links"><a href="' + CFG.other + '">' + esc(CFG.otherLabel) + '</a><a href="index.html">All weekly sets</a></div></section>' +
+    '<section class="sheet"><h3 style="margin-top:0">Review any question</h3>' + gridHtml() + '<div class="legend">Green = correct, red = missed. Select a number to see the question and explanation.</div></section>';
+  app.innerHTML = h;
+  var rt = document.getElementById("retry");
+  if (rt) rt.onclick = function () {
+    S.round = stillMissed(); S.retry = true; S.roundDone = {}; S.done = false; S.cur = S.round[0]; S.sel = null; S.screen = "quiz"; S.lastRetry = null;
+    save(); render(); toTop();
+  };
+  document.getElementById("again").onclick = function () { beginAttempt(); render(); toTop(); };
+  bindGrid();
+}
+
+function render() {
+  if (S.screen === "disclaimer") disclaimerScreen();
+  else if (S.screen === "resume") resumeScreen();
+  else if (S.screen === "quiz") quizScreen();
+  else resultsScreen();
+}
+render();
+</script>
+<script data-goatcounter="https://learningwithdra.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

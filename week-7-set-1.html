@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="author" content="Dr. Renae Azziz">
+<title>Week 7 Systems 4 IIO: Set 1 | T4 Weekly Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root {
+  --navy:#14294B; --teal:#1F7A8C; --aqua:#E8F4F6; --yellow:#F5C518; --ink:#16202E; --muted:#4F5D6E; --rule:#C9D6DD;
+  --bg:#FBFCFC; --paper:#FFFFFF; --on:#FFFFFF; --red:#B8392F; --redbg:#FBECEA; --green:#2E7D4F; --greenbg:#E7F3EC;
+  --serif:Caladea, Cambria, Georgia, serif; --sans:"Source Sans 3", "Segoe UI", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --navy:#A9C7E8; --teal:#62B7C8; --aqua:#1A3140; --ink:#E4EAF0; --muted:#A6B4C2; --rule:#33465C;
+    --bg:#0F1826; --paper:#14202F; --on:#0F1826; --red:#F0948A; --redbg:#3A1F1E; --green:#86CDA2; --greenbg:#17301F;
+  }
+}
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; font-family:var(--serif); color:var(--ink); background:var(--bg); font-size:17px; line-height:1.55; overflow-wrap:break-word; }
+header { background:var(--bg); border-bottom:3px solid var(--navy); position:sticky; top:0; z-index:5; }
+.hwrap { max-width:760px; margin:0 auto; padding:10px 16px 9px; }
+.kicker { font-family:var(--sans); font-size:13px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--teal); text-decoration:none; }
+header h1 { font-size:21px; margin:0; color:var(--navy); line-height:1.25; }
+main { max-width:760px; margin:0 auto; padding:18px 16px 32px; }
+section.sheet { background:var(--paper); border:1px solid var(--rule); border-radius:2px; padding:22px 24px; margin-bottom:18px; }
+h2 { color:var(--navy); margin:0 0 12px; font-size:26px; line-height:1.25; }
+h3 { color:var(--navy); margin:22px 0 8px; font-size:19px; padding-bottom:4px; border-bottom:1px solid var(--rule); }
+p { margin:0 0 12px; }
+a { color:var(--teal); font-weight:600; }
+button, .btn { font-family:var(--sans); font-size:16px; font-weight:600; border-radius:3px; border:1px solid var(--navy); background:var(--paper); color:var(--navy); padding:9px 16px; cursor:pointer; line-height:1.3; text-decoration:none; display:inline-block; text-align:center; }
+button.primary { background:var(--navy); color:var(--on); }
+button.teal { background:var(--teal); border-color:var(--teal); color:var(--on); }
+button:disabled { opacity:.4; cursor:default; }
+button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible { outline:3px solid var(--yellow); outline-offset:2px; }
+ol.steps { padding-left:22px; }
+ol.steps li { margin-bottom:8px; }
+.notice { border-left:4px solid var(--yellow); background:var(--aqua); padding:14px 16px; margin:0 0 16px; }
+.notice p:last-child { margin-bottom:0; }
+.agree { font-family:var(--sans); font-size:17px; font-weight:600; display:flex; align-items:center; gap:10px; margin:6px 0 4px; cursor:pointer; }
+.agree input { width:22px; height:22px; margin:0; accent-color:var(--navy); }
+.qhead { display:flex; justify-content:space-between; align-items:baseline; gap:6px 12px; flex-wrap:wrap; margin-bottom:8px; }
+.qnum { color:var(--navy); font-weight:700; font-size:21px; }
+.meta { font-family:var(--sans); color:var(--muted); font-size:14px; }
+.prog { height:8px; background:var(--aqua); border:1px solid var(--rule); overflow:hidden; margin:0 0 14px; }
+.prog i { display:block; height:100%; background:var(--teal); }
+.stem { margin:0 0 16px; padding-top:10px; border-top:1px solid var(--rule); white-space:pre-wrap; }
+.opt { display:flex; align-items:flex-start; gap:12px; width:100%; text-align:left; border:1px solid var(--rule); background:var(--paper); color:var(--ink); border-radius:3px; padding:10px 12px; margin-bottom:8px; font-family:var(--serif); font-weight:400; font-size:inherit; }
+.opt .let { flex:0 0 30px; height:30px; border:1px solid var(--navy); border-radius:50%; color:var(--navy); font-family:var(--sans); font-weight:700; display:flex; align-items:center; justify-content:center; }
+.opt.sel { border-color:var(--navy); background:var(--aqua); box-shadow:inset 3px 0 0 var(--navy); }
+.opt.sel .let { background:var(--navy); color:var(--on); }
+.opt.correct { border-color:var(--green); background:var(--greenbg); }
+.opt.correct .let { background:var(--green); border-color:var(--green); color:var(--on); }
+.opt.wrongpick { border-color:var(--red); background:var(--redbg); }
+.opt.wrongpick .let { background:var(--red); border-color:var(--red); color:var(--on); }
+.opt .txt { padding-top:2px; min-width:0; }
+.navrow { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-top:16px; }
+.grid { display:grid; grid-template-columns:repeat(15, minmax(0, 1fr)); gap:5px; }
+.grid button { padding:6px 0; font-size:14px; font-weight:600; min-width:0; }
+.grid button.cur { outline:3px solid var(--teal); outline-offset:1px; }
+.grid button.r-ok { background:var(--greenbg); border-color:var(--green); color:var(--green); }
+.grid button.r-bad { background:var(--redbg); border-color:var(--red); color:var(--red); }
+.grid button.skip { opacity:.45; }
+.legend { font-family:var(--sans); font-size:14px; color:var(--muted); margin-top:8px; }
+.big { font-size:42px; font-weight:700; color:var(--navy); line-height:1.2; margin-bottom:6px; }
+table { table-layout:fixed; border-collapse:collapse; width:100%; font-size:16px; margin-bottom:10px; }
+th { font-family:var(--sans); font-size:14px; text-transform:uppercase; letter-spacing:.04em; color:var(--navy); text-align:left; padding:6px 8px; border-bottom:2px solid var(--navy); }
+td { border-bottom:1px solid var(--rule); padding:7px 8px; vertical-align:top; }
+td.num, th.num { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+th.c1 { width:70%; } th.c2 { width:30%; }
+tr.low td { background:var(--redbg); }
+tr.low td:first-child { box-shadow:inset 4px 0 0 var(--red); }
+.callout { border:1px solid var(--red); background:var(--redbg); padding:12px 14px; margin:12px 0; }
+.callout b { color:var(--red); }
+.callout.ok { border-color:var(--green); background:var(--greenbg); }
+.callout.ok b { color:var(--green); }
+.callout ul { margin:6px 0 0; padding-left:20px; }
+.why { background:var(--aqua); border-left:4px solid var(--navy); padding:12px 14px; margin-top:12px; }
+.why b { color:var(--navy); }
+.pick { border:1px solid var(--red); border-left-width:4px; padding:12px 14px; margin-top:10px; }
+details.others { margin-top:12px; }
+details.others summary { cursor:pointer; font-family:var(--sans); font-weight:600; color:var(--navy); }
+details.others p { margin:10px 0 0; }
+.pill { display:inline-block; font-family:var(--sans); border:1px solid var(--teal); color:var(--teal); border-radius:2px; padding:1px 8px; font-size:14px; font-weight:600; }
+.links { font-family:var(--sans); font-size:16px; margin:16px 0 0; display:flex; gap:8px 18px; flex-wrap:wrap; }
+.hidden { display:none !important; }
+footer { max-width:760px; margin:0 auto; text-align:center; color:var(--muted); font-size:14px; padding:14px 16px 28px; border-top:1px solid var(--rule); }
+@media (max-width:600px) {
+  body { font-size:16px; }
+  .grid { grid-template-columns:repeat(8, minmax(0, 1fr)); }
+  h2 { font-size:22px; }
+  .big { font-size:34px; }
+  section.sheet { padding:16px 14px; }
+  .navrow button { flex:1 1 40%; }
+  header h1 { font-size:18px; }
+  table { font-size:15px; }
+}
+@media print {
+  header { position:static; }
+  .navrow, .grid, .legend, .prog { display:none !important; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap"><a class="kicker" href="index.html">T4 Weekly Practice</a><h1>Week 7 Systems 4 IIO: Set 1</h1></div>
+</header>
+<main id="app"></main>
+<footer>Question design framework by Dr. R. Azziz, Board Review Strategist, SGU SVM. Study tool only.</footer>
+<script>
+var CFG = {"id":"w7s1","title":"Week 7 Systems 4 IIO: Set 1","other":"week-7-set-2.html","otherLabel":"Try Set 2 for Week 7"};
+var QS = [{"lec":"Sarcomas (OSA, HSA, STSA)","stem":"A 9-year-old FS domestic shorthair cat has a firm subcutaneous mass on the distal left hind limb, where her FeLV vaccine was given 5 months ago. The mass measures 2.8 cm and has grown since a recheck 6 weeks ago. Thoracic radiographs are normal. Fine-needle aspirate cytology shows many inflammatory cells and a few spindle cells and is reported as nondiagnostic. Which of the following is the most appropriate next step?","options":["Incisional biopsy","Excisional biopsy","Marginal excision","Radiation therapy alone","Chemotherapy alone"],"correct":0,"why":"The mass meets the 3-2-1 rule: present more than 3 months after vaccination, larger than 2 cm, and still growing more than 1 month after the injection, so it must be investigated as a feline injection site sarcoma. The lecture states that cytology is supportive but may show lots of inflammation, and when it is not diagnostic, an incisional biopsy is the next step. Excisional biopsy is contraindicated because it increases the risk of recurrence and decreases the disease-free interval and survival. Histologically, these tumors show transition zones where inflammation leads into sarcoma.","wrong":{"1":"Removing the whole mass to get a diagnosis seems efficient. The lecture states plainly that excisional biopsy is contraindicated for a suspected injection site sarcoma, because it raises recurrence and shortens disease-free interval and survival.","2":"A marginal excision shells the tumor out along its pseudocapsule and usually leaves microscopic disease. In cats, soft tissue sarcomas are very locally aggressive, and the first surgery, done by a board-certified surgeon, gives the best chance of local control.","3":"Radiation is used in cats after surgery when margins are incomplete, and alone for sarcomas that cannot be resected. This cat has no diagnosis yet, so tissue comes first.","4":"The NAVLE review states that the role of chemotherapy in feline soft tissue sarcoma is undefined. Treating before a diagnosis also skips the biopsy step."}},{"lec":"Introduction to Oncology and Cancer Treatment","stem":"A 7-year-old MN Labrador retriever with multicentric lymphoma received a chemotherapy treatment 7 days ago. Today he is lethargic and has not eaten since yesterday. Temperature is 104.2°F (40.1°C) and heart rate is 130 bpm. CBC: neutrophils 450/µL (RI 2,270-10,140), platelets 160,000/µL (RI 200,000-500,000), and HCT 38% (RI 37-57%). Which of the following is the most appropriate management?","options":["Oral antibiotics at home","Blood and urine cultures first","Full-dose chemotherapy next cycle","Hospitalize for IV antibiotics","Recheck CBC in 5-7 days only"],"correct":3,"why":"Neutropenia of any degree plus fever is treated as sepsis, and the NAVLE review calls it an emergency. The lecture's plan is to hospitalize in reverse isolation and give IV fluids, IV antibiotics, and other supportive care. Fever usually resolves in 24-48 hours, after which the dog goes home on oral antibiotics. The CBC is rechecked in 5-7 days (rebound neutrophilia is common), antibiotics stop when neutrophils rebound, and the dose of that drug is reduced next time.","wrong":{"0":"Oral antibiotics at home are for normothermic neutropenia (count under 1000 or expected to fall below it) in a dog that is clinically normal. The lecture says a lethargic or febrile patient must be hospitalized.","1":"Collecting cultures sounds thorough, but the lecture states that blood and urine cultures are usually not indicated. Waiting for them delays IV antibiotics in a septic patient.","2":"Continuing the same dose ignores the toxicity. After febrile neutropenia, the lecture indicates a dose reduction of that drug.","4":"A CBC recheck in 5-7 days is part of the follow-up after treatment. On its own it leaves a febrile, neutropenic dog untreated."}},{"lec":"Bone Marrow and Leukemia","stem":"An 8-year-old FS German shepherd mix has had pancytopenia on three CBCs over 6 weeks, with no reticulocyte response and no cause found: HCT 22% (RI 37-55%), neutrophils 1.1 × 10³/µL (RI 3.0-11.5), and platelets 40 × 10³/µL (RI 200-500). A bone marrow aspirate is collected from the proximal humerus, and a CBC is submitted the same day. The pathologist reports that the slides contain blood but no bone marrow spicules. Which of the following is the best interpretation?","options":["Aplastic anemia confirmed","Poor sample or myelofibrosis","Hypocellularity expected for age","Marrow replaced by lymphoma","Myeloid hyperplasia"],"correct":1,"why":"Marrow cellularity is the ratio of hematopoietic cells to fat, and it can only be judged when bone spicules are present. The lecture states that no spicules means an inadequate sample or myelofibrosis. Persistent, unexplained cytopenias, particularly more than one, are the indication for this sample. Aspirates are better for cell lines and cores are better for cellularity, and the marrow is always read in context of the CBC.","wrong":{"0":"Aplastic anemia (all marrow cell lines decreased) fits the pancytopenia, which is why it tempts. Without spicules, cellularity cannot be judged, so nothing can be confirmed.","2":"Cellularity does vary with age, but it is judged from spicules. An aspirate with no spicules is a sample problem or myelofibrosis, not an age effect.","3":"Replacement by lymphoid neoplasia is a cause of decreased cell counts. Seeing it requires marrow cells on the slide, which this sample lacks.","4":"Myeloid hyperplasia comes with infection or inflammation and raises cell counts, often with a left shift. This dog has falling counts and no marrow to examine."}},{"lec":"Lymphoma in Dogs and Cats","stem":"An 11-year-old FS domestic shorthair cat has 3 months of weight loss, intermittent vomiting, and soft stools. Abdominal palpation finds diffusely thickened bowel loops. Ultrasound shows diffuse thickening of the small intestine and a mildly enlarged jejunal lymph node. Aspirate cytology of the node shows mostly small, mature lymphocytes, few intermediate or large lymphocytes, and occasional plasma cells. Which of the following is the most appropriate next step?","options":["Repeat lymph node aspirate","Prednisolone trial","Chlorambucil and prednisolone","Diet change alone","Full-thickness biopsies"],"correct":4,"why":"Small, mature lymphocytes with a few larger cells and plasma cells read as reactive lymphoid hyperplasia, which cannot rule out small cell lymphoma. With imaging and cytology pointing to IBD or small cell lymphoma, the lecture states that biopsies are needed: full thickness by exploratory laparotomy (preferred) or deep endoscopic biopsies. Low-grade alimentary lymphoma makes up about 70% of feline GI lymphoma and is diagnosed by biopsy, because cytology of small mature lymphocytes is not diagnostic. The distinction matters because therapy and prognosis change.","wrong":{"0":"A second aspirate feels like a cheap way to get more cells. Cytology of small, mature lymphocytes is not diagnostic, so another aspirate gives the same answer.","1":"Prednisolone, with diet change, is part of IBD therapy. Starting it before a diagnosis skips the step that decides therapy and prognosis.","2":"Chlorambucil plus prednisolone treats small cell lymphoma, the leading differential. It is not started until biopsy separates lymphoma from IBD.","3":"Diet change is the core of IBD therapy, which is one of the two possibilities. The lecture says tissue is needed to tell them apart."}},{"lec":"Neoplastic vs Non-neoplastic Lesions","stem":"A 10-year-old MN mixed-breed dog has a soft, 3 cm subcutaneous mass on the flank. A first fine-needle aspirate, taken with a 22 g needle and a syringe under negative pressure, produced slides that were mostly blood with very few nucleated cells. The mass is thought to be fragile and vascular. Which technique is most likely to improve the next sample?","options":["Aspiration with more suction","Impression smear of intact skin","Non-aspiration technique","Scraping of the skin surface","Rolled swab of the mass"],"correct":2,"why":"The non-aspiration (capillary) technique uses the needle alone with multiple redirections and is often better for fragile or vascular lesions. The lesson summary states that aspiration is better for exfoliation but increases blood contamination, while non-aspiration gives less blood contamination. A small gauge needle (22-25 g) remains appropriate.","wrong":{"0":"More suction seems likely to pull more cells. Aspiration is the technique that increases blood contamination, so more of it worsens this problem.","1":"Impression smears are made from ulcerated lesions, biopsies, or surgical specimens, blotted first to remove blood. Intact skin over a subcutaneous mass does not give tumor cells.","3":"Scrapings are useful for firm or keratinized lesions. This mass is soft and lies under intact skin.","4":"Swabs are rolled onto slides for ear, vaginal, conjunctival, nasal, and fistula samples. They do not sample a subcutaneous mass."}},{"lec":"Oncology NAVLE Review (Lesson 66)","stem":"A 6-year-old FS Labrador retriever had a soft tissue sarcoma removed from the distal forelimb, and histopathology reports incomplete margins. Thoracic radiographs are normal, and a second surgery to widen the margins is not possible. The owners want long-term tumor control, can bring her in on weekdays for several weeks, accept a higher cost, and want to keep the risk of late side effects low. Which radiation protocol best fits these goals?","options":["Coarse fractionation","Stereotactic body radiation","Fine fractionation","Brachytherapy","Systemic radioisotope"],"correct":2,"why":"Fine fractionation (definitive, curative intent, or conventionally fractionated) gives small doses, usually Monday to Friday, for 18-21 treatments. It is more expensive, aims for definitive or long-term control, decreases the risk of late side effects, and is listed for post-op use after any surgery. The sarcoma lecture also lists radiation therapy for an incompletely excised soft tissue sarcoma when the scar is not revised.","wrong":{"0":"Coarse fractionation is cheaper and needs fewer visits, which appeals to owners. It is palliative intent (larger doses once or twice weekly, 4-6 treatments) and increases the risk of late side effects.","1":"Stereotactic radiation also aims for long-term control, with large doses in 3-5 treatments. The review lists it for discrete tumors (brain, small prostate, OSA), while post-op sites are listed under fine fractionation.","3":"Brachytherapy injects a radioactive isotope into the tumor and is uncommon in veterinary medicine. It is a local option for a tumor, not the listed choice for a post-op site.","4":"Systemic radioisotopes are used for staging scans and for I-131 therapy of feline hyperthyroidism and canine thyroid cancer. They do not treat a limb surgical site."}},{"lec":"Large Animal Tumors","stem":"A 6-year-old Holstein cow has lost weight over 2 months, and several peripheral lymph nodes are enlarged. Herd records show she has been BLV antibody-positive for 3 years and has had a persistent lymphocytosis on two CBCs. The owner asks whether she has lymphoma. Which of the following would confirm the tumor?","options":["Repeat BLV antibody test","Repeat lymphocyte count","Ionized calcium level","Herd BLV prevalence","Node aspirate cytology"],"correct":4,"why":"The lecture states that BLV status and tumor diagnosis answer different questions: a positive BLV test does not equal lymphoma, and persistent lymphocytosis does not equal lymphoma. To confirm the tumor, aspirate an affected site or obtain tissue for histopathology. Enzootic lymphoma is associated with BLV, usually in adult cattle, so her signalment fits, but only the lesion confirms it.","wrong":{"0":"A repeat BLV test only confirms infection she is already known to have. The slide states that a positive BLV test does not equal lymphoma.","1":"Persistent lymphocytosis is tempting evidence of a lymphoid tumor. The slide states that persistent lymphocytosis does not equal lymphoma.","2":"Ionized calcium confirms hypercalcemia when it is present. The lab table notes that none of these changes is specific for neoplasia.","3":"Herd prevalence answers a herd question about BLV spread. It cannot show whether this cow's nodes contain lymphoma."}},{"lec":"CBL Fever (Session 4)","stem":"Two weeks after returning from a large show, a horse at a boarding barn develops fever and hind-limb ataxia, and PCR of a nasal swab and blood is positive for EHV-1. The barn manager wants to vaccinate every horse on the property with a rhinopneumonitis vaccine today. Which of the following best describes the expected effect?","options":["Reduced herd virus circulation","Reliable individual protection","Prevention of EHM in exposed horses","Recovery of the affected horse","Protection of staff from infection"],"correct":0,"why":"The CBL states that recent vaccination for rhinopneumonitis may increase the risk of EHM in the face of an outbreak. However, vaccinating all horses decreases the amount of herpesvirus circulating: it does not seem to confer individual protection but helps the herd. Prevention depends on good biosecurity and on owners and organizers knowing the screening and biosecurity measures.","wrong":{"1":"Vaccines are expected to protect the animal that receives them. The CBL says this vaccine does not really seem to confer individual protection.","2":"Preventing EHM is the hope, but the CBL warns that recent vaccination may increase the risk of EHM during an outbreak.","3":"The sick horse needs supportive care: IV fluids, NSAIDs, sling support, and rectal and bladder care. Vaccination is not part of her treatment plan.","4":"Staff safety matters in any outbreak, but the CBL states that EHM is not zoonotic."}},{"lec":"Sarcomas (OSA, HSA, STSA)","stem":"A 9-year-old MN Great Dane has 3 weeks of worsening right forelimb lameness and a firm swelling at the distal radius. Radiographs show cortical lysis, new bone formation, and a Codman's triangle in the metaphysis, and cytology confirms osteosarcoma. Three-view thoracic radiographs show multiple pulmonary nodules. Which plan follows the lecture's therapeutic approach?","options":["Amputation and carboplatin","Carboplatin alone","Limb-sparing surgery for cure","Local therapy for comfort","Observation without treatment"],"correct":3,"why":"The approach starts with staging (3-view thoracic radiographs, with or without a bone scan and abdominal ultrasound). With metastatic disease, the plan is local therapy for quality of life (amputation, limb spare, radiation, or bisphosphonates) and a discussion of end of life. Systemic therapy for quantity of life is discussed only after local therapy in dogs without metastatic disease. Bone pain comes from microfractures, periosteal disruption, and fractures, which is why local control comes first.","wrong":{"0":"Amputation followed by carboplatin is the standard of care, which makes it tempting. The lecture reserves the systemic therapy discussion for dogs with no metastatic disease at staging.","1":"Chemotherapy does not provide local tumor control, and the lecture says that if pain is not controlled, chemotherapy is not recommended.","2":"Limb-sparing surgery is a local option that depends on location and lesion. It is not curative here: lung metastases are already present, and 90% of dogs die of metastases.","4":"Observation leaves a painful bone tumor untreated. The lecture recommends local therapy for quality of life in every branch of the approach."}},{"lec":"Bone Marrow and Leukemia","stem":"A 7-year-old FS golden retriever is lethargic with pale mucous membranes. CBC: WBC 98.0 × 10³/µL (RI 6.0-17.0), HCT 24% (RI 37-55%), and platelets 62 × 10³/µL (RI 200-500); the smear shows many large blastic cells. A bone marrow aspirate contains 60% blasts, and immunophenotyping shows the blasts are CD34-positive. Which of the following is the most likely diagnosis?","options":["Chronic lymphocytic leukemia","Acute leukemia","Myeloid hyperplasia","Chronic myeloid leukemia","Thrombocythemia"],"correct":1,"why":"Marked leukocytosis with blastic cells in blood is the lecture's pattern for leukemia. Acute leukemias are less differentiated (blasts), while chronic leukemias are well differentiated (mature cells). Blasts are normally under 5% of marrow cells, and more than 20% can indicate acute leukemia. On the immunophenotyping panel, CD34 marks stem cells and acute leukemia, and the anemia and thrombocytopenia fit clones overcrowding the marrow and displacing normal cells.","wrong":{"0":"Lymphocytic leukemia can also cause a very high count. Chronic lymphocytic leukemia is made of mature, well-differentiated cells, not CD34-positive blasts.","2":"Myeloid hyperplasia raises the count with infection or inflammation, with orderly maturation or a left shift of band neutrophils. It does not fill the marrow with blasts.","3":"Chronic myeloid leukemia is a myeloproliferative disease with a high count, but it is a chronic (mature) leukemia. CD34-positive blasts point to an acute leukemia.","4":"Thrombocythemia is a chronic myeloproliferative disease of platelets. This dog's platelets are low."}},{"lec":"Introduction to Oncology and Cancer Treatment","stem":"A 10-year-old MN beagle had a 4 cm subcutaneous mass removed from the thoracic wall. The surgeon dissected along the mass's pseudocapsule, and it \"shelled out\" intact. Histopathology reports a soft tissue sarcoma. Based on this plane of dissection, which result is most likely at the surgical site?","options":["Macroscopic residual disease","Microscopic tumor left","No residual local cancer","Skip lesions only","Distant metastasis"],"correct":1,"why":"The surgical dose table defines a marginal excision as removing the tumor on or adjacent to the pseudocapsule (\"shelled out\"), and it usually leaves microscopic disease. Soft tissue sarcomas look pseudoencapsulated but have poorly defined margins histologically and infiltrate through and along fascial planes. Histologic margins predict recurrence, which is why post-op histopathology always reports them.","wrong":{"0":"Leaving visible tumor behind is the result of an intracapsular excision (piecemeal, curetted, or debulking). This mass came out intact.","2":"Complete removal with no residual local cancer is the result of a radical excision, which takes an entire compartment or structure, such as an amputation.","3":"Possible skip lesions are the result listed for a wide excision, which removes a cuff of normal tissue lateral and deep to the tumor.","4":"Margins describe local disease control. Histopathologic grade, not the plane of dissection, predicts metastasis."}},{"lec":"Oncology NAVLE Review (Lesson 66)","stem":"An 8-year-old FS Scottish terrier has had three episodes of pollakiuria and hematuria in 5 months; each improved on antibiotics and then came back. Urine BRAF mutation testing is negative. Which of the following is the best interpretation?","options":["Cancer is not ruled out","Urothelial carcinoma ruled out","Urothelial carcinoma confirmed","Uncomplicated cystitis confirmed","Breed risk no longer relevant"],"correct":0,"why":"The review states that a positive BRAF urine test confirms cancer, but a negative test does not rule it out. Further testing is indicated in breeds at higher risk (Scottie, Sheltie, beagle, wirehaired fox terrier, Westie) or when a UTI thought to be uncomplicated relapses or recurs, and both apply to this dog. Severe cystitis can be indistinguishable from cancer on urinalysis, imaging, and cytology.","wrong":{"1":"A negative screening result feels reassuring. The review states that a negative BRAF result does not rule out cancer.","2":"Only a positive BRAF result confirms cancer; this result is negative.","3":"Recurrence in a high-risk breed calls for more testing, and a UTI with an underlying tumor is by definition complicated.","4":"Breed risk is exactly why the review says to pursue ultrasound or BRAF testing earlier in these dogs."}},{"lec":"CBL Fever (Session 4)","stem":"A smallholder keeps 12 pigs. Three 4-month-old growers developed fever (105.4°F, 40.8°C), reluctance to move, swollen joints, and skin blotches, and they began eating within 12 hours of procaine penicillin G. The other pigs, including two pregnant sows, are clinically normal, and none has ever been vaccinated. Which plan for the in-contact pigs best follows the case approach?","options":["Vaccinate for immediate protection","Serology on the whole group first","CBC and chemistry on all pigs","Daily temperature checks","No action until more pigs sicken"],"correct":3,"why":"For in-contact pigs, the CBL suggests taking temperatures daily and treating any febrile pig with IM penicillin G. The group should be isolated, remembering the pregnant sows, and the herd health plan, vaccination protocol, and biosecurity reviewed in the following weeks. Vaccination will not help this outbreak quickly, because immunity is not established until 2 weeks after the end of the primary course.","wrong":{"0":"Vaccination is part of the follow-up plan, but the CBL notes that no immunity is established until 2 weeks after the end of the primary course.","1":"Serology was not selected in this case: samples are difficult to obtain and results take time. It is worth pursuing only if the client wants a specific diagnosis to vaccinate against.","2":"The CBL ruled out CBC and biochemistry as unlikely to be revealing and difficult to obtain in pigs.","4":"Waiting ignores that other pigs in the group may still be at risk of mortality. Daily monitoring catches fever early."}},{"lec":"Evidence-Based Medicine Activity","stem":"A 10-year-old MN cocker spaniel had a 2 cm oral malignant melanoma removed with complete margins, and staging found no metastasis. The owner read online about a canine melanoma vaccine (Oncept) and asks what it targets. Which target does this vaccine use to break the immune tolerance of the tumor?","options":["c-kit receptor","XPO1 (CRM1)","Tyrosinase","VEGF receptor","PDGF receptor"],"correct":2,"why":"The literature search example lists Oncept with target tyrosinase and the goal of breaking the immune tolerance of the tumor. Its indication is loco-regionally controlled oral malignant melanoma, which fits this dog, and the initial series of 4 vaccines costs about $5000-6000. Immunotherapy is one of the three main systemic therapy options, and the activity asks you to appraise its level of evidence before recommending it.","wrong":{"0":"c-kit is a target of toceranib (Palladia), an oral small molecule inhibitor of receptor tyrosine kinases. It is not a vaccine target.","1":"XPO1 (CRM1) is inhibited by verdinexor (Laverdia), which keeps tumor suppressor proteins in the nucleus.","3":"VEGFR is another receptor tyrosine kinase blocked by toceranib, not a vaccine antigen.","4":"PDGFR is the third receptor listed for toceranib, a small molecule inhibitor rather than immunotherapy."}},{"lec":"Neoplastic vs Non-neoplastic Lesions","stem":"A 4-year-old intact male dog has a mass on the external genitalia, and the clinician suspects a transmissible venereal tumor (TVT). The aspirate is highly cellular, with discrete round cells that have a round nucleus and a moderate amount of light blue cytoplasm. Which additional finding on the smear would most support TVT over the other round cell tumors?","options":["Lymphoglandular bodies","Flame cells","Blue proteinaceous background","Paranuclear clearing","Background vacuoles"],"correct":4,"why":"The round cell tumor table lists TVT cells with a round nucleus, a moderate amount of light blue cytoplasm with discrete clear vacuoles, and vacuoles in the background. Discrete round cells in a highly cellular sample place the tumor in the round cell category, and the cytoplasmic and background features then separate the types. The chemotherapy principles graph shows TVT as a sensitive tumor that responds to vincristine.","wrong":{"0":"Lymphoglandular bodies are the extra feature listed for lymphoma, another discrete round cell tumor.","1":"Flame cells are listed for plasmacytoma, along with marked pleomorphism and bi- or multinucleation.","2":"A blue proteinaceous background, with common mitotic figures, is the feature listed for histiocytoma.","3":"Paranuclear clearing with an eccentric nucleus is the plasmacytoma pattern, and lymphoma occasionally shows it."}}];
+var LET = ["A", "B", "C", "D", "E"];
+var N = QS.length;
+
+function pctOf(right, n) { return n ? Math.round(100 * right / n) : 0; }
+function band(p) { return p < 50 ? "under-50" : (p < 70 ? "50-69" : (p < 85 ? "70-84" : "85-up")); }
+function gc(name) { try { if (window.goatcounter && window.goatcounter.count) { window.goatcounter.count({ path: name, title: name, event: true }); } } catch (e) {} }
+function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function toTop() { try { window.scrollTo(0, 0); } catch (e) {} }
+function blank() { var a = []; for (var i = 0; i < N; i++) a.push(null); return a; }
+function allIdx() { var a = []; for (var i = 0; i < N; i++) a.push(i); return a; }
+
+// first: first-try answer per question for this attempt; answers: latest answer (retries update it)
+// round: question indices in the current pass; fired: GoatCounter events already sent this attempt
+function freshAttempt() { return { first: blank(), answers: blank(), round: allIdx(), retry: false, cur: 0, sel: null, done: false, fired: {}, roundDone: {} }; }
+var S = freshAttempt();
+S.screen = "disclaimer";
+var KEY = "t4-weekly-" + CFG.id;
+function store(val) { try { window.localStorage.setItem(KEY, JSON.stringify(val)); } catch (e) {} }
+function loadSaved() { try { var v = window.localStorage.getItem(KEY); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+function save() { store({ first: S.first, answers: S.answers, round: S.round, retry: S.retry, cur: S.cur, done: S.done, fired: S.fired, roundDone: S.roundDone || {} }); }
+function validSaved(v) { return v && v.first && v.first.length === N && v.answers && v.answers.length === N && v.round && v.round.length && v.fired; }
+function fire(ev) { if (S.fired[ev]) return; S.fired[ev] = true; gc(CFG.id + "-" + ev); }
+
+function roundAnswered() { return S.round.filter(function (i) { return isCheckedInRound(i); }).length; }
+function isCheckedInRound(i) { return S.retry ? !!(S.roundDone && S.roundDone[i]) : S.first[i] !== null; }
+function shownAnswer(i) { return S.retry && S.round.indexOf(i) >= 0 && !(S.roundDone && S.roundDone[i]) ? null : S.answers[i]; }
+
+function score() {
+  var R = { right: 0, now: 0, byLec: {}, order: [] };
+  QS.forEach(function (q, i) {
+    var ok = S.first[i] === q.correct;
+    if (ok) R.right++;
+    if (S.answers[i] === q.correct) R.now++;
+    if (!R.byLec[q.lec]) { R.byLec[q.lec] = { right: 0, n: 0 }; R.order.push(q.lec); }
+    R.byLec[q.lec].n++; if (ok) R.byLec[q.lec].right++;
+  });
+  R.pct = pctOf(R.right, N);
+  R.review = R.order.filter(function (l) { return R.byLec[l].right < R.byLec[l].n; });
+  return R;
+}
+function stillMissed() { var m = []; QS.forEach(function (q, i) { if (S.answers[i] !== q.correct) m.push(i); }); return m; }
+
+var app = document.getElementById("app");
+
+function disclaimerScreen() {
+  app.innerHTML = '<section class="sheet"><h2>Before you start</h2><div class="notice">' +
+    '<p>This practice set is a resource to help you pinpoint where to spend more time fixing knowledge gaps.</p>' +
+    '<p>The questions are AI generated and based on the lecture slides. Faculty are the experts. They likely shared more context in lecture that is not on the slides.</p>' +
+    '<p><b>Best practice:</b> review your class notes and talk with faculty about any topic you are unsure about.</p>' +
+    '<p>Think of this resource as a tool to help you decide how to spend your study time. Do not make this resource, or any AI resource, the only tool you use to prepare for your final exam.</p>' +
+    '<p><b>Your privacy:</b> your answers and scores are not collected, saved by us, or shared. They stay in this browser on your device. The site only counts visits anonymously, with no names or personal information.</p></div>' +
+    '<label class="agree"><input type="checkbox" id="agree"> I understand</label>' +
+    '<div class="navrow"><span></span><button class="primary" type="button" id="cont" disabled>Continue</button></div></section>';
+  var a = document.getElementById("agree"), c = document.getElementById("cont");
+  a.onchange = function () { c.disabled = !a.checked; };
+  c.onclick = function () {
+    if (!a.checked) return;
+    gc(CFG.id + "-disclaimer-ok");
+    var v = loadSaved();
+    if (validSaved(v) && (v.done || v.first.some(function (x) { return x !== null; }))) { S.screen = "resume"; S.saved = v; }
+    else beginAttempt();
+    render(); toTop();
+  };
+}
+
+function resumeScreen() {
+  var v = S.saved, n = v.first.filter(function (x) { return x !== null; }).length;
+  app.innerHTML = '<section class="sheet"><h2>' + esc(CFG.title) + '</h2>' +
+    '<p>' + (v.done ? "You finished this set on this device before." : "You have checked " + n + " of " + N + " questions in this set on this device.") + '</p>' +
+    '<div class="navrow"><button type="button" id="fresh">Start over</button><button class="primary" type="button" id="resume">' + (v.done ? "See your results" : "Resume where you left off") + '</button></div></section>';
+  document.getElementById("fresh").onclick = function () { beginAttempt(); render(); toTop(); };
+  document.getElementById("resume").onclick = function () {
+    S.first = v.first; S.answers = v.answers; S.round = v.round; S.retry = !!v.retry; S.cur = v.cur || 0; S.done = !!v.done; S.fired = v.fired; S.sel = null;
+    S.roundDone = {};
+    if (S.retry) S.round.forEach(function (i) { if (S.answers[i] !== null && v.roundDone && v.roundDone[i]) S.roundDone[i] = true; });
+    S.screen = S.done && !S.retry ? "results" : "quiz";
+    if (S.screen === "quiz") fire("start");
+    render(); toTop();
+  };
+}
+
+function beginAttempt() {
+  S = freshAttempt(); S.screen = "quiz";
+  fire("start"); save();
+}
+
+function gridHtml() {
+  var h = '<div class="grid">';
+  QS.forEach(function (q, i) {
+    var c = [], a = shownAnswer(i), out = S.retry && S.round.indexOf(i) < 0;
+    if (a !== null) c.push(a === q.correct ? "r-ok" : "r-bad");
+    if (out) c.push("skip");
+    if (S.screen === "quiz" && i === S.cur) c.push("cur");
+    var st = a === null ? "not answered" : (a === q.correct ? "correct" : "missed");
+    h += '<button type="button" class="' + c.join(" ") + '" data-go="' + i + '" aria-label="Question ' + (i + 1) + ', ' + st + '">' + (i + 1) + '</button>';
+  });
+  return h + '</div>';
+}
+function bindGrid() { Array.prototype.forEach.call(document.querySelectorAll("[data-go]"), function (b) { b.onclick = function () { S.cur = +b.getAttribute("data-go"); S.sel = null; S.screen = "quiz"; save(); render(); toTop(); }; }); }
+
+function nextUnanswered() { for (var k = 0; k < S.round.length; k++) { if (!isCheckedInRound(S.round[k])) return S.round[k]; } return -1; }
+
+function quizScreen() {
+  var i = S.cur, q = QS[i], a = shownAnswer(i), done = a !== null, inRound = S.round.indexOf(i) >= 0;
+  var cnt = roundAnswered(), tot = S.round.length;
+  var h = '<section class="sheet"><div class="qhead"><span class="qnum">Question ' + (i + 1) + ' of ' + N + '</span><span class="meta">' + (S.retry ? "Retry round: " : "") + cnt + ' of ' + tot + ' checked</span></div>' +
+    '<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="' + tot + '" aria-valuenow="' + cnt + '"><i style="width:' + pctOf(cnt, tot) + '%"></i></div>' +
+    '<p class="stem">' + esc(q.stem) + '</p>';
+  if (!done && !inRound) {
+    h += '<p class="meta">This question is not part of the retry round.</p>';
+  }
+  if (!done) {
+    q.options.forEach(function (o, j) { h += '<button type="button" class="opt' + (S.sel === j ? " sel" : "") + '" data-opt="' + j + '" aria-pressed="' + (S.sel === j) + '"' + (inRound ? "" : " disabled") + '><span class="let">' + LET[j] + '</span><span class="txt">' + esc(o) + '</span></button>'; });
+  } else {
+    q.options.forEach(function (o, j) {
+      var c = j === q.correct ? " correct" : (j === a ? " wrongpick" : "");
+      var tag = j === q.correct ? " (correct answer)" : (j === a ? " (your answer)" : "");
+      h += '<div class="opt' + c + '"><span class="let">' + LET[j] + '</span><span class="txt">' + esc(o) + '<b>' + tag + '</b></span></div>';
+    });
+    var ok = a === q.correct;
+    h += '<div class="callout' + (ok ? " ok" : "") + '" id="verdict"><b>' + (ok ? "Correct." : "Not quite. The answer is " + LET[q.correct] + ".") + '</b></div>' +
+      '<p><span class="meta">Lecture:</span> <span class="pill" id="lec">' + esc(q.lec) + '</span></p>' +
+      '<div class="why"><b>Why ' + LET[q.correct] + '. ' + esc(q.options[q.correct]) + ' is correct:</b> ' + esc(q.why) + '</div>';
+    if (!ok) h += '<div class="pick"><b>Why your answer, ' + LET[a] + '. ' + esc(q.options[a]) + ', misses:</b> ' + esc(q.wrong[a]) + '</div>';
+    h += '<details class="others" id="others"><summary>Why the other options miss</summary>';
+    q.options.forEach(function (o, j) { if (j !== q.correct) h += '<p><b>' + LET[j] + '. ' + esc(o) + ':</b> ' + esc(q.wrong[j]) + '</p>'; });
+    h += '</details>';
+  }
+  var nu = nextUnanswered(), pos = S.round.indexOf(i);
+  h += '<div class="navrow"><span></span>';
+  if (!done && inRound) h += '<button type="button" class="primary" id="check"' + (S.sel === null ? " disabled" : "") + '>Check answer</button>';
+  else if (nu < 0) h += '<button type="button" class="teal" id="finish">See results</button>';
+  else h += '<button type="button" class="primary" id="next">Next question</button>';
+  h += '</div></section>' +
+    '<section class="sheet"><h3 style="margin-top:0">Question navigator</h3>' + gridHtml() +
+    '<div class="legend">Green = correct, red = missed. Select a number to go to that question.</div></section>';
+  app.innerHTML = h;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-opt]"), function (b) { b.onclick = function () { S.sel = +b.getAttribute("data-opt"); render(); }; });
+  var ck = document.getElementById("check");
+  if (ck) ck.onclick = function () {
+    if (S.sel === null) return;
+    S.answers[i] = S.sel;
+    if (!S.retry) S.first[i] = S.sel; else S.roundDone[i] = true;
+    S.sel = null; save(); render();
+  };
+  var nx = document.getElementById("next");
+  if (nx) nx.onclick = function () {
+    var target = -1;
+    for (var k = pos + 1; k < S.round.length; k++) { if (!isCheckedInRound(S.round[k])) { target = S.round[k]; break; } }
+    if (target < 0) target = nu;
+    S.cur = target; S.sel = null; save(); render(); toTop();
+  };
+  var fn = document.getElementById("finish");
+  if (fn) fn.onclick = finish;
+  bindGrid();
+}
+
+function finish() {
+  S.done = true; S.screen = "results"; S.sel = null;
+  if (!S.fired.complete) { var R = score(); fire("complete"); fire("score-" + band(R.pct)); }
+  if (S.retry) S.lastRetry = { right: S.round.filter(function (i) { return S.answers[i] === QS[i].correct; }).length, n: S.round.length };
+  S.retry = false; S.round = allIdx(); S.roundDone = {};
+  save(); render(); toTop();
+}
+
+function resultsScreen() {
+  var R = score(), miss = stillMissed();
+  var h = '<section class="sheet"><h2>Your results</h2><div class="big" id="score">' + R.right + ' of ' + N + ' (' + R.pct + '%)</div>' +
+    '<p class="meta">First try on each question.' + (R.now !== R.right ? ' After retrying missed questions: ' + R.now + ' of ' + N + '.' : '') + '</p>';
+  if (S.lastRetry) h += '<p class="meta">Last retry round: ' + S.lastRetry.right + ' of ' + S.lastRetry.n + ' correct.</p>';
+  if (R.review.length) {
+    h += '<div class="callout" id="review"><b>Review these lectures</b><ul>';
+    R.review.forEach(function (l) { h += '<li>' + esc(l) + ' (' + R.byLec[l].right + ' of ' + R.byLec[l].n + ')</li>'; });
+    h += '</ul></div>';
+  } else h += '<div class="callout ok" id="review"><b>No misses in this set.</b> Try the other set for this week to keep testing yourself.</div>';
+  h += '<h3>Score by lecture</h3><table id="bylec"><tr><th class="c1">Lecture</th><th class="num c2">Score</th></tr>';
+  R.order.forEach(function (l) { var r = R.byLec[l]; h += '<tr class="' + (r.right < r.n ? "low" : "") + '"><td>' + esc(l) + '</td><td class="num">' + r.right + ' / ' + r.n + '</td></tr>'; });
+  h += '</table>' +
+    '<h3>What to do next</h3><ol class="steps"><li><b>Go back to the lectures listed above.</b> Check those topics against your class notes and bring questions to faculty.</li>' +
+    '<li><b>Retry your misses.</b> Read the last line of the question first, then read the case looking for the clues it asks about.</li>' +
+    '<li><b>Try the other set.</b> It covers the same week with new questions.</li></ol>' +
+    '<div class="navrow"><button type="button" id="again">Start over</button>' + (miss.length ? '<button type="button" class="primary" id="retry">Retry missed questions only (' + miss.length + ')</button>' : '<span></span>') + '</div>' +
+    '<div class="links"><a href="' + CFG.other + '">' + esc(CFG.otherLabel) + '</a><a href="index.html">All weekly sets</a></div></section>' +
+    '<section class="sheet"><h3 style="margin-top:0">Review any question</h3>' + gridHtml() + '<div class="legend">Green = correct, red = missed. Select a number to see the question and explanation.</div></section>';
+  app.innerHTML = h;
+  var rt = document.getElementById("retry");
+  if (rt) rt.onclick = function () {
+    S.round = stillMissed(); S.retry = true; S.roundDone = {}; S.done = false; S.cur = S.round[0]; S.sel = null; S.screen = "quiz"; S.lastRetry = null;
+    save(); render(); toTop();
+  };
+  document.getElementById("again").onclick = function () { beginAttempt(); render(); toTop(); };
+  bindGrid();
+}
+
+function render() {
+  if (S.screen === "disclaimer") disclaimerScreen();
+  else if (S.screen === "resume") resumeScreen();
+  else if (S.screen === "quiz") quizScreen();
+  else resultsScreen();
+}
+render();
+</script>
+<script data-goatcounter="https://learningwithdra.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

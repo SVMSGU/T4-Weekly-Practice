@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="author" content="Dr. Renae Azziz">
+<title>Week 9 Systems 4 CVR: Set 1 | T4 Weekly Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root {
+  --navy:#14294B; --teal:#1F7A8C; --aqua:#E8F4F6; --yellow:#F5C518; --ink:#16202E; --muted:#4F5D6E; --rule:#C9D6DD;
+  --bg:#FBFCFC; --paper:#FFFFFF; --on:#FFFFFF; --red:#B8392F; --redbg:#FBECEA; --green:#2E7D4F; --greenbg:#E7F3EC;
+  --serif:Caladea, Cambria, Georgia, serif; --sans:"Source Sans 3", "Segoe UI", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --navy:#A9C7E8; --teal:#62B7C8; --aqua:#1A3140; --ink:#E4EAF0; --muted:#A6B4C2; --rule:#33465C;
+    --bg:#0F1826; --paper:#14202F; --on:#0F1826; --red:#F0948A; --redbg:#3A1F1E; --green:#86CDA2; --greenbg:#17301F;
+  }
+}
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; font-family:var(--serif); color:var(--ink); background:var(--bg); font-size:17px; line-height:1.55; overflow-wrap:break-word; }
+header { background:var(--bg); border-bottom:3px solid var(--navy); position:sticky; top:0; z-index:5; }
+.hwrap { max-width:760px; margin:0 auto; padding:10px 16px 9px; }
+.kicker { font-family:var(--sans); font-size:13px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--teal); text-decoration:none; }
+header h1 { font-size:21px; margin:0; color:var(--navy); line-height:1.25; }
+main { max-width:760px; margin:0 auto; padding:18px 16px 32px; }
+section.sheet { background:var(--paper); border:1px solid var(--rule); border-radius:2px; padding:22px 24px; margin-bottom:18px; }
+h2 { color:var(--navy); margin:0 0 12px; font-size:26px; line-height:1.25; }
+h3 { color:var(--navy); margin:22px 0 8px; font-size:19px; padding-bottom:4px; border-bottom:1px solid var(--rule); }
+p { margin:0 0 12px; }
+a { color:var(--teal); font-weight:600; }
+button, .btn { font-family:var(--sans); font-size:16px; font-weight:600; border-radius:3px; border:1px solid var(--navy); background:var(--paper); color:var(--navy); padding:9px 16px; cursor:pointer; line-height:1.3; text-decoration:none; display:inline-block; text-align:center; }
+button.primary { background:var(--navy); color:var(--on); }
+button.teal { background:var(--teal); border-color:var(--teal); color:var(--on); }
+button:disabled { opacity:.4; cursor:default; }
+button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible { outline:3px solid var(--yellow); outline-offset:2px; }
+ol.steps { padding-left:22px; }
+ol.steps li { margin-bottom:8px; }
+.notice { border-left:4px solid var(--yellow); background:var(--aqua); padding:14px 16px; margin:0 0 16px; }
+.notice p:last-child { margin-bottom:0; }
+.agree { font-family:var(--sans); font-size:17px; font-weight:600; display:flex; align-items:center; gap:10px; margin:6px 0 4px; cursor:pointer; }
+.agree input { width:22px; height:22px; margin:0; accent-color:var(--navy); }
+.qhead { display:flex; justify-content:space-between; align-items:baseline; gap:6px 12px; flex-wrap:wrap; margin-bottom:8px; }
+.qnum { color:var(--navy); font-weight:700; font-size:21px; }
+.meta { font-family:var(--sans); color:var(--muted); font-size:14px; }
+.prog { height:8px; background:var(--aqua); border:1px solid var(--rule); overflow:hidden; margin:0 0 14px; }
+.prog i { display:block; height:100%; background:var(--teal); }
+.stem { margin:0 0 16px; padding-top:10px; border-top:1px solid var(--rule); white-space:pre-wrap; }
+.opt { display:flex; align-items:flex-start; gap:12px; width:100%; text-align:left; border:1px solid var(--rule); background:var(--paper); color:var(--ink); border-radius:3px; padding:10px 12px; margin-bottom:8px; font-family:var(--serif); font-weight:400; font-size:inherit; }
+.opt .let { flex:0 0 30px; height:30px; border:1px solid var(--navy); border-radius:50%; color:var(--navy); font-family:var(--sans); font-weight:700; display:flex; align-items:center; justify-content:center; }
+.opt.sel { border-color:var(--navy); background:var(--aqua); box-shadow:inset 3px 0 0 var(--navy); }
+.opt.sel .let { background:var(--navy); color:var(--on); }
+.opt.correct { border-color:var(--green); background:var(--greenbg); }
+.opt.correct .let { background:var(--green); border-color:var(--green); color:var(--on); }
+.opt.wrongpick { border-color:var(--red); background:var(--redbg); }
+.opt.wrongpick .let { background:var(--red); border-color:var(--red); color:var(--on); }
+.opt .txt { padding-top:2px; min-width:0; }
+.navrow { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-top:16px; }
+.grid { display:grid; grid-template-columns:repeat(15, minmax(0, 1fr)); gap:5px; }
+.grid button { padding:6px 0; font-size:14px; font-weight:600; min-width:0; }
+.grid button.cur { outline:3px solid var(--teal); outline-offset:1px; }
+.grid button.r-ok { background:var(--greenbg); border-color:var(--green); color:var(--green); }
+.grid button.r-bad { background:var(--redbg); border-color:var(--red); color:var(--red); }
+.grid button.skip { opacity:.45; }
+.legend { font-family:var(--sans); font-size:14px; color:var(--muted); margin-top:8px; }
+.big { font-size:42px; font-weight:700; color:var(--navy); line-height:1.2; margin-bottom:6px; }
+table { table-layout:fixed; border-collapse:collapse; width:100%; font-size:16px; margin-bottom:10px; }
+th { font-family:var(--sans); font-size:14px; text-transform:uppercase; letter-spacing:.04em; color:var(--navy); text-align:left; padding:6px 8px; border-bottom:2px solid var(--navy); }
+td { border-bottom:1px solid var(--rule); padding:7px 8px; vertical-align:top; }
+td.num, th.num { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+th.c1 { width:70%; } th.c2 { width:30%; }
+tr.low td { background:var(--redbg); }
+tr.low td:first-child { box-shadow:inset 4px 0 0 var(--red); }
+.callout { border:1px solid var(--red); background:var(--redbg); padding:12px 14px; margin:12px 0; }
+.callout b { color:var(--red); }
+.callout.ok { border-color:var(--green); background:var(--greenbg); }
+.callout.ok b { color:var(--green); }
+.callout ul { margin:6px 0 0; padding-left:20px; }
+.why { background:var(--aqua); border-left:4px solid var(--navy); padding:12px 14px; margin-top:12px; }
+.why b { color:var(--navy); }
+.pick { border:1px solid var(--red); border-left-width:4px; padding:12px 14px; margin-top:10px; }
+details.others { margin-top:12px; }
+details.others summary { cursor:pointer; font-family:var(--sans); font-weight:600; color:var(--navy); }
+details.others p { margin:10px 0 0; }
+.pill { display:inline-block; font-family:var(--sans); border:1px solid var(--teal); color:var(--teal); border-radius:2px; padding:1px 8px; font-size:14px; font-weight:600; }
+.links { font-family:var(--sans); font-size:16px; margin:16px 0 0; display:flex; gap:8px 18px; flex-wrap:wrap; }
+.hidden { display:none !important; }
+footer { max-width:760px; margin:0 auto; text-align:center; color:var(--muted); font-size:14px; padding:14px 16px 28px; border-top:1px solid var(--rule); }
+@media (max-width:600px) {
+  body { font-size:16px; }
+  .grid { grid-template-columns:repeat(8, minmax(0, 1fr)); }
+  h2 { font-size:22px; }
+  .big { font-size:34px; }
+  section.sheet { padding:16px 14px; }
+  .navrow button { flex:1 1 40%; }
+  header h1 { font-size:18px; }
+  table { font-size:15px; }
+}
+@media print {
+  header { position:static; }
+  .navrow, .grid, .legend, .prog { display:none !important; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap"><a class="kicker" href="index.html">T4 Weekly Practice</a><h1>Week 9 Systems 4 CVR: Set 1</h1></div>
+</header>
+<main id="app"></main>
+<footer>Question design framework by Dr. R. Azziz, Board Review Strategist, SGU SVM. Study tool only.</footer>
+<script>
+var CFG = {"id":"w9s1","title":"Week 9 Systems 4 CVR: Set 1","other":"week-9-set-2.html","otherLabel":"Try Set 2 for Week 9"};
+var QS = [{"lec":"Common Coagulation Disorders","stem":"A 4-year-old neutered male Labrador Retriever is brought in because the owner found a chewed bait packet of bromadiolone in the garage about 36 hours ago. The dog is bright, with pink mucous membranes and no bruising or bleeding. PT is 31 seconds (reference interval 9-20 seconds), aPTT is within the reference interval, and the platelet count is normal. Which of the following best explains why the PT is prolonged while the aPTT is still normal?","options":["Factor VII depletion","Factor VIII deficiency","Low von Willebrand factor","Consumption of platelets","Liver failure from the bait"],"correct":0,"why":"Bromadiolone is an anticoagulant rodenticide that inhibits vitamin K epoxide reductase, so the vitamin K-dependent factors II, VII, IX, and X cannot be activated or recycled. Factor VII has the shortest half-life of these (4-6 hours), so it runs out first. The lecture states that PT is prolonged before aPTT, and PT is prolonged before clinical bleeding, which is exactly this bright, non-bleeding dog.","wrong":{"1":"Factor VIII is the hemophilia A factor, which is also a secondary hemostatic defect. The lecture describes hemophilia A as a rare inherited disorder of males, not a result of bait ingestion, and factor VIII is not vitamin K-dependent.","2":"von Willebrand disease is tempting because it is the most common inherited bleeding disorder in dogs. It causes a primary hemostatic defect with a prolonged BMBT and normal screens (+/- aPTT), not an isolated prolonged PT after a rodenticide.","3":"Thrombocytopenia from consumption is a primary hemostatic problem. This dog's platelet count is normal, and a low platelet count would not prolong the PT.","4":"Liver disease is one of the two most common secondary hemostatic defects, so it is a reasonable near neighbor. Here the history points to a vitamin K antagonist, and the bait acts by blocking vitamin K recycling, not by destroying the liver."}},{"lec":"Herd Approach to Farm Animal Respiratory Cases","stem":"A feedlot in Texas reports that several 8-month-old steers have a moist, painful cough a week after a bout of viral respiratory disease in the pen. Two of them now have foul-smelling breath, a loud honking noise, and severe inspiratory dyspnea, and one has died. Endoscopy of an affected steer shows the arytenoids and vocal processes covered in membranous plaques. Which organism is the invading pathogen in this condition?","options":["Bordetella bronchiseptica","Toxigenic Pasteurella multocida type D","Fusobacterium necrophorum","Oestrus ovis larvae","Actinobacillus spp."],"correct":2,"why":"Halitosis, honking, severe inspiratory dyspnea, and membranous plaques on the arytenoids in a 3-24 month old feedlot calf are necrotic laryngitis (calf diphtheria). The lecture describes upper respiratory tract injury (viral disease, dust, coarse feed, prolonged vocalization) leading to reflex coughing, edema, and ulcers. Fusobacterium necrophorum then invades as a secondary pathogen, causing anorexia, depression, and fever, and late disease can end in asphyxiation or toxemia.","wrong":{"0":"Bordetella bronchiseptica is a respiratory pathogen on the slides, but in pigs it causes nonprogressive atrophic rhinitis, not laryngeal plaques in feedlot calves.","1":"Toxigenic Pasteurella multocida type D causes progressive atrophic rhinitis in young pigs, with snout deviation and epistaxis. It is not the cause of calf diphtheria.","3":"Oestrus ovis (nasal bots) causes nose pressing, sneezing, and stertor in small ruminants. It lives in the nasal passages and sinuses, not the larynx of feedlot cattle.","4":"Actinobacillus appears on the slides as a cause of rhinitis in cattle and as a differential for sinusitis. The laryngeal necrosis with halitosis described here is the Fusobacterium disease."}},{"lec":"Imaging of the Heart","stem":"A 10-week-old female German Shepherd puppy has a murmur heard at her first vaccination visit. Thoracic radiographs are taken. On the ventrodorsal view there is a focal bulge of the proximal descending aorta, an enlarged main pulmonary artery segment, and an enlarged left atrium and auricle; the left ventricle is enlarged and both the pulmonary arteries and veins are prominent. Which congenital defect best fits these findings?","options":["Aortic stenosis","Pulmonic stenosis","Ventricular septal defect","Tricuspid dysplasia","Patent ductus arteriosus"],"correct":4,"why":"The lecture lists a PDA triad on the VD or DV view: a segmental enlargement of the proximal descending aorta (the ductus bump), enlargement of the main pulmonary artery, and enlargement of the left atrium, possibly with the left auricle. An enlarged left ventricle and enlarged pulmonary arteries and veins from volume and pressure overload complete the picture. The ductus bump is the clue that no other lesion on the slides produces.","wrong":{"0":"Aortic stenosis also produces a left-sided, aortic change, but it is an enlarged aortic arch with an elongated left ventricle. The descending aortic bump and overcirculated lungs are PDA findings.","1":"Pulmonic stenosis dilates the main pulmonary artery, which makes it tempting. It enlarges the right ventricle, and its parenchymal vessels are usually normal or small, not prominent with a left-sided enlargement.","2":"A VSD increases pulmonary flow, but the lecture says the vessels are normal or mildly dilated and enlargement is typically less than with PDA. It causes mild right ventricular and atrial hypertrophy and no ductus bump.","3":"Tricuspid dysplasia appears on the slides as right atrial enlargement. It does not explain a left-sided pattern or a bulge in the descending aorta."}},{"lec":"Large Animal Cardiac Disease in the Field","stem":"A 3-day-old Thoroughbred colt is bright, nursing well, and gaining strength. On auscultation there is a continuous grade III/VI murmur loudest on the left side. His mucous membranes are pink, he is not cyanotic, and there is no thrill. The owner asks what to do next. Which of the following is the most appropriate plan?","options":["Refer now for PDA closure","Recheck in a few days","Euthanasia for a complex defect","Long-term bactericidal antibiotics","Refer for VSD ultrasound"],"correct":1,"why":"The lecture states that a continuous, grade III or louder, left-sided murmur in a foal is a PDA. In a foal younger than 7 days the plan is to recheck, because the ductus will likely close. Only a PDA that persists beyond 7 days will not close and should be referred.","wrong":{"0":"Referral is correct for a PDA in a foal older than 7 days. This colt is 3 days old, so the ductus is still expected to close.","2":"Euthanasia is raised on the slides for tetralogy of Fallot, which causes a pansystolic grade IV or louder murmur with a thrill in a cyanotic, weak foal. This colt is bright and pink with no thrill.","3":"Long-term antibiotics are the plan for bacterial endocarditis, which the lecture links to fever and a new murmur. This bright, afebrile foal has the murmur pattern of a closing ductus.","4":"Referral for ultrasound is the plan for a systolic right-sided murmur (VSD). This murmur is continuous and left-sided."}},{"lec":"Shock and Sepsis","stem":"A 5-year-old spayed female domestic shorthair cat is presented after 3 days of vomiting. She is dull, with pale mucous membranes and weak femoral pulses. She is bradycardic on auscultation, her rectal temperature is 35.8°C (96.4°F), and her systolic arterial pressure is 70 mmHg. She has no history of heart disease. Which of the following is the most appropriate initial fluid plan?","options":["15-20 mL/kg boluses repeated every 15 minutes","Hypertonic saline 7.5%, 3-5 mL/kg","Norepinephrine CRI before any fluids","10-15 mL/kg bolus, rewarm before repeating","Synthetic colloid at 5-10 mL/kg"],"correct":3,"why":"Hypotension, hypothermia, and bradycardia make up the shock triad in cats, a neurohormonal response (central inhibition of thermoregulation and the Bezold-Jarisch reflex). The lecture's algorithm gives a 10-15 mL/kg crystalloid bolus, then does not repeat the bolus until body temperature has increased, maintaining IV fluids at 2-3 mL/kg/h. Cats are very susceptible to fluid overload, which is why repeated large boluses are avoided.","wrong":{"0":"Repeated 15-20 mL/kg aliquots are the lecture's dog bolus. The cat aliquot is 5-10 mL/kg, and a cat with the triad should not get repeat boluses until she is warmer.","1":"Hypertonic saline expands the vascular space quickly, but the lecture says not to use it in dehydrated patients. A cat that has vomited for 3 days is likely dehydrated, and HTS must always be followed by isotonic crystalloids.","2":"Vasopressors are added when hypotension persists despite fluids. The slides call fluids the cornerstone of shock treatment (except cardiogenic shock), and this cat has had none yet.","4":"The cat colloid dose on the slides is 2-5 mL/kg, not 5-10 mL/kg (the dog dose), and colloids are meant for hypoproteinemia (TP below 3.5 g/dL). The slides also warn about colloids in cats prone to overload."}},{"lec":"Pericardial Disease (Small and Large Animal)","stem":"An 11-year-old male German Shepherd collapses at home and is brought in weak and tachypneic. His heart sounds are muffled, and his femoral pulse pressure rises during expiration and falls during inspiration. The ECG shows QRS complexes that alternate in height from beat to beat. Point-of-care ultrasound shows a large anechoic pericardial effusion with right atrial collapse. A colleague suggests furosemide and an ACE inhibitor. Which treatment is most appropriate now?","options":["Furosemide and an ACE inhibitor","Subtotal pericardectomy today","Norepinephrine CRI","Pericardiocentesis","Dobutamine CRI"],"correct":3,"why":"Muffled heart sounds, pulsus paradoxus, electrical alternans, and right-sided collapse on ultrasound indicate cardiac tamponade. The lecture asks why not just give furosemide and an ACE inhibitor: tamponade compresses the coronary arteries, so oxygen delivery to the myocardium falls, and lowering blood pressure decreases blood delivery even more. Pericardiocentesis relieves the tamponade and also yields fluid for analysis, diagnosis, and prognosis.","wrong":{"0":"This is the colleague's suggestion and it would treat congestion, but the slides say lowering blood pressure in tamponade reduces blood delivery to an already compressed myocardium.","1":"Subtotal pericardectomy is on the slides for a worsening or recurrent effusion (for example, idiopathic effusion that keeps returning). It is not the first step in an acutely collapsed dog.","2":"Vasopressors treat vasodilation. Tamponade is listed among obstructive causes of shock, and the lecture says the obstruction must be removed.","4":"Dobutamine treats poor contractility. The shock lecture lists cardiac tamponade as a cardiac cause to address with pericardiocentesis, not inotropes."}},{"lec":"Large Animal Vascular Disease","stem":"Fifteen fast-growing Angus calves were trucked from a valley ranch to a summer pasture at 7,500 ft two months ago. Three now have swelling of the brisket and under the jaw, distended and pulsing jugular veins, and open-mouth breathing. One is coughing from a mild pneumonia. A heifer that calved at the same pasture is unaffected. Which of the following is the initial treatment for the affected calves?","options":["Furosemide with free water","Move to a lower altitude","Digoxin loading dose","Pulmonary arterial pressure testing","Low-dose heparin only"],"correct":1,"why":"Brisket edema, jugular distension and pulsation, and dyspnea in fast-growing Angus calves after a sudden move above 5,000 ft are high mountain (brisket) disease. Hypoxic pulmonary vasoconstriction and arterial remodeling cause pulmonary hypertension and right heart failure. The lecture's initial treatment is to send the animals to a lower altitude, then treat primary lung disease (antibiotics, NSAIDs, deworming).","wrong":{"0":"Furosemide is on the treatment list, but the slide notes water consumption must be reduced with it. It is supportive, not the initial treatment, and it does nothing about the hypoxic trigger.","2":"Digoxin appears on the slides for signs of CHF, with a question mark about feasibility in food animals. It does not remove the altitude stimulus.","3":"PAP testing is the lecture's tool for genetic selection and prevention. It identifies at-risk cattle; it does not treat calves already in failure.","4":"Low-dose heparin (30 U/kg SC q12h, no withdrawal time) is listed for CHF. It is an add-on, not the initial step."}},{"lec":"Common Coagulation Disorders","stem":"A 7-month-old female Doberman Pinscher is scheduled for ovariohysterectomy. Her dam bled heavily after her own spay. The puppy has never bled spontaneously, but her gums bled for days during teething. Platelet count is 310 x 10^3/µL (reference interval 200-450 x 10^3/µL), the buccal mucosal bleeding time is prolonged, and quantification of von Willebrand factor shows a low concentration of structurally normal factor. Which of the following is the most appropriate preoperative treatment?","options":["Desmopressin acetate","Vitamin K1","Clopidogrel","Enoxaparin","Fresh frozen plasma only after bleeding starts"],"correct":0,"why":"A low concentration of normal von Willebrand factor is type 1 vWD, and the Doberman is a type 1 breed on the slides. The clinical picture fits a primary hemostatic defect: no spontaneous bleeding, excessive bleeding with surgery or teething, a normal platelet count, and a prolonged BMBT. The lecture's bonus option before surgery is desmopressin (DDAVP, 1 µg/kg SQ), which causes a massive release of vWF from endothelial cells.","wrong":{"1":"Vitamin K1 treats anticoagulant rodenticide toxicity and other vitamin K problems. vWD is a factor deficiency in primary hemostasis, not a vitamin K defect.","2":"Clopidogrel is an antiplatelet drug the lecture uses for arterial thrombi. Giving it to a dog with poor platelet adhesion would worsen bleeding.","3":"Enoxaparin treats venous thrombi in hypercoagulable states. This puppy's problem is bleeding, not clotting.","4":"Blood products are an emergency option once bleeding occurs. The slide's option before surgery is DDAVP, which works for type 1 disease like this puppy's."}},{"lec":"Systemic and Pulmonary Hypertension","stem":"A 13-year-old neutered male domestic shorthair cat is being treated for hyperthyroidism. Doppler systolic blood pressure, measured calmly with the same cuff on three readings after acclimation, averages 205 mmHg. Which drug is the lecture's first choice to lower this cat's systemic blood pressure?","options":["Sildenafil","Atenolol alone","Hydrochlorothiazide","Telmisartan with acepromazine","Amlodipine"],"correct":4,"why":"Hyperthyroidism is on the lecture's list of diseases that can cause or be an effect of systemic hypertension, which is why blood pressure is measured for diagnosis and monitoring. The calcium channel blocker amlodipine is the first choice in cats. In dogs, by contrast, the slides say not to use it alone; it is added to another RAAS inhibitor.","wrong":{"0":"Sildenafil is a PDE5 inhibitor for precapillary pulmonary hypertension. It is not a treatment for systemic hypertension.","1":"Beta-blockers such as atenolol are on the systemic hypertension drug list, but amlodipine is the one the lecture names as first choice in cats.","2":"Diuretics appear on the list, but they are not the first choice for a cat.","3":"Telmisartan (an ARB) and alpha-1 blockers such as acepromazine are listed options. Neither is the cat first choice the lecture names."}},{"lec":"Large Animal Cardiac Disease in the Field","stem":"You are performing a pre-purchase exam on a 9-year-old Warmblood show jumper. At rest the heart rate is 32 bpm, and every so often a beat is missing. The horse has no history of exercise intolerance or syncope. A base-apex ECG shows occasional P waves that are not followed by a QRS complex; the rest of the rhythm is normal. Which of the following is the most appropriate plan?","options":["Refer for further workup","Convert the rhythm with quinidine","Continue normal exercise","Lidocaine in the field","Digoxin for rate control"],"correct":2,"why":"A dropped beat with a P wave not followed by a QRS, a normal heart rate, and no clinical signs is second-degree AV block. The lecture's arrhythmia table lists it as common, without symptoms, and not pathologic, with exercise as the plan. Third-degree block, atrial fibrillation, and ventricular tachycardia are the rhythms in that table that call for referral.","wrong":{"0":"Referral is the plan for pathologic rhythms such as third-degree heart block and atrial fibrillation. Second-degree AV block is not pathologic on the lecture's table.","1":"Quinidine is a class Ia antiarrhythmic used to convert atrial fibrillation or ventricular tachycardia. This rhythm needs no conversion.","3":"Lidocaine is for ventricular tachycardia in the field before referral. There are no extra ventricular beats here, only dropped beats.","4":"Digoxin is a positive inotrope used for CHF and rate control. This horse has a normal heart rate and no failure."}},{"lec":"Vascular Parasitic Diseases","stem":"A 6-year-old spayed female Beagle is antigen-positive and microfilaremic for Dirofilaria immitis. She has a cough and exercise intolerance, and radiographs show enlarged, tortuous pulmonary arteries. Today (Day 0) she starts a macrocyclic lactone preventive, doxycycline, a tapering course of prednisone, and strict exercise restriction under the American Heartworm Society three-dose protocol. When should she receive her first melarsomine injection?","options":["Day 0, with the preventive","Day 28, when doxycycline ends","Day 60","Day 90","Day 91"],"correct":2,"why":"In the three-dose melarsomine protocol shown in the lecture, Day 0 is diagnosis with preventive, doxycycline, prednisone if symptomatic, and exercise restriction. The first melarsomine injection is on Day 60, and the second and third are on Days 90 and 91. Melarsomine (2.5 mg/kg) is given by deep IM injection into the epaxial muscles (L3-L5), and the protocol is about 99% effective.","wrong":{"0":"Day 0 starts the preventive, doxycycline, and exercise restriction. The adulticide comes later, after doxycycline has reduced Wolbachia.","1":"Doxycycline runs for 28 days before melarsomine therapy, which is why Day 28 is tempting. The first injection on the protocol is still Day 60.","3":"Day 90 is the second injection, given with the third on Day 91.","4":"Day 91 is the third and final injection."}},{"lec":"Pericardial Disease (Small and Large Animal)","stem":"A 5-year-old Holstein cow has had a falling milk yield and poor appetite for a week. Her temperature is 39.8°C (103.6°F) and her heart rate is 104 bpm. The heart sounds are muffled with a splashing, washing-machine sound on both sides, lung sounds are absent ventrally, and the jugular veins are distended. When you pinch her withers she stays still and grunts instead of dipping her back. Which underlying condition most likely started this problem?","options":["Bovine leukosis lymphoma","Heartwater","Bacterial endocarditis","High mountain disease","Hardware disease"],"correct":4,"why":"Milk drop, fever, tachycardia, muffled heart sounds, a washing-machine sound, and absent ventral lung sounds fit septic pericarditis. A cow that grunts and resists instead of ventroflexing on the withers pinch (Kalchschmidt) test has cranial abdominal pain, the lecture's clue for hardware disease (traumatic reticuloperitonitis). Hardware disease heads the lecture's list of farm animal pericardial diseases, and foreign body penetration is a septic cause of effusion.","wrong":{"0":"Lymphoma (EBL, esp. the right atrium) is an aseptic cause of pericardial effusion in cattle. It would not explain fever and a positive withers pinch test.","1":"Heartwater causes hydropericardium, but the lecture adds high fever, respiratory distress, and neurological signs from Amblyomma tick transmission. Cranial abdominal pain points to a wire.","2":"Endocarditis in cattle causes fever and often a tricuspid murmur. It does not cause a washing-machine sound or a positive withers pinch test.","3":"High mountain disease causes right heart failure from altitude in young cattle. It does not cause fever, a washing-machine sound, or cranial abdominal pain."}},{"lec":"Shock and Sepsis","stem":"A 6-year-old neutered male Border Collie has had profuse diarrhea for 2 days. He is obtunded, with pale mucous membranes, a capillary refill time of 2 seconds, and weak pulses. Heart rate is 180 bpm, respiratory rate is 48 breaths/min, rectal temperature is 36.9°C (98.4°F), the limbs are cool, and systolic arterial pressure is 78 mmHg. Which stage of shock is this dog in?","options":["Compensated","Early decompensated","Late decompensated","Hyperdynamic septic shock","Cardiogenic"],"correct":1,"why":"The lecture's early decompensated stage combines hypotension with tachycardia, tachypnea, a weak pulse, prolonged CRT (2 seconds), pale mucous membranes, obtunded mentation, hypothermia, and cool limbs. Each of these is present here. Hypovolemic shock from fluid loss is the most common cause of shock in veterinary medicine, and this dog is losing the ability to compensate.","wrong":{"0":"Compensated shock has normal blood pressure, a bounding pulse, a short CRT (under 1 second), and hyperemic or normal membranes. This dog is already hypotensive with weak pulses.","2":"Late decompensated shock brings bradycardia, absent pulses and CRT, pale-grey membranes, and stupor or coma. This dog is still tachycardic with palpable pulses.","3":"Hyperdynamic septic shock in dogs has brick-red membranes, a rapid CRT, bounding pulses, and hyperthermia. This dog is pale, cool, and weak-pulsed.","4":"Cardiogenic shock is a pump failure (heart failure, DCM, arrhythmias, tamponade). Two days of profuse diarrhea is a fluid loss story."}},{"lec":"Imaging of the Heart","stem":"A 10-year-old neutered male Cavalier King Charles Spaniel with a left apical systolic murmur has an echocardiogram. On the right parasternal short-axis view at the level of the left atrium and aorta, the left atrium measures 3.4 cm and the aortic root measures 1.7 cm. Which of the following is the best interpretation?","options":["Normal left atrial size","Right atrial enlargement","Aortic root dilation","Left atrial enlargement","Left-sided CHF"],"correct":3,"why":"The LA:Ao ratio here is 3.4 / 1.7 = 2.0. The lecture states that in dogs the left atrium and aorta should be similar in size on this view and that the ratio should not exceed 1.6; a higher ratio means left atrial enlargement. With a left apical murmur, this fits the lecture's mitral valve disease cases, which show mitral thickening with LAE.","wrong":{"0":"A normal dog's LA and aorta are about equal on this view. A ratio of 2.0 is above the 1.6 cutoff.","1":"The right atrium is not measured on this view. Right-sided enlargement on the slides shows as the right side larger than the left on the four-chamber view or septal flattening.","2":"The aorta is the reference structure in the ratio. A small aorta relative to the LA does not indicate aortic dilation; the slide reads a high ratio as LAE.","4":"The imaging lecture stresses that abnormal heart size does not necessarily mean CHF. Failure is shown by pulmonary edema on radiographs, not by the LA:Ao ratio alone."}},{"lec":"CBL","stem":"A 10-year-old Quarter Horse gelding used for trail riding has exercise intolerance. Workup confirms atrial fibrillation with no other cardiac disease. The owner has a limited budget and is worried about general anesthesia. After discussing the risks, the owner chooses the drug option that converts the rhythm without anesthesia. Which treatment fits the plan?","options":["Quinidine sulphate","Transvenous electrical cardioversion","Lidocaine in the field","Digoxin for rate control","Furosemide and enalapril"],"correct":0,"why":"The CBL's AF summary gives two treatment options. Transvenous electrical cardioversion (TVEC) is the gold standard with a lower recurrence rate, but it is expensive and carries the risk of anesthesia. Quinidine sulphate is less expensive but has a narrow therapeutic range and requires close monitoring. The field lecture's drug table lists quinidine (class Ia antiarrhythmic) for conversion of AF, and it is never used with CHF.","wrong":{"1":"TVEC is the gold standard with lower recurrence, but the CBL notes it is expensive and carries anesthetic risk, the two concerns this owner raised.","2":"Lidocaine is a class Ib antiarrhythmic for ventricular tachycardia in the field, not for converting AF.","3":"Digoxin is listed for CHF and rate control. It does not convert the rhythm, which is the owner's goal.","4":"Furosemide and ACE inhibitors are CHF drugs. This horse has no other cardiac disease and needs rhythm conversion."}}];
+var LET = ["A", "B", "C", "D", "E"];
+var N = QS.length;
+
+function pctOf(right, n) { return n ? Math.round(100 * right / n) : 0; }
+function band(p) { return p < 50 ? "under-50" : (p < 70 ? "50-69" : (p < 85 ? "70-84" : "85-up")); }
+function gc(name) { try { if (window.goatcounter && window.goatcounter.count) { window.goatcounter.count({ path: name, title: name, event: true }); } } catch (e) {} }
+function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function toTop() { try { window.scrollTo(0, 0); } catch (e) {} }
+function blank() { var a = []; for (var i = 0; i < N; i++) a.push(null); return a; }
+function allIdx() { var a = []; for (var i = 0; i < N; i++) a.push(i); return a; }
+
+// first: first-try answer per question for this attempt; answers: latest answer (retries update it)
+// round: question indices in the current pass; fired: GoatCounter events already sent this attempt
+function freshAttempt() { return { first: blank(), answers: blank(), round: allIdx(), retry: false, cur: 0, sel: null, done: false, fired: {}, roundDone: {} }; }
+var S = freshAttempt();
+S.screen = "disclaimer";
+var KEY = "t4-weekly-" + CFG.id;
+function store(val) { try { window.localStorage.setItem(KEY, JSON.stringify(val)); } catch (e) {} }
+function loadSaved() { try { var v = window.localStorage.getItem(KEY); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+function save() { store({ first: S.first, answers: S.answers, round: S.round, retry: S.retry, cur: S.cur, done: S.done, fired: S.fired, roundDone: S.roundDone || {} }); }
+function validSaved(v) { return v && v.first && v.first.length === N && v.answers && v.answers.length === N && v.round && v.round.length && v.fired; }
+function fire(ev) { if (S.fired[ev]) return; S.fired[ev] = true; gc(CFG.id + "-" + ev); }
+
+function roundAnswered() { return S.round.filter(function (i) { return isCheckedInRound(i); }).length; }
+function isCheckedInRound(i) { return S.retry ? !!(S.roundDone && S.roundDone[i]) : S.first[i] !== null; }
+function shownAnswer(i) { return S.retry && S.round.indexOf(i) >= 0 && !(S.roundDone && S.roundDone[i]) ? null : S.answers[i]; }
+
+function score() {
+  var R = { right: 0, now: 0, byLec: {}, order: [] };
+  QS.forEach(function (q, i) {
+    var ok = S.first[i] === q.correct;
+    if (ok) R.right++;
+    if (S.answers[i] === q.correct) R.now++;
+    if (!R.byLec[q.lec]) { R.byLec[q.lec] = { right: 0, n: 0 }; R.order.push(q.lec); }
+    R.byLec[q.lec].n++; if (ok) R.byLec[q.lec].right++;
+  });
+  R.pct = pctOf(R.right, N);
+  R.review = R.order.filter(function (l) { return R.byLec[l].right < R.byLec[l].n; });
+  return R;
+}
+function stillMissed() { var m = []; QS.forEach(function (q, i) { if (S.answers[i] !== q.correct) m.push(i); }); return m; }
+
+var app = document.getElementById("app");
+
+function disclaimerScreen() {
+  app.innerHTML = '<section class="sheet"><h2>Before you start</h2><div class="notice">' +
+    '<p>This practice set is a resource to help you pinpoint where to spend more time fixing knowledge gaps.</p>' +
+    '<p>The questions are AI generated and based on the lecture slides. Faculty are the experts. They likely shared more context in lecture that is not on the slides.</p>' +
+    '<p><b>Best practice:</b> review your class notes and talk with faculty about any topic you are unsure about.</p>' +
+    '<p>Think of this resource as a tool to help you decide how to spend your study time. Do not make this resource, or any AI resource, the only tool you use to prepare for your final exam.</p>' +
+    '<p><b>Your privacy:</b> your answers and scores are not collected, saved by us, or shared. They stay in this browser on your device. The site only counts visits anonymously, with no names or personal information.</p></div>' +
+    '<label class="agree"><input type="checkbox" id="agree"> I understand</label>' +
+    '<div class="navrow"><span></span><button class="primary" type="button" id="cont" disabled>Continue</button></div></section>';
+  var a = document.getElementById("agree"), c = document.getElementById("cont");
+  a.onchange = function () { c.disabled = !a.checked; };
+  c.onclick = function () {
+    if (!a.checked) return;
+    gc(CFG.id + "-disclaimer-ok");
+    var v = loadSaved();
+    if (validSaved(v) && (v.done || v.first.some(function (x) { return x !== null; }))) { S.screen = "resume"; S.saved = v; }
+    else beginAttempt();
+    render(); toTop();
+  };
+}
+
+function resumeScreen() {
+  var v = S.saved, n = v.first.filter(function (x) { return x !== null; }).length;
+  app.innerHTML = '<section class="sheet"><h2>' + esc(CFG.title) + '</h2>' +
+    '<p>' + (v.done ? "You finished this set on this device before." : "You have checked " + n + " of " + N + " questions in this set on this device.") + '</p>' +
+    '<div class="navrow"><button type="button" id="fresh">Start over</button><button class="primary" type="button" id="resume">' + (v.done ? "See your results" : "Resume where you left off") + '</button></div></section>';
+  document.getElementById("fresh").onclick = function () { beginAttempt(); render(); toTop(); };
+  document.getElementById("resume").onclick = function () {
+    S.first = v.first; S.answers = v.answers; S.round = v.round; S.retry = !!v.retry; S.cur = v.cur || 0; S.done = !!v.done; S.fired = v.fired; S.sel = null;
+    S.roundDone = {};
+    if (S.retry) S.round.forEach(function (i) { if (S.answers[i] !== null && v.roundDone && v.roundDone[i]) S.roundDone[i] = true; });
+    S.screen = S.done && !S.retry ? "results" : "quiz";
+    if (S.screen === "quiz") fire("start");
+    render(); toTop();
+  };
+}
+
+function beginAttempt() {
+  S = freshAttempt(); S.screen = "quiz";
+  fire("start"); save();
+}
+
+function gridHtml() {
+  var h = '<div class="grid">';
+  QS.forEach(function (q, i) {
+    var c = [], a = shownAnswer(i), out = S.retry && S.round.indexOf(i) < 0;
+    if (a !== null) c.push(a === q.correct ? "r-ok" : "r-bad");
+    if (out) c.push("skip");
+    if (S.screen === "quiz" && i === S.cur) c.push("cur");
+    var st = a === null ? "not answered" : (a === q.correct ? "correct" : "missed");
+    h += '<button type="button" class="' + c.join(" ") + '" data-go="' + i + '" aria-label="Question ' + (i + 1) + ', ' + st + '">' + (i + 1) + '</button>';
+  });
+  return h + '</div>';
+}
+function bindGrid() { Array.prototype.forEach.call(document.querySelectorAll("[data-go]"), function (b) { b.onclick = function () { S.cur = +b.getAttribute("data-go"); S.sel = null; S.screen = "quiz"; save(); render(); toTop(); }; }); }
+
+function nextUnanswered() { for (var k = 0; k < S.round.length; k++) { if (!isCheckedInRound(S.round[k])) return S.round[k]; } return -1; }
+
+function quizScreen() {
+  var i = S.cur, q = QS[i], a = shownAnswer(i), done = a !== null, inRound = S.round.indexOf(i) >= 0;
+  var cnt = roundAnswered(), tot = S.round.length;
+  var h = '<section class="sheet"><div class="qhead"><span class="qnum">Question ' + (i + 1) + ' of ' + N + '</span><span class="meta">' + (S.retry ? "Retry round: " : "") + cnt + ' of ' + tot + ' checked</span></div>' +
+    '<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="' + tot + '" aria-valuenow="' + cnt + '"><i style="width:' + pctOf(cnt, tot) + '%"></i></div>' +
+    '<p class="stem">' + esc(q.stem) + '</p>';
+  if (!done && !inRound) {
+    h += '<p class="meta">This question is not part of the retry round.</p>';
+  }
+  if (!done) {
+    q.options.forEach(function (o, j) { h += '<button type="button" class="opt' + (S.sel === j ? " sel" : "") + '" data-opt="' + j + '" aria-pressed="' + (S.sel === j) + '"' + (inRound ? "" : " disabled") + '><span class="let">' + LET[j] + '</span><span class="txt">' + esc(o) + '</span></button>'; });
+  } else {
+    q.options.forEach(function (o, j) {
+      var c = j === q.correct ? " correct" : (j === a ? " wrongpick" : "");
+      var tag = j === q.correct ? " (correct answer)" : (j === a ? " (your answer)" : "");
+      h += '<div class="opt' + c + '"><span class="let">' + LET[j] + '</span><span class="txt">' + esc(o) + '<b>' + tag + '</b></span></div>';
+    });
+    var ok = a === q.correct;
+    h += '<div class="callout' + (ok ? " ok" : "") + '" id="verdict"><b>' + (ok ? "Correct." : "Not quite. The answer is " + LET[q.correct] + ".") + '</b></div>' +
+      '<p><span class="meta">Lecture:</span> <span class="pill" id="lec">' + esc(q.lec) + '</span></p>' +
+      '<div class="why"><b>Why ' + LET[q.correct] + '. ' + esc(q.options[q.correct]) + ' is correct:</b> ' + esc(q.why) + '</div>';
+    if (!ok) h += '<div class="pick"><b>Why your answer, ' + LET[a] + '. ' + esc(q.options[a]) + ', misses:</b> ' + esc(q.wrong[a]) + '</div>';
+    h += '<details class="others" id="others"><summary>Why the other options miss</summary>';
+    q.options.forEach(function (o, j) { if (j !== q.correct) h += '<p><b>' + LET[j] + '. ' + esc(o) + ':</b> ' + esc(q.wrong[j]) + '</p>'; });
+    h += '</details>';
+  }
+  var nu = nextUnanswered(), pos = S.round.indexOf(i);
+  h += '<div class="navrow"><span></span>';
+  if (!done && inRound) h += '<button type="button" class="primary" id="check"' + (S.sel === null ? " disabled" : "") + '>Check answer</button>';
+  else if (nu < 0) h += '<button type="button" class="teal" id="finish">See results</button>';
+  else h += '<button type="button" class="primary" id="next">Next question</button>';
+  h += '</div></section>' +
+    '<section class="sheet"><h3 style="margin-top:0">Question navigator</h3>' + gridHtml() +
+    '<div class="legend">Green = correct, red = missed. Select a number to go to that question.</div></section>';
+  app.innerHTML = h;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-opt]"), function (b) { b.onclick = function () { S.sel = +b.getAttribute("data-opt"); render(); }; });
+  var ck = document.getElementById("check");
+  if (ck) ck.onclick = function () {
+    if (S.sel === null) return;
+    S.answers[i] = S.sel;
+    if (!S.retry) S.first[i] = S.sel; else S.roundDone[i] = true;
+    S.sel = null; save(); render();
+  };
+  var nx = document.getElementById("next");
+  if (nx) nx.onclick = function () {
+    var target = -1;
+    for (var k = pos + 1; k < S.round.length; k++) { if (!isCheckedInRound(S.round[k])) { target = S.round[k]; break; } }
+    if (target < 0) target = nu;
+    S.cur = target; S.sel = null; save(); render(); toTop();
+  };
+  var fn = document.getElementById("finish");
+  if (fn) fn.onclick = finish;
+  bindGrid();
+}
+
+function finish() {
+  S.done = true; S.screen = "results"; S.sel = null;
+  if (!S.fired.complete) { var R = score(); fire("complete"); fire("score-" + band(R.pct)); }
+  if (S.retry) S.lastRetry = { right: S.round.filter(function (i) { return S.answers[i] === QS[i].correct; }).length, n: S.round.length };
+  S.retry = false; S.round = allIdx(); S.roundDone = {};
+  save(); render(); toTop();
+}
+
+function resultsScreen() {
+  var R = score(), miss = stillMissed();
+  var h = '<section class="sheet"><h2>Your results</h2><div class="big" id="score">' + R.right + ' of ' + N + ' (' + R.pct + '%)</div>' +
+    '<p class="meta">First try on each question.' + (R.now !== R.right ? ' After retrying missed questions: ' + R.now + ' of ' + N + '.' : '') + '</p>';
+  if (S.lastRetry) h += '<p class="meta">Last retry round: ' + S.lastRetry.right + ' of ' + S.lastRetry.n + ' correct.</p>';
+  if (R.review.length) {
+    h += '<div class="callout" id="review"><b>Review these lectures</b><ul>';
+    R.review.forEach(function (l) { h += '<li>' + esc(l) + ' (' + R.byLec[l].right + ' of ' + R.byLec[l].n + ')</li>'; });
+    h += '</ul></div>';
+  } else h += '<div class="callout ok" id="review"><b>No misses in this set.</b> Try the other set for this week to keep testing yourself.</div>';
+  h += '<h3>Score by lecture</h3><table id="bylec"><tr><th class="c1">Lecture</th><th class="num c2">Score</th></tr>';
+  R.order.forEach(function (l) { var r = R.byLec[l]; h += '<tr class="' + (r.right < r.n ? "low" : "") + '"><td>' + esc(l) + '</td><td class="num">' + r.right + ' / ' + r.n + '</td></tr>'; });
+  h += '</table>' +
+    '<h3>What to do next</h3><ol class="steps"><li><b>Go back to the lectures listed above.</b> Check those topics against your class notes and bring questions to faculty.</li>' +
+    '<li><b>Retry your misses.</b> Read the last line of the question first, then read the case looking for the clues it asks about.</li>' +
+    '<li><b>Try the other set.</b> It covers the same week with new questions.</li></ol>' +
+    '<div class="navrow"><button type="button" id="again">Start over</button>' + (miss.length ? '<button type="button" class="primary" id="retry">Retry missed questions only (' + miss.length + ')</button>' : '<span></span>') + '</div>' +
+    '<div class="links"><a href="' + CFG.other + '">' + esc(CFG.otherLabel) + '</a><a href="index.html">All weekly sets</a></div></section>' +
+    '<section class="sheet"><h3 style="margin-top:0">Review any question</h3>' + gridHtml() + '<div class="legend">Green = correct, red = missed. Select a number to see the question and explanation.</div></section>';
+  app.innerHTML = h;
+  var rt = document.getElementById("retry");
+  if (rt) rt.onclick = function () {
+    S.round = stillMissed(); S.retry = true; S.roundDone = {}; S.done = false; S.cur = S.round[0]; S.sel = null; S.screen = "quiz"; S.lastRetry = null;
+    save(); render(); toTop();
+  };
+  document.getElementById("again").onclick = function () { beginAttempt(); render(); toTop(); };
+  bindGrid();
+}
+
+function render() {
+  if (S.screen === "disclaimer") disclaimerScreen();
+  else if (S.screen === "resume") resumeScreen();
+  else if (S.screen === "quiz") quizScreen();
+  else resultsScreen();
+}
+render();
+</script>
+<script data-goatcounter="https://learningwithdra.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

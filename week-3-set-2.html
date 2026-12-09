@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="author" content="Dr. Renae Azziz">
+<title>Week 3 Systems 4 FCM: Set 2 | T4 Weekly Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root {
+  --navy:#14294B; --teal:#1F7A8C; --aqua:#E8F4F6; --yellow:#F5C518; --ink:#16202E; --muted:#4F5D6E; --rule:#C9D6DD;
+  --bg:#FBFCFC; --paper:#FFFFFF; --on:#FFFFFF; --red:#B8392F; --redbg:#FBECEA; --green:#2E7D4F; --greenbg:#E7F3EC;
+  --serif:Caladea, Cambria, Georgia, serif; --sans:"Source Sans 3", "Segoe UI", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --navy:#A9C7E8; --teal:#62B7C8; --aqua:#1A3140; --ink:#E4EAF0; --muted:#A6B4C2; --rule:#33465C;
+    --bg:#0F1826; --paper:#14202F; --on:#0F1826; --red:#F0948A; --redbg:#3A1F1E; --green:#86CDA2; --greenbg:#17301F;
+  }
+}
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; font-family:var(--serif); color:var(--ink); background:var(--bg); font-size:17px; line-height:1.55; overflow-wrap:break-word; }
+header { background:var(--bg); border-bottom:3px solid var(--navy); position:sticky; top:0; z-index:5; }
+.hwrap { max-width:760px; margin:0 auto; padding:10px 16px 9px; }
+.kicker { font-family:var(--sans); font-size:13px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--teal); text-decoration:none; }
+header h1 { font-size:21px; margin:0; color:var(--navy); line-height:1.25; }
+main { max-width:760px; margin:0 auto; padding:18px 16px 32px; }
+section.sheet { background:var(--paper); border:1px solid var(--rule); border-radius:2px; padding:22px 24px; margin-bottom:18px; }
+h2 { color:var(--navy); margin:0 0 12px; font-size:26px; line-height:1.25; }
+h3 { color:var(--navy); margin:22px 0 8px; font-size:19px; padding-bottom:4px; border-bottom:1px solid var(--rule); }
+p { margin:0 0 12px; }
+a { color:var(--teal); font-weight:600; }
+button, .btn { font-family:var(--sans); font-size:16px; font-weight:600; border-radius:3px; border:1px solid var(--navy); background:var(--paper); color:var(--navy); padding:9px 16px; cursor:pointer; line-height:1.3; text-decoration:none; display:inline-block; text-align:center; }
+button.primary { background:var(--navy); color:var(--on); }
+button.teal { background:var(--teal); border-color:var(--teal); color:var(--on); }
+button:disabled { opacity:.4; cursor:default; }
+button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible { outline:3px solid var(--yellow); outline-offset:2px; }
+ol.steps { padding-left:22px; }
+ol.steps li { margin-bottom:8px; }
+.notice { border-left:4px solid var(--yellow); background:var(--aqua); padding:14px 16px; margin:0 0 16px; }
+.notice p:last-child { margin-bottom:0; }
+.agree { font-family:var(--sans); font-size:17px; font-weight:600; display:flex; align-items:center; gap:10px; margin:6px 0 4px; cursor:pointer; }
+.agree input { width:22px; height:22px; margin:0; accent-color:var(--navy); }
+.qhead { display:flex; justify-content:space-between; align-items:baseline; gap:6px 12px; flex-wrap:wrap; margin-bottom:8px; }
+.qnum { color:var(--navy); font-weight:700; font-size:21px; }
+.meta { font-family:var(--sans); color:var(--muted); font-size:14px; }
+.prog { height:8px; background:var(--aqua); border:1px solid var(--rule); overflow:hidden; margin:0 0 14px; }
+.prog i { display:block; height:100%; background:var(--teal); }
+.stem { margin:0 0 16px; padding-top:10px; border-top:1px solid var(--rule); white-space:pre-wrap; }
+.opt { display:flex; align-items:flex-start; gap:12px; width:100%; text-align:left; border:1px solid var(--rule); background:var(--paper); color:var(--ink); border-radius:3px; padding:10px 12px; margin-bottom:8px; font-family:var(--serif); font-weight:400; font-size:inherit; }
+.opt .let { flex:0 0 30px; height:30px; border:1px solid var(--navy); border-radius:50%; color:var(--navy); font-family:var(--sans); font-weight:700; display:flex; align-items:center; justify-content:center; }
+.opt.sel { border-color:var(--navy); background:var(--aqua); box-shadow:inset 3px 0 0 var(--navy); }
+.opt.sel .let { background:var(--navy); color:var(--on); }
+.opt.correct { border-color:var(--green); background:var(--greenbg); }
+.opt.correct .let { background:var(--green); border-color:var(--green); color:var(--on); }
+.opt.wrongpick { border-color:var(--red); background:var(--redbg); }
+.opt.wrongpick .let { background:var(--red); border-color:var(--red); color:var(--on); }
+.opt .txt { padding-top:2px; min-width:0; }
+.navrow { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-top:16px; }
+.grid { display:grid; grid-template-columns:repeat(15, minmax(0, 1fr)); gap:5px; }
+.grid button { padding:6px 0; font-size:14px; font-weight:600; min-width:0; }
+.grid button.cur { outline:3px solid var(--teal); outline-offset:1px; }
+.grid button.r-ok { background:var(--greenbg); border-color:var(--green); color:var(--green); }
+.grid button.r-bad { background:var(--redbg); border-color:var(--red); color:var(--red); }
+.grid button.skip { opacity:.45; }
+.legend { font-family:var(--sans); font-size:14px; color:var(--muted); margin-top:8px; }
+.big { font-size:42px; font-weight:700; color:var(--navy); line-height:1.2; margin-bottom:6px; }
+table { table-layout:fixed; border-collapse:collapse; width:100%; font-size:16px; margin-bottom:10px; }
+th { font-family:var(--sans); font-size:14px; text-transform:uppercase; letter-spacing:.04em; color:var(--navy); text-align:left; padding:6px 8px; border-bottom:2px solid var(--navy); }
+td { border-bottom:1px solid var(--rule); padding:7px 8px; vertical-align:top; }
+td.num, th.num { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+th.c1 { width:70%; } th.c2 { width:30%; }
+tr.low td { background:var(--redbg); }
+tr.low td:first-child { box-shadow:inset 4px 0 0 var(--red); }
+.callout { border:1px solid var(--red); background:var(--redbg); padding:12px 14px; margin:12px 0; }
+.callout b { color:var(--red); }
+.callout.ok { border-color:var(--green); background:var(--greenbg); }
+.callout.ok b { color:var(--green); }
+.callout ul { margin:6px 0 0; padding-left:20px; }
+.why { background:var(--aqua); border-left:4px solid var(--navy); padding:12px 14px; margin-top:12px; }
+.why b { color:var(--navy); }
+.pick { border:1px solid var(--red); border-left-width:4px; padding:12px 14px; margin-top:10px; }
+details.others { margin-top:12px; }
+details.others summary { cursor:pointer; font-family:var(--sans); font-weight:600; color:var(--navy); }
+details.others p { margin:10px 0 0; }
+.pill { display:inline-block; font-family:var(--sans); border:1px solid var(--teal); color:var(--teal); border-radius:2px; padding:1px 8px; font-size:14px; font-weight:600; }
+.links { font-family:var(--sans); font-size:16px; margin:16px 0 0; display:flex; gap:8px 18px; flex-wrap:wrap; }
+.hidden { display:none !important; }
+footer { max-width:760px; margin:0 auto; text-align:center; color:var(--muted); font-size:14px; padding:14px 16px 28px; border-top:1px solid var(--rule); }
+@media (max-width:600px) {
+  body { font-size:16px; }
+  .grid { grid-template-columns:repeat(8, minmax(0, 1fr)); }
+  h2 { font-size:22px; }
+  .big { font-size:34px; }
+  section.sheet { padding:16px 14px; }
+  .navrow button { flex:1 1 40%; }
+  header h1 { font-size:18px; }
+  table { font-size:15px; }
+}
+@media print {
+  header { position:static; }
+  .navrow, .grid, .legend, .prog { display:none !important; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap"><a class="kicker" href="index.html">T4 Weekly Practice</a><h1>Week 3 Systems 4 FCM: Set 2</h1></div>
+</header>
+<main id="app"></main>
+<footer>Question design framework by Dr. R. Azziz, Board Review Strategist, SGU SVM. Study tool only.</footer>
+<script>
+var CFG = {"id":"w3s2","title":"Week 3 Systems 4 FCM: Set 2","other":"week-3-set-1.html","otherLabel":"Try Set 1 for Week 3"};
+var QS = [{"lec":"Basics of Abdominal Ultrasound","stem":"A 2-year-old neutered male DSH has azotemia found on a pre-dental panel. Urine specific gravity is 1.018. On abdominal ultrasound both kidneys are normal in size and shape, with normal corticomedullary distinction. A thin hyperechoic band runs through the outer medulla of each kidney, parallel to the corticomedullary junction. The renal pelves are not dilated. Which of the following is the most appropriate next step to establish the cause?","options":["Ethylene glycol treatment","Renal FNA or biopsy","No further testing","Leptospirosis treatment","Abdominal radiographs"],"correct":1,"why":"A thin hyperechoic band in the outer medulla is a medullary rim sign. The lecture stresses that it appears in both normal and diseased canine and feline kidneys, so it is a nonspecific finding. An FNA or biopsy is needed for a more definitive diagnosis. Treating a specific cause from the sign alone skips that step.","wrong":{"0":"The lecture's ethylene glycol example does show a medullary rim sign. That kidney also had a hyperechoic cortex, and the sign alone cannot prove toxicity.","2":"The rim sign can be seen in normal kidneys, which makes ignoring it tempting. This cat is azotemic, so the kidneys need a definitive diagnosis.","3":"Leptospirosis is on the lecture's list for diffusely hyperechoic, enlarged kidneys with reduced corticomedullary distinction. These kidneys are normal in size with normal distinction.","4":"Radiographs show kidney size, shape, and mineral. They cannot characterize a medullary echo band."}},{"lec":"Surgical Approaches to the Abdomen","stem":"A 28-kg spayed female mixed-breed dog is having a ventral midline celiotomy. Cranial to the umbilicus the incision drifted a few millimeters off the linea alba, so the rectus abdominis muscle is exposed along one edge. The surgeon is closing with a simple continuous pattern of 2-0 monofilament absorbable suture, placing bites 3-5 mm apart and 3-5 mm from the edge. Which of the following layers must these sutures engage to provide strength?","options":["Internal rectus sheath","Rectus abdominis muscle","Subcutaneous tissue","External rectus sheath","Parietal peritoneum"],"correct":3,"why":"The lecture names the external rectus fascia (sheath) as the holding layer of the ventral body wall. On the midline the bites are full thickness through the linea alba; when muscle is exposed, the sutures go into the external rectus sheath. The 3-5 mm spacing and bite size and the 2-0 to 0 monofilament absorbable suture for dogs match the slides.","wrong":{"0":"The internal sheath is a fascial layer in the right area. The lecture says it is not usually closed and adds no strength.","1":"Suturing the exposed muscle seems natural once it is visible. It adds no strength and may increase inflammation.","2":"Subcutaneous tissue is closed as its own layer with 2-0 to 4-0 absorbable suture. It is not the holding layer of the body wall.","4":"Closing the peritoneum adds no strength and may increase adhesion formation."}},{"lec":"CBL","stem":"A 10-month-old Angus bull calf weighing 320 kg is to be castrated on a farm. Both testes are in the scrotum and the spermatic cords are thick. The farmer wants a method that reliably sterilizes the bull with one procedure. The bull will be restrained in a chute and given local anesthesia and an NSAID. Which of the following methods is most appropriate?","options":["Emasculation ± ligation","Elastic banding","Burdizzo crushing","Pull and twist","Henderson castrating tool"],"correct":0,"why":"The CBL table lists scrotal emasculation with or without ligation, through a Newbury knife or vertical incision, for bulls over 250 kg. It is quick and fail-proof, at the cost of hemorrhage and an open incision that can become infected. Local anesthesia plus peri-operative analgesia is the lecture's standard for most species.","wrong":{"1":"Banding is quick and bloodless. It is meant for calves under 3 weeks, and in older animals it often fails or causes intestinal necrosis if there is a hernia.","2":"Burdizzo is bloodless and used in calves over 1 month. Its main disadvantage is failure, a still-viable cord, which this farmer wants to avoid.","3":"Pull and twist after removing the distal third of the scrotum is the method for young calves, best at 1-3 weeks. It is not used for cords this size.","4":"The Henderson tool appears in the colt section of the case, not the bull protocol."}},{"lec":"Thoracic Radiographs","stem":"A 10-year-old male Cavalier King Charles Spaniel has a 2-month history of cough and a grade 4/6 left apical systolic murmur. On the right lateral thoracic radiograph the caudodorsal border of the cardiac silhouette is straight with a wedge-shaped bulge, the terminal trachea is displaced dorsally, and the left caudal mainstem bronchus is elevated. On the VD view the caudal mainstem bronchi are splayed apart and a double density is seen between them. Which of the following chambers is enlarged?","options":["Right atrium","Right ventricle","Left atrium","Left ventricle","Main pulmonary artery"],"correct":2,"why":"The lecture calls left atrial enlargement the most frequently encountered cardiac enlargement in small animals, especially with mitral valve disease in dogs. On the lateral view it causes the atrial \"tent\" or wedge, loss of the caudal cardiac waist, and elevation of the left caudal mainstem bronchus, which can cause a cough. On the VD view the bronchi splay (\"cowboy legs\") and a double density appears at the 5:00-7:00 position.","wrong":{"0":"Right atrial enlargement can also displace the trachea dorsally. It bulges cranial to the carina, not at the caudodorsal margin, and is uncommon on its own.","1":"Right ventricular enlargement increases sternal contact and gives a reversed D on the VD view. It does not splay the caudal bronchi.","3":"LVE often accompanies LAE and elevates the trachea. It lifts the whole trachea and rounds the apex rather than creating a caudodorsal tent.","4":"Main pulmonary artery enlargement bulges at 1:00-2:00 on the VD view and is hard to see on the lateral view."}},{"lec":"Wound Management","stem":"A 6-year-old neutered male Boxer has a 3-hour-old, 2-cm laceration through the skin just below the left lower eyelid from a fence. The wound contains a small amount of dirt and hair but no purulent material, and the globe is intact. After clipping and protecting the eye, the clinician wants to add a dilute antiseptic to the lavage early in management. Which of the following antiseptics is most appropriate?","options":["Chlorhexidine 0.05%","Hydrogen peroxide","Antiseptic surgical scrub","Isopropyl alcohol","Povidone-iodine 0.1-1%"],"correct":4,"why":"The lecture's \"Key to selecting antiseptics\" table marks chlorhexidine and hydrogen peroxide as unsuitable for periorbital wounds or procedures and marks povidone-iodine as appropriate. It is used as a dilute 0.1-1% solution, \"the color of tea,\" because all antiseptics are cytotoxic at high concentration or with prolonged use. Antiseptic lavage belongs only early in wound management and is contraindicated in clean wounds.","wrong":{"0":"Chlorhexidine is the go-to wound antiseptic, with residual activity up to 48 hours. The selection table marks it as not appropriate around the eye.","1":"Hydrogen peroxide's fizzing dislodges debris. It is marked as unsuitable for periorbital wounds and is cytotoxic to new capillaries.","2":"Scrub is what is used on intact skin for surgical prep. The lecture says to use the solution, not the scrub, in wounds.","3":"Alcohol is part of skin prep, not a wound lavage antiseptic in this lecture, and it is cytotoxic to tissue."}},{"lec":"Abdominal Radiographs II","stem":"A 5-year-old neutered male Labrador has vomited repeatedly for 3 days after eating a corn cob. He is painful on abdominal palpation. Plain abdominal radiographs show a few dilated small intestinal loops and a mild, questionable loss of serosal detail in the mid-abdomen, with no obvious free gas. Ultrasound is not available today, and the clinician wants a contrast study to look for a gastrointestinal leak. Which of the following contrast studies is most appropriate?","options":["Barium sulfate PO","IV iodinated contrast","Negative contrast (air) PO","Oral iodinated contrast","Double contrast"],"correct":3,"why":"When perforation is suspected, a water-soluble iodinated contrast medium given by mouth is preferred because it is absorbed from the peritoneal cavity if it leaks. Barium that escapes into the abdomen is not absorbed and causes granulomatous peritonitis. This question mirrors the lecture's opening poll on the contrast study of choice for suspected GIT perforation.","wrong":{"0":"Barium gives the best mucosal detail, so it is the familiar GI contrast agent. Leaked barium is not absorbed and causes peritonitis.","1":"IV iodinated contrast is positive contrast, but given IV it outlines the urinary tract, not the GI lumen.","2":"Air is negative contrast. It is hard to separate from free peritoneal gas, which is the very sign of perforation you are looking for.","4":"Double contrast improves mucosal detail in hollow organs. It adds air, which complicates the search for free gas."}},{"lec":"MSK Radiographs","stem":"A breeder has a 7-month-old female Golden Retriever she hopes to use for breeding. The puppy is sound on exam. The breeder wants to know now, rather than in another 1.5 years, whether this puppy is at risk for hip dysplasia, and she prefers an objective measurement over a subjective score. The puppy will be sedated for the study. Which of the following evaluations is most appropriate?","options":["OFA evaluation","PennHIP evaluation","Frog-legged VD view","Skyline view","Ortolani palpation"],"correct":1,"why":"PennHIP uses two views, a VD extended and a VD distracted, and compares them to quantify joint laxity objectively. It can be done as young as 6 months, which fits this 7-month-old. OFA uses one extended VD view, is subjective, and is optimal at 24-36 months. Both require symmetry and heavy sedation or anesthesia.","wrong":{"0":"OFA is the best-known hip screening. It is a subjective evaluation, and its optimal age is 24-36 months.","2":"A frog-legged VD is an extra view the lecture uses for capital physeal fractures. It does not measure laxity.","3":"The skyline view is used for the bicipital groove in shoulder disease.","4":"Palpation for laxity is part of an orthopedic exam. It is not a radiographic screening method and gives no objective number."}},{"lec":"MSK Radiographs","stem":"A 5-year-old spayed female Italian Greyhound had a distal radius and ulna fracture stabilized with a bone plate 6 months ago. She is still lame. Radiographs show the plate in its original position and a persistent gap between the fracture ends. The fracture ends are smooth and sclerotic, the medullary cavity is sealed off at each end, and no bridging callus is present on any cortex. Which of the following is the most likely diagnosis?","options":["Non-union","Delayed union","Malunion","Osteomyelitis","Pathologic fracture"],"correct":0,"why":"The lecture's complications table defines non-union as a permanent failure of healing, with a gap between fracture ends, a closed medullary cavity (unless pinned), smooth fracture surfaces, and sclerotic ends. Delayed union, by contrast, keeps an open medullary cavity, uneven fracture surfaces, and no sclerosis. Listed causes include inadequate stabilization, poor vascularity, an excessive gap, and infection. A distal limb with little soft tissue cover is a classic site for poor healing.","wrong":{"1":"Delayed union is the earlier stage and can progress to non-union. It still has an open medullary cavity and uneven surfaces without sclerosis.","2":"Malunion means a fracture healed in a poor position. This fracture has not healed at all.","3":"Infection is a recognized cause of non-union. It would add aggressive features such as periosteal reaction or lysis, which are absent here.","4":"A pathologic fracture happens through bone already weakened by disease. This was a traumatic fracture in normal bone."}},{"lec":"Surgical Approaches to the Abdomen","stem":"A 4-year-old Jersey cow had a standing left flank laparotomy and rumenotomy for hardware disease under a regional block. The transversus abdominis and peritoneum, then the internal and external obliques, have been closed with simple continuous #2 chromic catgut. The surgeon now closes the skin with #2 heavy monofilament non-absorbable suture and wants a fast, secure pattern. Which of the following skin patterns is most appropriate?","options":["Simple continuous, absorbable","Intradermal, absorbable","Skin staples","Horizontal mattress","Ford interlocking"],"correct":4,"why":"The lecture closes the bovine flank skin with a Ford interlocking pattern using #1-2 heavy monofilament. Two or three interrupted sutures can be placed at the ventral end so that part can be opened for drainage if infection develops. Skin sutures come out at 2-3 weeks, and the post-op plan includes NSAIDs with or without antibiotics.","wrong":{"0":"Simple continuous absorbable suture is the lecture's pattern for the deeper muscle layers, not the skin.","1":"Intradermal closure with absorbable material is used in small animal midline closures. It is not used for bovine flank skin.","2":"Staples close skin quickly in horses and small animals. The lecture's bovine flank skin closure is suture, not staples.","3":"Mattress patterns are tension sutures in this lecture, used for example on the equine linea alba. They are not the standard bovine skin closure."}},{"lec":"Basics of Abdominal Ultrasound","stem":"A 3-year-old spayed female DSH has a palpably enlarged left kidney. On ultrasound the left kidney is enlarged. Its renal pelvis is dilated, and anechoic fluid has replaced the centrally located, normally echogenic renal sinus. Dilated pelvic diverticula are visible. The cortex is thin but has no cystic structures, and no fluid surrounds the kidney. Which of the following is the most likely diagnosis?","options":["Perinephric pseudocyst","Polycystic kidney disease","Hydronephrosis","Renal lymphoma","Renal cell carcinoma"],"correct":2,"why":"The lecture describes hydronephrosis on ultrasound as renomegaly with a dilated renal pelvis in which anechoic fluid replaces the centrally located echogenic renal sinus. Dilated pelvic diverticula may also be seen unless the pelvis is severely dilated. The radiographic lecture lists hydronephrosis among causes of smooth renomegaly, and a 3-year-old cat with left hydronephrosis is one of its examples.","wrong":{"0":"A perinephric pseudocyst also enlarges the kidney with anechoic fluid. The fluid sits around the kidney, and none is seen here.","1":"PKD causes renomegaly with anechoic structures. They are multiple cysts within the cortex, not a dilated pelvis.","3":"Lymphoma is a top cause of bilateral smooth renomegaly in cats. It does not fill the pelvis with fluid.","4":"Renal carcinoma forms a mass, such as the hypoechoic mass in the lecture's Bichon Frise example, not pelvic dilation."}},{"lec":"CBL","stem":"A swine farm castrates male piglets at about 2 weeks of age (2-2.5 kg) using a scrotal incision over each testis and a pull-and-twist technique. Over the past year, several castrated piglets developed bowel protruding through the scrotal incisions. The manager wants to keep castrating at the same age and with local anesthesia. Which of the following technique changes is most likely to reduce this complication?","options":["Open scrotal technique","Closed scrotal technique","GA with two ligatures","Pre-scrotal incision","Elastic banding"],"correct":3,"why":"The CBL piglet table lists a single pre-scrotal incision with pull and twist or scrape for piglets about 2 weeks old. It keeps the quick, fail-proof profile of the scrotal method, and its listed advantage is that hernia is less likely. Its drawbacks are bleeding and open incisions.","wrong":{"0":"Open versus closed changes how the tunic is handled. With scrotal incisions, both versions still list hernia as a disadvantage.","1":"The closed scrotal approach is still a scrotal incision, and hernia remains a listed disadvantage.","2":"Closed castration under GA with two ligatures is the method for adult boars, to reduce hemorrhage. It is not used in 2-week-old piglets.","4":"Banding is a bloodless method for calves and lambs. If a hernia is present, banding can catch intestine and cause necrosis."}},{"lec":"Thoracic Radiographs","stem":"A 6-year-old spayed female Shih Tzu had a transtracheal wash yesterday. Today she has soft, crackling swelling under the skin of the neck and is mildly tachypneic. Thoracic radiographs show increased lucency of the mediastinum, with the aorta, esophagus, and great vessels unusually well outlined. Both the luminal and the outer surface of the tracheal wall are visible. The lung lobes reach the thoracic wall. Which of the following is the most likely diagnosis?","options":["Pneumothorax","Pneumomediastinum","Mediastinal fat","Megaesophagus","Pneumoretroperitoneum"],"correct":1,"why":"Free gas in the mediastinum outlines structures that are normally hidden, including the aorta, esophagus, and great vessels, and lets both surfaces of the tracheal wall be seen. Transtracheal wash is one of the causes the lecture lists, and subcutaneous emphysema often comes with it. The lecture adds that pneumomediastinum can lead to pneumothorax, but pneumothorax cannot lead to pneumomediastinum.","wrong":{"0":"Pneumothorax is the complication to watch for next. Right now the lungs reach the thoracic wall, so there is no pleural gas yet.","2":"Fat is the most common cause of mediastinal widening. Fat is soft tissue-like in opacity and does not outline the tracheal wall with gas.","3":"A gas-filled esophagus can be seen on radiographs. It would not outline the aorta and both tracheal surfaces.","4":"Gas can track into the retroperitoneal space from the mediastinum. It would be seen on abdominal views, not as the main thoracic finding."}},{"lec":"Wound Management","stem":"A 7-year-old neutered male Labrador has a 6 × 4 cm wound on the lateral thorax that has healed by second intention for 3 weeks. The bed is covered with healthy granulation tissue, and the infection has resolved. The owner now wants it closed surgically. The surgeon has freshened the wound edges to expose healthy, well-vascularized tissue. Which of the following is the most appropriate next step to bring the edges together?","options":["Undermining","Granulation excision","Punch grafting","Wet-to-dry bandage","Penrose drain"],"correct":0,"why":"The lecture's surgical approach to closing a granulated wound is: freshen the edges, undermine them, use tension-relieving sutures if needed, and consider a drain. Undermining separates the skin from the granulation bed below so the edges can be pulled together over it. Closing after granulation forms is secondary closure.","wrong":{"1":"Excising granulation tissue sounds like a way to get a fresh bed. The lecture closes the skin over the granulation bed rather than removing it.","2":"Punch grafts use a granulation bed too. They are for wounds that cannot be closed, not one the surgeon can pull together.","3":"Wet-to-dry bandages are adherent debriding dressings. They are never used on granulation tissue.","4":"A drain is an optional step if the repair leaves dead space. It does not bring the edges together."}},{"lec":"Abdominal Radiographs II","stem":"A 4-year-old intact male Dalmatian has stranguria and hematuria. Urinalysis shows red blood cells and amorphous crystals. Survey abdominal radiographs, including the full length of the urethra, show no mineral opacities in the kidneys, bladder, or urethra. The bladder is moderately distended. Which of the following is the most appropriate next step?","options":["Discharge, no calculi","Struvite dissolution diet","Ultrasound or contrast study","Repeat radiographs in 2 weeks","Calcium oxalate workup"],"correct":2,"why":"The lecture lists urate calculi, classically in Dalmatians, with cystine and xanthine as radiolucent stones. Clear survey radiographs therefore do not rule them out. Bladder and urethral contents need ultrasound or a contrast study, such as a cystogram or urethrogram, to be seen.","wrong":{"0":"Clear radiographs feel reassuring. Urate stones are radiolucent and can be present despite normal films.","1":"Struvite is a common stone in dogs. It is radiopaque, so it would likely be visible on these films.","3":"Repeating plain films will not reveal a radiolucent stone and delays diagnosis in a straining dog.","4":"Calcium oxalate is radiopaque, and the lecture lists it with struvite and silicate as visible stones."}},{"lec":"MSK Radiographs","stem":"An 8-month-old intact male Yorkshire terrier has a 6-week history of progressive left hind lameness and pain on hip extension. He is not overweight and had no known trauma. The VD pelvic radiograph shows a widened left coxofemoral joint space, an irregular and sclerotic left femoral head, and a focal lucent band around the femoral neck. The right hip is normal. Which of the following is the most likely diagnosis?","options":["Hip dysplasia","Capital physeal fracture","Septic coxofemoral arthritis","Osteosarcoma","Legg-Calve-Perthes disease"],"correct":4,"why":"Legg-Calve-Perthes disease is avascular necrosis of the femoral head and neck in young toy or small-breed dogs (4-12 months), inherited in terrier breeds. It is usually unilateral (bilateral in about 15%). The radiographic signs are joint widening, an irregular femoral head, sclerosis of the head and neck, and an \"apple core\" lesion of the neck.","wrong":{"0":"Hip dysplasia is the most familiar hip disease. It is typically bilateral and most common in large breeds.","1":"Capital physeal fractures also affect young animals. They are Salter-Harris type I fractures seen mostly in overweight, neutered male cats.","2":"Septic arthritis causes erosive changes. It is uncommon in small animals and usually follows a penetrating wound or bacteremia.","3":"Osteosarcoma is an aggressive bone lesion in large to giant breed dogs, typically metaphyseal."}}];
+var LET = ["A", "B", "C", "D", "E"];
+var N = QS.length;
+
+function pctOf(right, n) { return n ? Math.round(100 * right / n) : 0; }
+function band(p) { return p < 50 ? "under-50" : (p < 70 ? "50-69" : (p < 85 ? "70-84" : "85-up")); }
+function gc(name) { try { if (window.goatcounter && window.goatcounter.count) { window.goatcounter.count({ path: name, title: name, event: true }); } } catch (e) {} }
+function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function toTop() { try { window.scrollTo(0, 0); } catch (e) {} }
+function blank() { var a = []; for (var i = 0; i < N; i++) a.push(null); return a; }
+function allIdx() { var a = []; for (var i = 0; i < N; i++) a.push(i); return a; }
+
+// first: first-try answer per question for this attempt; answers: latest answer (retries update it)
+// round: question indices in the current pass; fired: GoatCounter events already sent this attempt
+function freshAttempt() { return { first: blank(), answers: blank(), round: allIdx(), retry: false, cur: 0, sel: null, done: false, fired: {}, roundDone: {} }; }
+var S = freshAttempt();
+S.screen = "disclaimer";
+var KEY = "t4-weekly-" + CFG.id;
+function store(val) { try { window.localStorage.setItem(KEY, JSON.stringify(val)); } catch (e) {} }
+function loadSaved() { try { var v = window.localStorage.getItem(KEY); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+function save() { store({ first: S.first, answers: S.answers, round: S.round, retry: S.retry, cur: S.cur, done: S.done, fired: S.fired, roundDone: S.roundDone || {} }); }
+function validSaved(v) { return v && v.first && v.first.length === N && v.answers && v.answers.length === N && v.round && v.round.length && v.fired; }
+function fire(ev) { if (S.fired[ev]) return; S.fired[ev] = true; gc(CFG.id + "-" + ev); }
+
+function roundAnswered() { return S.round.filter(function (i) { return isCheckedInRound(i); }).length; }
+function isCheckedInRound(i) { return S.retry ? !!(S.roundDone && S.roundDone[i]) : S.first[i] !== null; }
+function shownAnswer(i) { return S.retry && S.round.indexOf(i) >= 0 && !(S.roundDone && S.roundDone[i]) ? null : S.answers[i]; }
+
+function score() {
+  var R = { right: 0, now: 0, byLec: {}, order: [] };
+  QS.forEach(function (q, i) {
+    var ok = S.first[i] === q.correct;
+    if (ok) R.right++;
+    if (S.answers[i] === q.correct) R.now++;
+    if (!R.byLec[q.lec]) { R.byLec[q.lec] = { right: 0, n: 0 }; R.order.push(q.lec); }
+    R.byLec[q.lec].n++; if (ok) R.byLec[q.lec].right++;
+  });
+  R.pct = pctOf(R.right, N);
+  R.review = R.order.filter(function (l) { return R.byLec[l].right < R.byLec[l].n; });
+  return R;
+}
+function stillMissed() { var m = []; QS.forEach(function (q, i) { if (S.answers[i] !== q.correct) m.push(i); }); return m; }
+
+var app = document.getElementById("app");
+
+function disclaimerScreen() {
+  app.innerHTML = '<section class="sheet"><h2>Before you start</h2><div class="notice">' +
+    '<p>This practice set is a resource to help you pinpoint where to spend more time fixing knowledge gaps.</p>' +
+    '<p>The questions are AI generated and based on the lecture slides. Faculty are the experts. They likely shared more context in lecture that is not on the slides.</p>' +
+    '<p><b>Best practice:</b> review your class notes and talk with faculty about any topic you are unsure about.</p>' +
+    '<p>Think of this resource as a tool to help you decide how to spend your study time. Do not make this resource, or any AI resource, the only tool you use to prepare for your final exam.</p>' +
+    '<p><b>Your privacy:</b> your answers and scores are not collected, saved by us, or shared. They stay in this browser on your device. The site only counts visits anonymously, with no names or personal information.</p></div>' +
+    '<label class="agree"><input type="checkbox" id="agree"> I understand</label>' +
+    '<div class="navrow"><span></span><button class="primary" type="button" id="cont" disabled>Continue</button></div></section>';
+  var a = document.getElementById("agree"), c = document.getElementById("cont");
+  a.onchange = function () { c.disabled = !a.checked; };
+  c.onclick = function () {
+    if (!a.checked) return;
+    gc(CFG.id + "-disclaimer-ok");
+    var v = loadSaved();
+    if (validSaved(v) && (v.done || v.first.some(function (x) { return x !== null; }))) { S.screen = "resume"; S.saved = v; }
+    else beginAttempt();
+    render(); toTop();
+  };
+}
+
+function resumeScreen() {
+  var v = S.saved, n = v.first.filter(function (x) { return x !== null; }).length;
+  app.innerHTML = '<section class="sheet"><h2>' + esc(CFG.title) + '</h2>' +
+    '<p>' + (v.done ? "You finished this set on this device before." : "You have checked " + n + " of " + N + " questions in this set on this device.") + '</p>' +
+    '<div class="navrow"><button type="button" id="fresh">Start over</button><button class="primary" type="button" id="resume">' + (v.done ? "See your results" : "Resume where you left off") + '</button></div></section>';
+  document.getElementById("fresh").onclick = function () { beginAttempt(); render(); toTop(); };
+  document.getElementById("resume").onclick = function () {
+    S.first = v.first; S.answers = v.answers; S.round = v.round; S.retry = !!v.retry; S.cur = v.cur || 0; S.done = !!v.done; S.fired = v.fired; S.sel = null;
+    S.roundDone = {};
+    if (S.retry) S.round.forEach(function (i) { if (S.answers[i] !== null && v.roundDone && v.roundDone[i]) S.roundDone[i] = true; });
+    S.screen = S.done && !S.retry ? "results" : "quiz";
+    if (S.screen === "quiz") fire("start");
+    render(); toTop();
+  };
+}
+
+function beginAttempt() {
+  S = freshAttempt(); S.screen = "quiz";
+  fire("start"); save();
+}
+
+function gridHtml() {
+  var h = '<div class="grid">';
+  QS.forEach(function (q, i) {
+    var c = [], a = shownAnswer(i), out = S.retry && S.round.indexOf(i) < 0;
+    if (a !== null) c.push(a === q.correct ? "r-ok" : "r-bad");
+    if (out) c.push("skip");
+    if (S.screen === "quiz" && i === S.cur) c.push("cur");
+    var st = a === null ? "not answered" : (a === q.correct ? "correct" : "missed");
+    h += '<button type="button" class="' + c.join(" ") + '" data-go="' + i + '" aria-label="Question ' + (i + 1) + ', ' + st + '">' + (i + 1) + '</button>';
+  });
+  return h + '</div>';
+}
+function bindGrid() { Array.prototype.forEach.call(document.querySelectorAll("[data-go]"), function (b) { b.onclick = function () { S.cur = +b.getAttribute("data-go"); S.sel = null; S.screen = "quiz"; save(); render(); toTop(); }; }); }
+
+function nextUnanswered() { for (var k = 0; k < S.round.length; k++) { if (!isCheckedInRound(S.round[k])) return S.round[k]; } return -1; }
+
+function quizScreen() {
+  var i = S.cur, q = QS[i], a = shownAnswer(i), done = a !== null, inRound = S.round.indexOf(i) >= 0;
+  var cnt = roundAnswered(), tot = S.round.length;
+  var h = '<section class="sheet"><div class="qhead"><span class="qnum">Question ' + (i + 1) + ' of ' + N + '</span><span class="meta">' + (S.retry ? "Retry round: " : "") + cnt + ' of ' + tot + ' checked</span></div>' +
+    '<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="' + tot + '" aria-valuenow="' + cnt + '"><i style="width:' + pctOf(cnt, tot) + '%"></i></div>' +
+    '<p class="stem">' + esc(q.stem) + '</p>';
+  if (!done && !inRound) {
+    h += '<p class="meta">This question is not part of the retry round.</p>';
+  }
+  if (!done) {
+    q.options.forEach(function (o, j) { h += '<button type="button" class="opt' + (S.sel === j ? " sel" : "") + '" data-opt="' + j + '" aria-pressed="' + (S.sel === j) + '"' + (inRound ? "" : " disabled") + '><span class="let">' + LET[j] + '</span><span class="txt">' + esc(o) + '</span></button>'; });
+  } else {
+    q.options.forEach(function (o, j) {
+      var c = j === q.correct ? " correct" : (j === a ? " wrongpick" : "");
+      var tag = j === q.correct ? " (correct answer)" : (j === a ? " (your answer)" : "");
+      h += '<div class="opt' + c + '"><span class="let">' + LET[j] + '</span><span class="txt">' + esc(o) + '<b>' + tag + '</b></span></div>';
+    });
+    var ok = a === q.correct;
+    h += '<div class="callout' + (ok ? " ok" : "") + '" id="verdict"><b>' + (ok ? "Correct." : "Not quite. The answer is " + LET[q.correct] + ".") + '</b></div>' +
+      '<p><span class="meta">Lecture:</span> <span class="pill" id="lec">' + esc(q.lec) + '</span></p>' +
+      '<div class="why"><b>Why ' + LET[q.correct] + '. ' + esc(q.options[q.correct]) + ' is correct:</b> ' + esc(q.why) + '</div>';
+    if (!ok) h += '<div class="pick"><b>Why your answer, ' + LET[a] + '. ' + esc(q.options[a]) + ', misses:</b> ' + esc(q.wrong[a]) + '</div>';
+    h += '<details class="others" id="others"><summary>Why the other options miss</summary>';
+    q.options.forEach(function (o, j) { if (j !== q.correct) h += '<p><b>' + LET[j] + '. ' + esc(o) + ':</b> ' + esc(q.wrong[j]) + '</p>'; });
+    h += '</details>';
+  }
+  var nu = nextUnanswered(), pos = S.round.indexOf(i);
+  h += '<div class="navrow"><span></span>';
+  if (!done && inRound) h += '<button type="button" class="primary" id="check"' + (S.sel === null ? " disabled" : "") + '>Check answer</button>';
+  else if (nu < 0) h += '<button type="button" class="teal" id="finish">See results</button>';
+  else h += '<button type="button" class="primary" id="next">Next question</button>';
+  h += '</div></section>' +
+    '<section class="sheet"><h3 style="margin-top:0">Question navigator</h3>' + gridHtml() +
+    '<div class="legend">Green = correct, red = missed. Select a number to go to that question.</div></section>';
+  app.innerHTML = h;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-opt]"), function (b) { b.onclick = function () { S.sel = +b.getAttribute("data-opt"); render(); }; });
+  var ck = document.getElementById("check");
+  if (ck) ck.onclick = function () {
+    if (S.sel === null) return;
+    S.answers[i] = S.sel;
+    if (!S.retry) S.first[i] = S.sel; else S.roundDone[i] = true;
+    S.sel = null; save(); render();
+  };
+  var nx = document.getElementById("next");
+  if (nx) nx.onclick = function () {
+    var target = -1;
+    for (var k = pos + 1; k < S.round.length; k++) { if (!isCheckedInRound(S.round[k])) { target = S.round[k]; break; } }
+    if (target < 0) target = nu;
+    S.cur = target; S.sel = null; save(); render(); toTop();
+  };
+  var fn = document.getElementById("finish");
+  if (fn) fn.onclick = finish;
+  bindGrid();
+}
+
+function finish() {
+  S.done = true; S.screen = "results"; S.sel = null;
+  if (!S.fired.complete) { var R = score(); fire("complete"); fire("score-" + band(R.pct)); }
+  if (S.retry) S.lastRetry = { right: S.round.filter(function (i) { return S.answers[i] === QS[i].correct; }).length, n: S.round.length };
+  S.retry = false; S.round = allIdx(); S.roundDone = {};
+  save(); render(); toTop();
+}
+
+function resultsScreen() {
+  var R = score(), miss = stillMissed();
+  var h = '<section class="sheet"><h2>Your results</h2><div class="big" id="score">' + R.right + ' of ' + N + ' (' + R.pct + '%)</div>' +
+    '<p class="meta">First try on each question.' + (R.now !== R.right ? ' After retrying missed questions: ' + R.now + ' of ' + N + '.' : '') + '</p>';
+  if (S.lastRetry) h += '<p class="meta">Last retry round: ' + S.lastRetry.right + ' of ' + S.lastRetry.n + ' correct.</p>';
+  if (R.review.length) {
+    h += '<div class="callout" id="review"><b>Review these lectures</b><ul>';
+    R.review.forEach(function (l) { h += '<li>' + esc(l) + ' (' + R.byLec[l].right + ' of ' + R.byLec[l].n + ')</li>'; });
+    h += '</ul></div>';
+  } else h += '<div class="callout ok" id="review"><b>No misses in this set.</b> Try the other set for this week to keep testing yourself.</div>';
+  h += '<h3>Score by lecture</h3><table id="bylec"><tr><th class="c1">Lecture</th><th class="num c2">Score</th></tr>';
+  R.order.forEach(function (l) { var r = R.byLec[l]; h += '<tr class="' + (r.right < r.n ? "low" : "") + '"><td>' + esc(l) + '</td><td class="num">' + r.right + ' / ' + r.n + '</td></tr>'; });
+  h += '</table>' +
+    '<h3>What to do next</h3><ol class="steps"><li><b>Go back to the lectures listed above.</b> Check those topics against your class notes and bring questions to faculty.</li>' +
+    '<li><b>Retry your misses.</b> Read the last line of the question first, then read the case looking for the clues it asks about.</li>' +
+    '<li><b>Try the other set.</b> It covers the same week with new questions.</li></ol>' +
+    '<div class="navrow"><button type="button" id="again">Start over</button>' + (miss.length ? '<button type="button" class="primary" id="retry">Retry missed questions only (' + miss.length + ')</button>' : '<span></span>') + '</div>' +
+    '<div class="links"><a href="' + CFG.other + '">' + esc(CFG.otherLabel) + '</a><a href="index.html">All weekly sets</a></div></section>' +
+    '<section class="sheet"><h3 style="margin-top:0">Review any question</h3>' + gridHtml() + '<div class="legend">Green = correct, red = missed. Select a number to see the question and explanation.</div></section>';
+  app.innerHTML = h;
+  var rt = document.getElementById("retry");
+  if (rt) rt.onclick = function () {
+    S.round = stillMissed(); S.retry = true; S.roundDone = {}; S.done = false; S.cur = S.round[0]; S.sel = null; S.screen = "quiz"; S.lastRetry = null;
+    save(); render(); toTop();
+  };
+  document.getElementById("again").onclick = function () { beginAttempt(); render(); toTop(); };
+  bindGrid();
+}
+
+function render() {
+  if (S.screen === "disclaimer") disclaimerScreen();
+  else if (S.screen === "resume") resumeScreen();
+  else if (S.screen === "quiz") quizScreen();
+  else resultsScreen();
+}
+render();
+</script>
+<script data-goatcounter="https://learningwithdra.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

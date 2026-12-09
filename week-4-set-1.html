@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="author" content="Dr. Renae Azziz">
+<title>Week 4 Systems 4 IIO: Set 1 | T4 Weekly Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root {
+  --navy:#14294B; --teal:#1F7A8C; --aqua:#E8F4F6; --yellow:#F5C518; --ink:#16202E; --muted:#4F5D6E; --rule:#C9D6DD;
+  --bg:#FBFCFC; --paper:#FFFFFF; --on:#FFFFFF; --red:#B8392F; --redbg:#FBECEA; --green:#2E7D4F; --greenbg:#E7F3EC;
+  --serif:Caladea, Cambria, Georgia, serif; --sans:"Source Sans 3", "Segoe UI", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --navy:#A9C7E8; --teal:#62B7C8; --aqua:#1A3140; --ink:#E4EAF0; --muted:#A6B4C2; --rule:#33465C;
+    --bg:#0F1826; --paper:#14202F; --on:#0F1826; --red:#F0948A; --redbg:#3A1F1E; --green:#86CDA2; --greenbg:#17301F;
+  }
+}
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; font-family:var(--serif); color:var(--ink); background:var(--bg); font-size:17px; line-height:1.55; overflow-wrap:break-word; }
+header { background:var(--bg); border-bottom:3px solid var(--navy); position:sticky; top:0; z-index:5; }
+.hwrap { max-width:760px; margin:0 auto; padding:10px 16px 9px; }
+.kicker { font-family:var(--sans); font-size:13px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--teal); text-decoration:none; }
+header h1 { font-size:21px; margin:0; color:var(--navy); line-height:1.25; }
+main { max-width:760px; margin:0 auto; padding:18px 16px 32px; }
+section.sheet { background:var(--paper); border:1px solid var(--rule); border-radius:2px; padding:22px 24px; margin-bottom:18px; }
+h2 { color:var(--navy); margin:0 0 12px; font-size:26px; line-height:1.25; }
+h3 { color:var(--navy); margin:22px 0 8px; font-size:19px; padding-bottom:4px; border-bottom:1px solid var(--rule); }
+p { margin:0 0 12px; }
+a { color:var(--teal); font-weight:600; }
+button, .btn { font-family:var(--sans); font-size:16px; font-weight:600; border-radius:3px; border:1px solid var(--navy); background:var(--paper); color:var(--navy); padding:9px 16px; cursor:pointer; line-height:1.3; text-decoration:none; display:inline-block; text-align:center; }
+button.primary { background:var(--navy); color:var(--on); }
+button.teal { background:var(--teal); border-color:var(--teal); color:var(--on); }
+button:disabled { opacity:.4; cursor:default; }
+button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible { outline:3px solid var(--yellow); outline-offset:2px; }
+ol.steps { padding-left:22px; }
+ol.steps li { margin-bottom:8px; }
+.notice { border-left:4px solid var(--yellow); background:var(--aqua); padding:14px 16px; margin:0 0 16px; }
+.notice p:last-child { margin-bottom:0; }
+.agree { font-family:var(--sans); font-size:17px; font-weight:600; display:flex; align-items:center; gap:10px; margin:6px 0 4px; cursor:pointer; }
+.agree input { width:22px; height:22px; margin:0; accent-color:var(--navy); }
+.qhead { display:flex; justify-content:space-between; align-items:baseline; gap:6px 12px; flex-wrap:wrap; margin-bottom:8px; }
+.qnum { color:var(--navy); font-weight:700; font-size:21px; }
+.meta { font-family:var(--sans); color:var(--muted); font-size:14px; }
+.prog { height:8px; background:var(--aqua); border:1px solid var(--rule); overflow:hidden; margin:0 0 14px; }
+.prog i { display:block; height:100%; background:var(--teal); }
+.stem { margin:0 0 16px; padding-top:10px; border-top:1px solid var(--rule); white-space:pre-wrap; }
+.opt { display:flex; align-items:flex-start; gap:12px; width:100%; text-align:left; border:1px solid var(--rule); background:var(--paper); color:var(--ink); border-radius:3px; padding:10px 12px; margin-bottom:8px; font-family:var(--serif); font-weight:400; font-size:inherit; }
+.opt .let { flex:0 0 30px; height:30px; border:1px solid var(--navy); border-radius:50%; color:var(--navy); font-family:var(--sans); font-weight:700; display:flex; align-items:center; justify-content:center; }
+.opt.sel { border-color:var(--navy); background:var(--aqua); box-shadow:inset 3px 0 0 var(--navy); }
+.opt.sel .let { background:var(--navy); color:var(--on); }
+.opt.correct { border-color:var(--green); background:var(--greenbg); }
+.opt.correct .let { background:var(--green); border-color:var(--green); color:var(--on); }
+.opt.wrongpick { border-color:var(--red); background:var(--redbg); }
+.opt.wrongpick .let { background:var(--red); border-color:var(--red); color:var(--on); }
+.opt .txt { padding-top:2px; min-width:0; }
+.navrow { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-top:16px; }
+.grid { display:grid; grid-template-columns:repeat(15, minmax(0, 1fr)); gap:5px; }
+.grid button { padding:6px 0; font-size:14px; font-weight:600; min-width:0; }
+.grid button.cur { outline:3px solid var(--teal); outline-offset:1px; }
+.grid button.r-ok { background:var(--greenbg); border-color:var(--green); color:var(--green); }
+.grid button.r-bad { background:var(--redbg); border-color:var(--red); color:var(--red); }
+.grid button.skip { opacity:.45; }
+.legend { font-family:var(--sans); font-size:14px; color:var(--muted); margin-top:8px; }
+.big { font-size:42px; font-weight:700; color:var(--navy); line-height:1.2; margin-bottom:6px; }
+table { table-layout:fixed; border-collapse:collapse; width:100%; font-size:16px; margin-bottom:10px; }
+th { font-family:var(--sans); font-size:14px; text-transform:uppercase; letter-spacing:.04em; color:var(--navy); text-align:left; padding:6px 8px; border-bottom:2px solid var(--navy); }
+td { border-bottom:1px solid var(--rule); padding:7px 8px; vertical-align:top; }
+td.num, th.num { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+th.c1 { width:70%; } th.c2 { width:30%; }
+tr.low td { background:var(--redbg); }
+tr.low td:first-child { box-shadow:inset 4px 0 0 var(--red); }
+.callout { border:1px solid var(--red); background:var(--redbg); padding:12px 14px; margin:12px 0; }
+.callout b { color:var(--red); }
+.callout.ok { border-color:var(--green); background:var(--greenbg); }
+.callout.ok b { color:var(--green); }
+.callout ul { margin:6px 0 0; padding-left:20px; }
+.why { background:var(--aqua); border-left:4px solid var(--navy); padding:12px 14px; margin-top:12px; }
+.why b { color:var(--navy); }
+.pick { border:1px solid var(--red); border-left-width:4px; padding:12px 14px; margin-top:10px; }
+details.others { margin-top:12px; }
+details.others summary { cursor:pointer; font-family:var(--sans); font-weight:600; color:var(--navy); }
+details.others p { margin:10px 0 0; }
+.pill { display:inline-block; font-family:var(--sans); border:1px solid var(--teal); color:var(--teal); border-radius:2px; padding:1px 8px; font-size:14px; font-weight:600; }
+.links { font-family:var(--sans); font-size:16px; margin:16px 0 0; display:flex; gap:8px 18px; flex-wrap:wrap; }
+.hidden { display:none !important; }
+footer { max-width:760px; margin:0 auto; text-align:center; color:var(--muted); font-size:14px; padding:14px 16px 28px; border-top:1px solid var(--rule); }
+@media (max-width:600px) {
+  body { font-size:16px; }
+  .grid { grid-template-columns:repeat(8, minmax(0, 1fr)); }
+  h2 { font-size:22px; }
+  .big { font-size:34px; }
+  section.sheet { padding:16px 14px; }
+  .navrow button { flex:1 1 40%; }
+  header h1 { font-size:18px; }
+  table { font-size:15px; }
+}
+@media print {
+  header { position:static; }
+  .navrow, .grid, .legend, .prog { display:none !important; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap"><a class="kicker" href="index.html">T4 Weekly Practice</a><h1>Week 4 Systems 4 IIO: Set 1</h1></div>
+</header>
+<main id="app"></main>
+<footer>Question design framework by Dr. R. Azziz, Board Review Strategist, SGU SVM. Study tool only.</footer>
+<script>
+var CFG = {"id":"w4s1","title":"Week 4 Systems 4 IIO: Set 1","other":"week-4-set-2.html","otherLabel":"Try Set 2 for Week 4"};
+var QS = [{"lec":"Morphologic Diagnosis","stem":"A 3-year-old horse with fever and lethargy is euthanized. At necropsy the liver contains many separate, raised, 0.5- to 2-cm nodules scattered through all lobes. When cut, thick, creamy, yellow-white material spills out. The lesions appear to be days old, with no fibrous capsule, and most of the liver is affected. Which of the following is the best morphologic diagnosis?","options":["Hepatitis, granulomatous, multifocal, chronic, severe","Hepatitis, suppurative, diffuse, acute, severe","Equine hepatic abscessation","Hepatitis, fibrinous, locally extensive, peracute, mild","Hepatitis, suppurative, multifocal, acute, severe"],"correct":4,"why":"A morphologic diagnosis needs the tissue with \"-itis,\" the exudate, the distribution, the duration, and the severity. Creamy material that spills out is purulent (suppurative) exudate, and separate lesions scattered through the organ are multifocal. Duration for inflammatory lesions is read from the exudate: neutrophils with no fibrous capsule fit acute, and wide involvement makes it severe. This mirrors the lecture's worked example: hepatitis, suppurative, multifocal, acute, severe.","wrong":{"0":"Granulomatous inflammation is walled off by macrophages and implies chronicity. Creamy, spilling pus with no capsule is suppurative and acute.","1":"Diffuse means the whole tissue is uniformly affected. Separate nodules with normal tissue between them are multifocal.","2":"Naming the cause or condition is closer to an etiologic diagnosis or disease name. A morphologic diagnosis describes the lesion, not its cause.","3":"Fibrinous exudate is yellow and stringy or glassy, not creamy pus, and locally extensive describes one large area."}},{"lec":"Transfusion Medicine","stem":"A British Shorthair queen delivers a litter of four kittens sired by a DSH tom. All kittens are vigorous at birth and nurse well. Within 24 hours, two of them become weak and pale, develop yellow mucous membranes, and pass dark red urine; one later develops necrosis of the tail tip. The queen has never had a transfusion. Which of the following best explains this?","options":["Neonatal isoerythrolysis","Delayed hemolytic transfusion reaction","Kitten mycoplasmosis","Hereditary pyruvate kinase deficiency","Failure of passive transfer"],"correct":0,"why":"Type A or AB kittens nursing from a type B queen absorb her strong anti-A alloantibodies from colostrum, and their red cells are destroyed. The lecture lists anemia, icterus, and tail tip necrosis starting on day 1. British Shorthairs have about 36% type B, so a B queen bred to a DSH tom (usually type A) is a classic setup. Cats have naturally occurring alloantibodies, so no prior transfusion is needed.","wrong":{"1":"Delayed reactions also cause icterus 2-21 days after a transfusion. These kittens were never transfused; the antibodies came from colostrum.","2":"Hemoplasmas are a cause of feline hemolysis. Onset within a day of birth in littermates after nursing points to maternal antibodies.","3":"PK deficiency is a hereditary hemolytic anemia in Abyssinian and Somali cats. It causes mild, chronic, cyclical anemia, not crisis on day 1.","4":"FPT means too little colostral antibody and causes infection risk. These kittens were harmed by antibodies they did absorb."}},{"lec":"Vector-Borne Diseases in Small Animals","stem":"A 5-year-old neutered male mixed-breed dog in Grenada has 10 days of fever, lethargy, and epistaxis, and ticks were found last week. Platelets are 32,000/µL (RI 200,000-500,000), and the dog is mildly anemic with hyperglobulinemia. The SNAP 4Dx is positive for Ehrlichia and negative for all other agents. The dog is stable. Which of the following is the most appropriate treatment?","options":["Doxycycline 10 mg/kg PO q24h for 7 days","Imidocarb dipropionate, repeated in 2 weeks","Doxycycline 10 mg/kg PO q24h for 28 days","Prednisone 2 mg/kg/day alone","Atovaquone with azithromycin"],"correct":2,"why":"The lecture treats E. canis with doxycycline 10 mg/kg PO q24h for 28 days, plus supportive care (fluids, with or without transfusion), and rechecks the SNAP and CBC. Thrombocytopenia, anemia, fever, and epistaxis are acute E. canis signs. Minocycline and oxytetracycline are listed alternatives. Prognosis is good with treatment of acute disease.","wrong":{"0":"Doxycycline is the right drug, but a 1-week course is far shorter than the 28 days used to clear E. canis.","1":"Imidocarb is a Babesia (and Cytauxzoon) drug. It is not the lecture's treatment for ehrlichiosis.","3":"The thrombocytopenia can be immune-mediated, but the lecture says to treat the trigger first if the patient is stable; steroids alone leave the infection untreated.","4":"Atovaquone with azithromycin treats Babesia gibsoni and Cytauxzoon, not Ehrlichia."}},{"lec":"Common Immune-Mediated Diseases","stem":"A 7-year-old intact male American Pit Bull Terrier used for dog fighting is collapsed with pale, icteric mucous membranes. PCV is 14%, and the smear shows polychromasia, spherocytes, and small, ring-shaped intraerythrocytic organisms. A saline agglutination test is positive. Which of the following best classifies the immune-mediated hemolytic anemia?","options":["Primary (non-associative) IMHA","Secondary (associative) IMHA","Autoimmune IMHA","Precursor-targeted IMHA","Evans syndrome"],"correct":1,"why":"The lecture defines secondary (associative) immune-mediated disease as one where something triggered the immune system, with infectious, inflammatory, drug or toxin, and neoplastic triggers. Small ring-shaped piroplasms in a fighting Pit Bull suggest Babesia gibsoni, which spreads through bites and affects Pit Bulls more severely. The lecture's in-class poll on babesiosis with severe regenerative anemia has the same answer.","wrong":{"0":"Primary IMHA is diagnosed only after excluding all triggers. Here a trigger is on the smear.","2":"\"Autoimmune\" is the lecture's synonym for primary disease with no trigger.","3":"PIMA targets marrow precursors and causes non-regenerative anemia. This anemia is regenerative, with polychromasia.","4":"Evans syndrome is IMHA with immune-mediated thrombocytopenia. Platelets are not described here."}},{"lec":"Approach to Anemia and Thrombocytopenia","stem":"A 10-year-old spayed female Lhasa Apso has 3 weeks of progressive lethargy. She is bright, with pale mucous membranes and normal pulses. PCV is 15% (RI 35-55%), with a normocytic, normochromic anemia and reticulocytes of 8,000/µL. Neutrophils are 2,100/µL (RI 3,000-11,500) and platelets are 95,000/µL (RI 180,000-450,000). The smear has no parasites, and chemistry, urinalysis, rectal exam, and imaging are normal. Which of the following is the most appropriate next diagnostic step?","options":["Coombs test","Coagulation panel","Repeat CBC in 4 weeks","Bone marrow aspirate","Fecal occult blood test"],"correct":3,"why":"This is a chronic, non-regenerative anemia with neutropenia and thrombocytopenia, and no bleeding or hemolysis has been found. The lecture lists two indications for a bone marrow aspirate: multiple cell lines affected and not regenerating, or suspected neoplasia. Marrow causes include infection (Ehrlichia, FeLV), PIMA, toxins such as estrogen, neoplasia, and myelodysplasia. The risks to discuss are bone fracture and introducing skin bacteria.","wrong":{"0":"Coombs testing supports IMHA, a hemolytic, usually regenerative process. It does not explain three low cell lines.","1":"Coagulation tests investigate cavity bleeding. This dog has no bleeding, and the anemia is not regenerative.","2":"Waiting is reasonable for a mild, stable anemia. A PCV of 15% with three cell lines down needs an answer now.","4":"Chronic GI bleeding causes iron deficiency, which is typically microcytic and hypochromic. This anemia is normocytic and normochromic, and the rectal exam was normal."}},{"lec":"CBL","stem":"A 4-year-old spayed female terrier cross weighing 12 kg collapses at home. She is tachycardic with thready pulses, icteric, and febrile, and her paws are cold. PCV is 8%, total solids are 8.0 g/dL, and the serum is icteric and hemolyzed. Reticulocytes are 174,000/µL, the smear shows spherocytes, and there is no evidence of bleeding. Which of the following blood products is most appropriate?","options":["Freshly collected whole blood","Fresh frozen plasma","Packed red blood cells","Cryoprecipitate","Albumin"],"correct":2,"why":"Rosie needs oxygen-carrying capacity: she is in hypoxic shock from a severe hemolytic anemia, not from volume loss. Her total solids are normal, so plasma proteins and clotting factors are not lacking. Packed red cells replace exactly what is missing without adding unneeded plasma volume, and the lecture says to treat pRBCs like a crystalloid. Whole blood is the choice when red cells and volume or factors are both lost.","wrong":{"0":"Whole blood does carry oxygen, and it is used when blood itself is lost. In hemolysis the plasma is not depleted, so its extra colloid volume adds little.","1":"Plasma supplies clotting factors and oncotic pressure. It carries no red cells.","3":"Cryoprecipitate replaces specific factors such as fibrinogen and vWF. Rosie has no bleeding.","4":"Albumin treats clinically significant hypoalbuminemia. Rosie's solids are normal."}},{"lec":"Introduction to Vector-Borne Diseases","stem":"A town in the northeastern USA plans to reduce human Lyme disease. One council member proposes culling white-tailed deer because \"the deer carry the Lyme bacteria.\" Ixodes ticks are abundant, and dogs in the area often test positive on screening. Which of the following is the main reservoir host for Borrelia burgdorferi?","options":["Rodents","White-tailed deer","Dogs","Humans","Ixodes ticks"],"correct":0,"why":"Rodents are the reservoir for B. burgdorferi; they maintain the bacteria and infect feeding ticks. Deer are a source of blood that supports tick survival, but they are not infected and do not infect ticks. Humans and dogs are incidental, dead-end hosts. Transmission needs at least 24 hours of tick attachment.","wrong":{"1":"Deer matter because they feed adult ticks. They are not infected with B. burgdorferi and do not pass it to ticks.","2":"Dogs are frequently exposed and are useful sentinels. They are incidental, dead-end hosts.","3":"People get Lyme disease but are dead-end hosts.","4":"Ixodes ticks are the vector that transmits the bacteria, not the vertebrate reservoir."}},{"lec":"Immunomodulation","stem":"A 6-year-old spayed female Cocker Spaniel weighing 14 kg has primary immune-mediated hemolytic anemia. She was given IV dexamethasone sodium phosphate in hospital and is now eating and ready to go home. The clinician wants to continue oral prednisone at an immunosuppressive dose. Which of the following daily doses is most appropriate?","options":["0.25 mg/kg/day","0.5 mg/kg/day","1 mg/kg/day","8 mg/kg/day","2 mg/kg/day"],"correct":4,"why":"The lecture's dose tiers are physiologic 0.1-0.25 mg/kg/day, anti-inflammatory 0.5-1 mg/kg/day, and immunosuppressive 2-4 mg/kg/day. At home, prednisone or prednisolone is continued at 2-4 mg/kg/day for 4-6 months, then weaned by about 25% every 2-4 weeks. Once immunosuppressive doses are started, they cannot be stopped suddenly.","wrong":{"0":"0.25 mg/kg/day is the top of the physiologic (replacement) range.","1":"0.5 mg/kg/day is an anti-inflammatory dose. It will not suppress the immune attack on red cells.","2":"1 mg/kg/day is still the anti-inflammatory tier, even though it seems substantial.","3":"8 mg/kg/day is far above the 2-4 mg/kg/day range and only adds side effects."}},{"lec":"Morphologic Diagnosis","stem":"A 4-month-old calf has a nasal discharge. At necropsy, the nasal mucosa is reddened and coated with thick, slimy, translucent material that strings when lifted. On histology, the exudate is mucus mixed with sloughed epithelial cells, and goblet cells are markedly increased; neutrophils are few. Which of the following exudate terms belongs in the morphologic diagnosis?","options":["Fibrinous","Catarrhal","Purulent","Serous","Lymphoplasmacytic"],"correct":1,"why":"Catarrhal (mucoid) exudate is associated with goblet cells and is mucus-rich. In the lecture's matching activity it pairs with \"associated with goblet cells.\" With few neutrophils this is not purulent, and its slimy, translucent quality differs from the yellow, stringy, or glassy look of fibrin. A complete diagnosis would be, for example, rhinitis, catarrhal, diffuse, acute, moderate.","wrong":{"0":"Fibrin can also look stringy. It is yellow and stringy or rough and glassy, not translucent mucus from goblet cells.","2":"Purulent exudate comes from neutrophil degranulation and tissue necrosis. Neutrophils are few here.","3":"Serous exudate is mostly plasma and appears as flat, pale, watery areas, not thick mucus.","4":"A lymphoplasmacytic infiltrate is made of lymphocytes and plasma cells, a chronic cellular infiltrate, not mucus."}},{"lec":"Common Immune-Mediated Diseases","stem":"A 5-year-old spayed female Cocker Spaniel with primary IMHA is stabilized with a pRBC transfusion and IV dexamethasone. She will go home on prednisone. The owner asks what complication is most likely to kill her in the first weeks and what can be done about it. She has no bleeding and platelets are normal. Which of the following additions to her plan best addresses the biggest complication?","options":["Doxycycline","Cephalexin","Omeprazole","Clopidogrel","Fresh frozen plasma"],"correct":3,"why":"The lecture names thromboembolic disease as the biggest complication of IMHA. Its prognosis \"rule of thirds\" is that about a third do not survive to discharge, a third do well long term, and a third relapse or die from thromboembolic disease. Prevention uses an antiplatelet drug (clopidogrel, aspirin) or an anticoagulant (heparin, rivaroxaban).","wrong":{"0":"Doxycycline is used when tick-borne triggers are suspected. This IMHA is primary, with no trigger found.","1":"Infection is a real risk of immunosuppression. It is not the leading cause of IMHA deaths.","2":"GI protection may be considered with steroids, but GI ulceration is not the main complication named for IMHA.","4":"Plasma supplies clotting factors for coagulopathy. This dog is at risk of clotting, not bleeding."}},{"lec":"Transfusion Medicine","stem":"A 10-year-old spayed female Lhasa Apso has 2-3 weeks of progressive lethargy and decreased appetite. She is bright, alert, and responsive. Temperature is 102.0°F, heart rate 88 beats/min, respiratory rate 20 breaths/min, and pulses are strong; her mucous membranes are pale. PCV/TS is 16%/8.1 g/dL. Which of the following is the most appropriate decision about transfusion right now?","options":["pRBC transfusion now","Whole blood transfusion now","Plasma transfusion now","Transfuse to a PCV of 25%","No transfusion now"],"correct":4,"why":"The lecture says there is no magic PCV: the decision rests on the physical exam, not the PCV or Hct. Signs that call for a transfusion are poor oxygenation and perfusion: changed mentation, weakness, and abnormal HR, RR, or pulse quality. This dog's anemia is chronic, and her perfusion parameters are normal, so she has compensated. The work-up for the cause can continue while she is monitored.","wrong":{"0":"A PCV of 16% looks alarming, but the lecture warns against transfusing for a number.","1":"Whole blood replaces volume and red cells after hemorrhage. This dog is normovolemic and has not bled.","2":"Plasma provides clotting factors and oncotic pressure, not oxygen-carrying capacity.","3":"Targeting a PCV threshold is the \"magic number\" approach the lecture rejects."}},{"lec":"Vector-Borne Diseases in Small Animals","stem":"A 3-year-old neutered male indoor-outdoor DSH in Missouri is presented in June with 2 days of lethargy, anorexia, and a fever of 105.8°F. He is now dyspneic and icteric. CBC shows pancytopenia. A blood smear reviewed by the clinician shows small, signet-ring-shaped organisms inside many red cells, and a splenic aspirate contains large macrophages packed with schizonts. Which of the following is the most likely diagnosis?","options":["Cytauxzoonosis","Babesiosis","Feline hemotropic mycoplasmosis","Ehrlichiosis","Hepatozoonosis"],"correct":0,"why":"Cytauxzoon felis, carried by Dermacentor variabilis (and possibly Amblyomma americanum) from bobcat reservoirs, causes fever, lethargy, anorexia, and pancytopenia. Schizont-laden macrophages block small vessels, causing ischemia and thrombosis. More than 90% of cases occur from April to September in indoor-outdoor cats, and most die within 5-7 days without treatment. Organisms can be found on a blood smear even by novices, or on spleen or lymph node cytology.","wrong":{"1":"Babesia also infects red cells. The lecture says it has not yet been reported in cats in the USA, and it does not form schizonts in macrophages.","2":"Hemoplasmas sit on the red cell surface and cause hemolysis. They do not produce tissue schizonts or rapid death with pancytopenia.","3":"Ehrlichia forms morulae in white cells, not ring forms in red cells.","4":"Hepatozoon gamonts are found in leukocytes, and the disease causes periosteal bone proliferation in dogs."}},{"lec":"CBL","stem":"A 2-year-old spayed female mixed-breed dog has a 2-hour history of weakness. She has pale mucous membranes, a CRT of 3 seconds, a heart rate of 176 beats/min with weak pulses, cold extremities, and muffled heart and lung sounds. Her PCV is 22% and her total protein is 3.8 g/dL (RI 5.4-7.6). Which of the following anemia categories is most likely to produce both anemia and hypovolemia, as in this dog?","options":["Extravascular hemolysis","Anemia of chronic disease","Whole blood loss","Iron deficiency anemia","Precursor-targeted immune anemia"],"correct":2,"why":"Whole blood loss removes red cells and plasma together, so the patient becomes both anemic and hypovolemic. This is the lecture's answer to the poll on when you see both. Low total protein supports loss of whole blood rather than red cell destruction, and muffled sounds suggest cavity bleeding. POCUS, a platelet count, and coagulation tests come next, especially with possible rodenticide exposure, as in the Princess case.","wrong":{"0":"Hemolysis destroys red cells inside the vasculature. Plasma volume and protein are preserved, so the patient is anemic without hypovolemia.","1":"Anemia of chronic disease develops slowly and does not remove volume.","3":"Iron deficiency anemia is chronic, from slow GI loss, and the patient is normovolemic.","4":"PIMA destroys marrow precursors, causing a non-regenerative anemia without volume loss."}},{"lec":"Approach to Anemia and Thrombocytopenia","stem":"A 3-year-old intact male Basenji has had several episodes over the past year of mild lethargy and pale mucous membranes that resolve on their own. Today his PCV is 27% (RI 37-55%) with marked reticulocytosis and polychromasia. Spherocytes are absent, the saline agglutination test is negative, and infectious disease testing and imaging are negative. He has no toxin or drug exposure. Which of the following is the most likely cause?","options":["Primary IMHA","Pyruvate kinase deficiency","Phosphofructokinase deficiency","Onion toxicity","Babesiosis"],"correct":1,"why":"The lecture says to consider rare hemolytic causes when the signalment fits and signs are mild, chronic, and cyclical. Pyruvate kinase deficiency is listed for Basenjis, along with Beagles, Poodles, West Highland White Terriers, Cairns, Chihuahuas, Dachshunds, and Abyssinian and Somali cats. The negative IMHA tests, infectious screening, and toxin history help rule out the common causes.","wrong":{"0":"Primary IMHA is the most common hemolytic anemia in dogs. It usually shows spherocytes or autoagglutination and is not cyclical over a year.","2":"PFK deficiency is another enzyme deficiency with the same mild, cyclical pattern. It is listed for English Springer and Cocker Spaniels, not Basenjis.","3":"Onions cause oxidative hemolysis. There is no exposure in the history.","4":"Babesia is a key trigger of hemolysis. Infectious testing is negative."}},{"lec":"Introduction to Vector-Borne Diseases","stem":"A 6-year-old dog has fever, lethargy, and thrombocytopenia 10 days after a camping trip. An IFA for Rickettsia rickettsii on day 1 gives an IgG titer of 1:64. A second sample taken 3 weeks later, run alongside the first, has a titer of 1:512. The dog received no vaccine for this agent. Which of the following best interprets these results?","options":["Previous exposure only","Vaccine response","Cross-reaction, uninterpretable","Acute infection","Seronegative, not infected"],"correct":3,"why":"A 4-fold or greater rise in titer between acute and convalescent sera taken 2-4 weeks apart shows acute infection. Here the titer rose 8-fold (1:64 to 1:512). A single titer cannot separate active infection from past exposure, and antibodies take about 2 weeks to develop, so early samples can be low.","wrong":{"0":"A single positive titer can reflect only past exposure. A rising titer on paired samples shows active infection.","1":"Serology can cross-react with vaccination, but there is no RMSF vaccine for dogs and none was given.","2":"Cross-reactivity with related pathogens is a real limitation. It does not explain an 8-fold rise in paired samples.","4":"Both samples contain antibodies, and the second is much higher."}}];
+var LET = ["A", "B", "C", "D", "E"];
+var N = QS.length;
+
+function pctOf(right, n) { return n ? Math.round(100 * right / n) : 0; }
+function band(p) { return p < 50 ? "under-50" : (p < 70 ? "50-69" : (p < 85 ? "70-84" : "85-up")); }
+function gc(name) { try { if (window.goatcounter && window.goatcounter.count) { window.goatcounter.count({ path: name, title: name, event: true }); } } catch (e) {} }
+function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function toTop() { try { window.scrollTo(0, 0); } catch (e) {} }
+function blank() { var a = []; for (var i = 0; i < N; i++) a.push(null); return a; }
+function allIdx() { var a = []; for (var i = 0; i < N; i++) a.push(i); return a; }
+
+// first: first-try answer per question for this attempt; answers: latest answer (retries update it)
+// round: question indices in the current pass; fired: GoatCounter events already sent this attempt
+function freshAttempt() { return { first: blank(), answers: blank(), round: allIdx(), retry: false, cur: 0, sel: null, done: false, fired: {}, roundDone: {} }; }
+var S = freshAttempt();
+S.screen = "disclaimer";
+var KEY = "t4-weekly-" + CFG.id;
+function store(val) { try { window.localStorage.setItem(KEY, JSON.stringify(val)); } catch (e) {} }
+function loadSaved() { try { var v = window.localStorage.getItem(KEY); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+function save() { store({ first: S.first, answers: S.answers, round: S.round, retry: S.retry, cur: S.cur, done: S.done, fired: S.fired, roundDone: S.roundDone || {} }); }
+function validSaved(v) { return v && v.first && v.first.length === N && v.answers && v.answers.length === N && v.round && v.round.length && v.fired; }
+function fire(ev) { if (S.fired[ev]) return; S.fired[ev] = true; gc(CFG.id + "-" + ev); }
+
+function roundAnswered() { return S.round.filter(function (i) { return isCheckedInRound(i); }).length; }
+function isCheckedInRound(i) { return S.retry ? !!(S.roundDone && S.roundDone[i]) : S.first[i] !== null; }
+function shownAnswer(i) { return S.retry && S.round.indexOf(i) >= 0 && !(S.roundDone && S.roundDone[i]) ? null : S.answers[i]; }
+
+function score() {
+  var R = { right: 0, now: 0, byLec: {}, order: [] };
+  QS.forEach(function (q, i) {
+    var ok = S.first[i] === q.correct;
+    if (ok) R.right++;
+    if (S.answers[i] === q.correct) R.now++;
+    if (!R.byLec[q.lec]) { R.byLec[q.lec] = { right: 0, n: 0 }; R.order.push(q.lec); }
+    R.byLec[q.lec].n++; if (ok) R.byLec[q.lec].right++;
+  });
+  R.pct = pctOf(R.right, N);
+  R.review = R.order.filter(function (l) { return R.byLec[l].right < R.byLec[l].n; });
+  return R;
+}
+function stillMissed() { var m = []; QS.forEach(function (q, i) { if (S.answers[i] !== q.correct) m.push(i); }); return m; }
+
+var app = document.getElementById("app");
+
+function disclaimerScreen() {
+  app.innerHTML = '<section class="sheet"><h2>Before you start</h2><div class="notice">' +
+    '<p>This practice set is a resource to help you pinpoint where to spend more time fixing knowledge gaps.</p>' +
+    '<p>The questions are AI generated and based on the lecture slides. Faculty are the experts. They likely shared more context in lecture that is not on the slides.</p>' +
+    '<p><b>Best practice:</b> review your class notes and talk with faculty about any topic you are unsure about.</p>' +
+    '<p>Think of this resource as a tool to help you decide how to spend your study time. Do not make this resource, or any AI resource, the only tool you use to prepare for your final exam.</p>' +
+    '<p><b>Your privacy:</b> your answers and scores are not collected, saved by us, or shared. They stay in this browser on your device. The site only counts visits anonymously, with no names or personal information.</p></div>' +
+    '<label class="agree"><input type="checkbox" id="agree"> I understand</label>' +
+    '<div class="navrow"><span></span><button class="primary" type="button" id="cont" disabled>Continue</button></div></section>';
+  var a = document.getElementById("agree"), c = document.getElementById("cont");
+  a.onchange = function () { c.disabled = !a.checked; };
+  c.onclick = function () {
+    if (!a.checked) return;
+    gc(CFG.id + "-disclaimer-ok");
+    var v = loadSaved();
+    if (validSaved(v) && (v.done || v.first.some(function (x) { return x !== null; }))) { S.screen = "resume"; S.saved = v; }
+    else beginAttempt();
+    render(); toTop();
+  };
+}
+
+function resumeScreen() {
+  var v = S.saved, n = v.first.filter(function (x) { return x !== null; }).length;
+  app.innerHTML = '<section class="sheet"><h2>' + esc(CFG.title) + '</h2>' +
+    '<p>' + (v.done ? "You finished this set on this device before." : "You have checked " + n + " of " + N + " questions in this set on this device.") + '</p>' +
+    '<div class="navrow"><button type="button" id="fresh">Start over</button><button class="primary" type="button" id="resume">' + (v.done ? "See your results" : "Resume where you left off") + '</button></div></section>';
+  document.getElementById("fresh").onclick = function () { beginAttempt(); render(); toTop(); };
+  document.getElementById("resume").onclick = function () {
+    S.first = v.first; S.answers = v.answers; S.round = v.round; S.retry = !!v.retry; S.cur = v.cur || 0; S.done = !!v.done; S.fired = v.fired; S.sel = null;
+    S.roundDone = {};
+    if (S.retry) S.round.forEach(function (i) { if (S.answers[i] !== null && v.roundDone && v.roundDone[i]) S.roundDone[i] = true; });
+    S.screen = S.done && !S.retry ? "results" : "quiz";
+    if (S.screen === "quiz") fire("start");
+    render(); toTop();
+  };
+}
+
+function beginAttempt() {
+  S = freshAttempt(); S.screen = "quiz";
+  fire("start"); save();
+}
+
+function gridHtml() {
+  var h = '<div class="grid">';
+  QS.forEach(function (q, i) {
+    var c = [], a = shownAnswer(i), out = S.retry && S.round.indexOf(i) < 0;
+    if (a !== null) c.push(a === q.correct ? "r-ok" : "r-bad");
+    if (out) c.push("skip");
+    if (S.screen === "quiz" && i === S.cur) c.push("cur");
+    var st = a === null ? "not answered" : (a === q.correct ? "correct" : "missed");
+    h += '<button type="button" class="' + c.join(" ") + '" data-go="' + i + '" aria-label="Question ' + (i + 1) + ', ' + st + '">' + (i + 1) + '</button>';
+  });
+  return h + '</div>';
+}
+function bindGrid() { Array.prototype.forEach.call(document.querySelectorAll("[data-go]"), function (b) { b.onclick = function () { S.cur = +b.getAttribute("data-go"); S.sel = null; S.screen = "quiz"; save(); render(); toTop(); }; }); }
+
+function nextUnanswered() { for (var k = 0; k < S.round.length; k++) { if (!isCheckedInRound(S.round[k])) return S.round[k]; } return -1; }
+
+function quizScreen() {
+  var i = S.cur, q = QS[i], a = shownAnswer(i), done = a !== null, inRound = S.round.indexOf(i) >= 0;
+  var cnt = roundAnswered(), tot = S.round.length;
+  var h = '<section class="sheet"><div class="qhead"><span class="qnum">Question ' + (i + 1) + ' of ' + N + '</span><span class="meta">' + (S.retry ? "Retry round: " : "") + cnt + ' of ' + tot + ' checked</span></div>' +
+    '<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="' + tot + '" aria-valuenow="' + cnt + '"><i style="width:' + pctOf(cnt, tot) + '%"></i></div>' +
+    '<p class="stem">' + esc(q.stem) + '</p>';
+  if (!done && !inRound) {
+    h += '<p class="meta">This question is not part of the retry round.</p>';
+  }
+  if (!done) {
+    q.options.forEach(function (o, j) { h += '<button type="button" class="opt' + (S.sel === j ? " sel" : "") + '" data-opt="' + j + '" aria-pressed="' + (S.sel === j) + '"' + (inRound ? "" : " disabled") + '><span class="let">' + LET[j] + '</span><span class="txt">' + esc(o) + '</span></button>'; });
+  } else {
+    q.options.forEach(function (o, j) {
+      var c = j === q.correct ? " correct" : (j === a ? " wrongpick" : "");
+      var tag = j === q.correct ? " (correct answer)" : (j === a ? " (your answer)" : "");
+      h += '<div class="opt' + c + '"><span class="let">' + LET[j] + '</span><span class="txt">' + esc(o) + '<b>' + tag + '</b></span></div>';
+    });
+    var ok = a === q.correct;
+    h += '<div class="callout' + (ok ? " ok" : "") + '" id="verdict"><b>' + (ok ? "Correct." : "Not quite. The answer is " + LET[q.correct] + ".") + '</b></div>' +
+      '<p><span class="meta">Lecture:</span> <span class="pill" id="lec">' + esc(q.lec) + '</span></p>' +
+      '<div class="why"><b>Why ' + LET[q.correct] + '. ' + esc(q.options[q.correct]) + ' is correct:</b> ' + esc(q.why) + '</div>';
+    if (!ok) h += '<div class="pick"><b>Why your answer, ' + LET[a] + '. ' + esc(q.options[a]) + ', misses:</b> ' + esc(q.wrong[a]) + '</div>';
+    h += '<details class="others" id="others"><summary>Why the other options miss</summary>';
+    q.options.forEach(function (o, j) { if (j !== q.correct) h += '<p><b>' + LET[j] + '. ' + esc(o) + ':</b> ' + esc(q.wrong[j]) + '</p>'; });
+    h += '</details>';
+  }
+  var nu = nextUnanswered(), pos = S.round.indexOf(i);
+  h += '<div class="navrow"><span></span>';
+  if (!done && inRound) h += '<button type="button" class="primary" id="check"' + (S.sel === null ? " disabled" : "") + '>Check answer</button>';
+  else if (nu < 0) h += '<button type="button" class="teal" id="finish">See results</button>';
+  else h += '<button type="button" class="primary" id="next">Next question</button>';
+  h += '</div></section>' +
+    '<section class="sheet"><h3 style="margin-top:0">Question navigator</h3>' + gridHtml() +
+    '<div class="legend">Green = correct, red = missed. Select a number to go to that question.</div></section>';
+  app.innerHTML = h;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-opt]"), function (b) { b.onclick = function () { S.sel = +b.getAttribute("data-opt"); render(); }; });
+  var ck = document.getElementById("check");
+  if (ck) ck.onclick = function () {
+    if (S.sel === null) return;
+    S.answers[i] = S.sel;
+    if (!S.retry) S.first[i] = S.sel; else S.roundDone[i] = true;
+    S.sel = null; save(); render();
+  };
+  var nx = document.getElementById("next");
+  if (nx) nx.onclick = function () {
+    var target = -1;
+    for (var k = pos + 1; k < S.round.length; k++) { if (!isCheckedInRound(S.round[k])) { target = S.round[k]; break; } }
+    if (target < 0) target = nu;
+    S.cur = target; S.sel = null; save(); render(); toTop();
+  };
+  var fn = document.getElementById("finish");
+  if (fn) fn.onclick = finish;
+  bindGrid();
+}
+
+function finish() {
+  S.done = true; S.screen = "results"; S.sel = null;
+  if (!S.fired.complete) { var R = score(); fire("complete"); fire("score-" + band(R.pct)); }
+  if (S.retry) S.lastRetry = { right: S.round.filter(function (i) { return S.answers[i] === QS[i].correct; }).length, n: S.round.length };
+  S.retry = false; S.round = allIdx(); S.roundDone = {};
+  save(); render(); toTop();
+}
+
+function resultsScreen() {
+  var R = score(), miss = stillMissed();
+  var h = '<section class="sheet"><h2>Your results</h2><div class="big" id="score">' + R.right + ' of ' + N + ' (' + R.pct + '%)</div>' +
+    '<p class="meta">First try on each question.' + (R.now !== R.right ? ' After retrying missed questions: ' + R.now + ' of ' + N + '.' : '') + '</p>';
+  if (S.lastRetry) h += '<p class="meta">Last retry round: ' + S.lastRetry.right + ' of ' + S.lastRetry.n + ' correct.</p>';
+  if (R.review.length) {
+    h += '<div class="callout" id="review"><b>Review these lectures</b><ul>';
+    R.review.forEach(function (l) { h += '<li>' + esc(l) + ' (' + R.byLec[l].right + ' of ' + R.byLec[l].n + ')</li>'; });
+    h += '</ul></div>';
+  } else h += '<div class="callout ok" id="review"><b>No misses in this set.</b> Try the other set for this week to keep testing yourself.</div>';
+  h += '<h3>Score by lecture</h3><table id="bylec"><tr><th class="c1">Lecture</th><th class="num c2">Score</th></tr>';
+  R.order.forEach(function (l) { var r = R.byLec[l]; h += '<tr class="' + (r.right < r.n ? "low" : "") + '"><td>' + esc(l) + '</td><td class="num">' + r.right + ' / ' + r.n + '</td></tr>'; });
+  h += '</table>' +
+    '<h3>What to do next</h3><ol class="steps"><li><b>Go back to the lectures listed above.</b> Check those topics against your class notes and bring questions to faculty.</li>' +
+    '<li><b>Retry your misses.</b> Read the last line of the question first, then read the case looking for the clues it asks about.</li>' +
+    '<li><b>Try the other set.</b> It covers the same week with new questions.</li></ol>' +
+    '<div class="navrow"><button type="button" id="again">Start over</button>' + (miss.length ? '<button type="button" class="primary" id="retry">Retry missed questions only (' + miss.length + ')</button>' : '<span></span>') + '</div>' +
+    '<div class="links"><a href="' + CFG.other + '">' + esc(CFG.otherLabel) + '</a><a href="index.html">All weekly sets</a></div></section>' +
+    '<section class="sheet"><h3 style="margin-top:0">Review any question</h3>' + gridHtml() + '<div class="legend">Green = correct, red = missed. Select a number to see the question and explanation.</div></section>';
+  app.innerHTML = h;
+  var rt = document.getElementById("retry");
+  if (rt) rt.onclick = function () {
+    S.round = stillMissed(); S.retry = true; S.roundDone = {}; S.done = false; S.cur = S.round[0]; S.sel = null; S.screen = "quiz"; S.lastRetry = null;
+    save(); render(); toTop();
+  };
+  document.getElementById("again").onclick = function () { beginAttempt(); render(); toTop(); };
+  bindGrid();
+}
+
+function render() {
+  if (S.screen === "disclaimer") disclaimerScreen();
+  else if (S.screen === "resume") resumeScreen();
+  else if (S.screen === "quiz") quizScreen();
+  else resultsScreen();
+}
+render();
+</script>
+<script data-goatcounter="https://learningwithdra.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

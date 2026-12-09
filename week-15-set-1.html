@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="author" content="Dr. Renae Azziz">
+<title>Week 15 Systems 4 SSI: Set 1 | T4 Weekly Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root {
+  --navy:#14294B; --teal:#1F7A8C; --aqua:#E8F4F6; --yellow:#F5C518; --ink:#16202E; --muted:#4F5D6E; --rule:#C9D6DD;
+  --bg:#FBFCFC; --paper:#FFFFFF; --on:#FFFFFF; --red:#B8392F; --redbg:#FBECEA; --green:#2E7D4F; --greenbg:#E7F3EC;
+  --serif:Caladea, Cambria, Georgia, serif; --sans:"Source Sans 3", "Segoe UI", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --navy:#A9C7E8; --teal:#62B7C8; --aqua:#1A3140; --ink:#E4EAF0; --muted:#A6B4C2; --rule:#33465C;
+    --bg:#0F1826; --paper:#14202F; --on:#0F1826; --red:#F0948A; --redbg:#3A1F1E; --green:#86CDA2; --greenbg:#17301F;
+  }
+}
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; font-family:var(--serif); color:var(--ink); background:var(--bg); font-size:17px; line-height:1.55; overflow-wrap:break-word; }
+header { background:var(--bg); border-bottom:3px solid var(--navy); position:sticky; top:0; z-index:5; }
+.hwrap { max-width:760px; margin:0 auto; padding:10px 16px 9px; }
+.kicker { font-family:var(--sans); font-size:13px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--teal); text-decoration:none; }
+header h1 { font-size:21px; margin:0; color:var(--navy); line-height:1.25; }
+main { max-width:760px; margin:0 auto; padding:18px 16px 32px; }
+section.sheet { background:var(--paper); border:1px solid var(--rule); border-radius:2px; padding:22px 24px; margin-bottom:18px; }
+h2 { color:var(--navy); margin:0 0 12px; font-size:26px; line-height:1.25; }
+h3 { color:var(--navy); margin:22px 0 8px; font-size:19px; padding-bottom:4px; border-bottom:1px solid var(--rule); }
+p { margin:0 0 12px; }
+a { color:var(--teal); font-weight:600; }
+button, .btn { font-family:var(--sans); font-size:16px; font-weight:600; border-radius:3px; border:1px solid var(--navy); background:var(--paper); color:var(--navy); padding:9px 16px; cursor:pointer; line-height:1.3; text-decoration:none; display:inline-block; text-align:center; }
+button.primary { background:var(--navy); color:var(--on); }
+button.teal { background:var(--teal); border-color:var(--teal); color:var(--on); }
+button:disabled { opacity:.4; cursor:default; }
+button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible { outline:3px solid var(--yellow); outline-offset:2px; }
+ol.steps { padding-left:22px; }
+ol.steps li { margin-bottom:8px; }
+.notice { border-left:4px solid var(--yellow); background:var(--aqua); padding:14px 16px; margin:0 0 16px; }
+.notice p:last-child { margin-bottom:0; }
+.agree { font-family:var(--sans); font-size:17px; font-weight:600; display:flex; align-items:center; gap:10px; margin:6px 0 4px; cursor:pointer; }
+.agree input { width:22px; height:22px; margin:0; accent-color:var(--navy); }
+.qhead { display:flex; justify-content:space-between; align-items:baseline; gap:6px 12px; flex-wrap:wrap; margin-bottom:8px; }
+.qnum { color:var(--navy); font-weight:700; font-size:21px; }
+.meta { font-family:var(--sans); color:var(--muted); font-size:14px; }
+.prog { height:8px; background:var(--aqua); border:1px solid var(--rule); overflow:hidden; margin:0 0 14px; }
+.prog i { display:block; height:100%; background:var(--teal); }
+.stem { margin:0 0 16px; padding-top:10px; border-top:1px solid var(--rule); white-space:pre-wrap; }
+.opt { display:flex; align-items:flex-start; gap:12px; width:100%; text-align:left; border:1px solid var(--rule); background:var(--paper); color:var(--ink); border-radius:3px; padding:10px 12px; margin-bottom:8px; font-family:var(--serif); font-weight:400; font-size:inherit; }
+.opt .let { flex:0 0 30px; height:30px; border:1px solid var(--navy); border-radius:50%; color:var(--navy); font-family:var(--sans); font-weight:700; display:flex; align-items:center; justify-content:center; }
+.opt.sel { border-color:var(--navy); background:var(--aqua); box-shadow:inset 3px 0 0 var(--navy); }
+.opt.sel .let { background:var(--navy); color:var(--on); }
+.opt.correct { border-color:var(--green); background:var(--greenbg); }
+.opt.correct .let { background:var(--green); border-color:var(--green); color:var(--on); }
+.opt.wrongpick { border-color:var(--red); background:var(--redbg); }
+.opt.wrongpick .let { background:var(--red); border-color:var(--red); color:var(--on); }
+.opt .txt { padding-top:2px; min-width:0; }
+.navrow { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-top:16px; }
+.grid { display:grid; grid-template-columns:repeat(15, minmax(0, 1fr)); gap:5px; }
+.grid button { padding:6px 0; font-size:14px; font-weight:600; min-width:0; }
+.grid button.cur { outline:3px solid var(--teal); outline-offset:1px; }
+.grid button.r-ok { background:var(--greenbg); border-color:var(--green); color:var(--green); }
+.grid button.r-bad { background:var(--redbg); border-color:var(--red); color:var(--red); }
+.grid button.skip { opacity:.45; }
+.legend { font-family:var(--sans); font-size:14px; color:var(--muted); margin-top:8px; }
+.big { font-size:42px; font-weight:700; color:var(--navy); line-height:1.2; margin-bottom:6px; }
+table { table-layout:fixed; border-collapse:collapse; width:100%; font-size:16px; margin-bottom:10px; }
+th { font-family:var(--sans); font-size:14px; text-transform:uppercase; letter-spacing:.04em; color:var(--navy); text-align:left; padding:6px 8px; border-bottom:2px solid var(--navy); }
+td { border-bottom:1px solid var(--rule); padding:7px 8px; vertical-align:top; }
+td.num, th.num { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+th.c1 { width:70%; } th.c2 { width:30%; }
+tr.low td { background:var(--redbg); }
+tr.low td:first-child { box-shadow:inset 4px 0 0 var(--red); }
+.callout { border:1px solid var(--red); background:var(--redbg); padding:12px 14px; margin:12px 0; }
+.callout b { color:var(--red); }
+.callout.ok { border-color:var(--green); background:var(--greenbg); }
+.callout.ok b { color:var(--green); }
+.callout ul { margin:6px 0 0; padding-left:20px; }
+.why { background:var(--aqua); border-left:4px solid var(--navy); padding:12px 14px; margin-top:12px; }
+.why b { color:var(--navy); }
+.pick { border:1px solid var(--red); border-left-width:4px; padding:12px 14px; margin-top:10px; }
+details.others { margin-top:12px; }
+details.others summary { cursor:pointer; font-family:var(--sans); font-weight:600; color:var(--navy); }
+details.others p { margin:10px 0 0; }
+.pill { display:inline-block; font-family:var(--sans); border:1px solid var(--teal); color:var(--teal); border-radius:2px; padding:1px 8px; font-size:14px; font-weight:600; }
+.links { font-family:var(--sans); font-size:16px; margin:16px 0 0; display:flex; gap:8px 18px; flex-wrap:wrap; }
+.hidden { display:none !important; }
+footer { max-width:760px; margin:0 auto; text-align:center; color:var(--muted); font-size:14px; padding:14px 16px 28px; border-top:1px solid var(--rule); }
+@media (max-width:600px) {
+  body { font-size:16px; }
+  .grid { grid-template-columns:repeat(8, minmax(0, 1fr)); }
+  h2 { font-size:22px; }
+  .big { font-size:34px; }
+  section.sheet { padding:16px 14px; }
+  .navrow button { flex:1 1 40%; }
+  header h1 { font-size:18px; }
+  table { font-size:15px; }
+}
+@media print {
+  header { position:static; }
+  .navrow, .grid, .legend, .prog { display:none !important; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap"><a class="kicker" href="index.html">T4 Weekly Practice</a><h1>Week 15 Systems 4 SSI: Set 1</h1></div>
+</header>
+<main id="app"></main>
+<footer>Question design framework by Dr. R. Azziz, Board Review Strategist, SGU SVM. Study tool only.</footer>
+<script>
+var CFG = {"id":"w15s1","title":"Week 15 Systems 4 SSI: Set 1","other":"week-15-set-2.html","otherLabel":"Try Set 2 for Week 15"};
+var QS = [{"lec":"Diseases of the Uvea","stem":"A 3-year-old male Akita is presented because both eyes have been red and squinting for 10 days. Both eyes have aqueous flare, miosis, and patchy loss of iris pigment, and the nontapetal fundus is depigmented with a focal retinal detachment in the left eye. The nasal planum is ulcerated and has lost pigment. Which of the following is the most likely diagnosis?","options":["Uveodermatologic syndrome","Pigmentary uveitis","Lens-induced uveitis","Reflex uveitis from ulceration","Paraneoplastic uveitis"],"correct":0,"why":"A young arctic-breed dog with bilateral uveitis, iris depigmentation, retinal detachment, nontapetal depigmentation, and ulcerated, depigmented nasal skin fits uveodermatologic syndrome. The lecture lists Akita, Samoyed, and Siberian Husky as most commonly affected, with an average age of 2.8 years at first presentation. UDS is immune-mediated and chronic progressive. Secondary glaucoma and cataracts are listed sequelae, so long-term control matters.","wrong":{"1":"Pigmentary uveitis is also immune-mediated and causes panuveitis, but it is described in Golden Retrievers (American lines), with pigment on the lens capsule and uveal cysts, not skin lesions.","2":"Lens-induced uveitis follows exposure to cataract material. Nothing in this case points to a cataract, and LIU does not explain the nasal ulceration.","3":"Reflex uveitis is secondary to corneal ulceration. These eyes have no ulcer, and reflex uveitis would not depigment the nose.","4":"Paraneoplastic syndrome is on the immune-mediated list, but the arctic breed, young age, and depigmenting skin lesions are the lecture's UDS pattern."}},{"lec":"Glaucoma","stem":"A 6-year-old Basset Hound is presented with a painful, cloudy right eye that started this morning. The right eye has blepharospasm, episcleral injection, diffuse corneal edema, and a fixed dilated pupil; IOP is 58 mmHg OD and 17 mmHg OS. The lens is in normal position. The owner cannot reach a referral surgeon until tomorrow. Which of the following is the most appropriate first drug to lower IOP now?","options":["Topical pilocarpine","Topical atropine","Topical latanoprost","Topical timolol alone","Topical prednisolone"],"correct":2,"why":"This is acute primary glaucoma in a predisposed breed (Basset Hound is on the breed list), and acute glaucoma is an emergency. The lecture's protocol, when there is no mechanical obstruction of the pupil such as a luxated lens, is a topical prostaglandin analogue such as latanoprost every 15 minutes for one hour, or mannitol IV at 1-2 g/kg. Maintenance topicals (CAI q8h and beta-blocker q8-12h) start afterward. If the owner is motivated, referral for surgery is still the goal.","wrong":{"0":"Pilocarpine is a parasympathomimetic that lowers IOP in theory, which makes it tempting. The lecture says it is not for first-line use and does not work well in dogs and cats.","1":"Atropine is part of uveitis therapy, but it dilates the pupil. The lecture warns about post-dilation IOP elevations and says to avoid atropine when glaucoma is present.","3":"A beta-blocker is part of the maintenance plan started after the emergency drug. It is not the drug the lecture uses to bring an IOP of 58 mmHg down quickly.","4":"Topical steroids treat intraocular inflammation. They do not lower IOP, and this eye has no uveitis to justify them as the first drug."}},{"lec":"Posterior Segment","stem":"A 7-year-old spayed cat has been fed a home-made diet of cooked chicken and rice for 2 years. The owner noticed reduced vision, and a heart murmur was recently found. On fundoscopy, both eyes have elongated, cigar-shaped hyperreflective lesions in the area centralis, dorsal and to either side of the optic nerve. The rest of the retina and the vessels look normal, and PLRs are present. Which of the following is the most likely diagnosis?","options":["Progressive retinal atrophy","Enrofloxacin toxicity","SARDS","Inactive chorioretinitis","Taurine deficiency"],"correct":4,"why":"The lecture links taurine deficiency to home-made diets and cardiac disease. Lesions begin in the area centralis as cigar-shaped lesions dorsal and to either side of the optic nerve, then progress to the entire retina. The changes are irreversible, but correcting the deficiency halts progression, so the diet history is the key to action. The same slide appears in both the posterior segment and OMSD lectures.","wrong":{"0":"PRA is also a bilateral retinal degeneration in cats. It causes generalized changes with vessel attenuation and tapetal hyperreflectivity, starting with night blindness, not focal area centralis lesions.","1":"Fluoroquinolone toxicity causes acute blindness after systemic enrofloxacin. This cat has no drug history, and the lesions follow the diet pattern.","2":"SARDS causes acute vision loss with a normal fundus at first. This fundus already shows distinct lesions.","3":"Inactive chorioretinitis is hyperreflective with sharp borders and hyperpigmented centers, but it does not follow the area centralis pattern or the diet and cardiac history."}},{"lec":"Large Animal Eye Disease (SSI)","stem":"In August, four 8-month-old beef calves on pasture with heavy face fly numbers have tearing, photophobia, and conjunctival chemosis. Each has one affected eye, with a fluorescein-positive ulcer in the center of the cornea and corneal edema. The farmer has a bottle of dexamethasone, a bottle of ciprofloxacin eye drops, and a bottle of gentamicin eye drops left from another farm. Which of the following is the most appropriate addition to topical cloxacillin for these calves?","options":["Topical dexamethasone","Parenteral oxytetracycline","Ciprofloxacin eye drops","Gentamicin eye drops","Insecticidal ear tags alone"],"correct":1,"why":"Central ulcers in one eye, summer, young cattle, and flies fit IBK (Moraxella bovis, pinkeye). The lecture's treatment is topical cloxacillin, with tetracycline advisable because secondary Mycoplasma infection is common, plus bulbar conjunctival injection, NSAIDs, and suturing the eye for pain and protection. Oxytetracycline is also on the lecture's list of parenteral options for ruminants. Early treatment preserves vision, since vision loss may develop within 3 days.","wrong":{"0":"Steroids reduce inflammation, which is tempting in a painful eye. The lecture says no topical steroid in IBK because of the corneal ulcer risk, and dexamethasone carries abortion risk in ruminants.","2":"A fluoroquinolone drop sounds like strong ulcer therapy. Ciprofloxacin drops are illegal in food animals, even pet food animals.","3":"Gentamicin is an effective topical antibiotic in other species. In ruminants it is not to be used because of the prolonged (18-month) withdrawal time.","4":"Fly tags and pour-ons are the lecture's control measure for the herd, but they do not treat the ulcers already present."}},{"lec":"Investigating Vision Loss (SSI)","stem":"An 11-year-old castrated Boxer has had two seizures this month and now bumps into objects. Mentation is dull, and he circles; his gait is normal. Both PLRs are normal and the fundus is normal in both eyes. Menace testing shows decreased lateral visual field in the right eye and decreased medial visual field in the left eye. Where is the lesion most likely located?","options":["Right forebrain","Optic chiasm","Left optic nerve","Left forebrain","Both occipital cortices"],"correct":3,"why":"Altered vision with normal PLRs and forebrain signs (seizures, altered mentation, normal gait) points to central blindness. The lecture's algorithm: decreased lateral visual field OD and medial visual field OS means left central blindness. Decreased medial and lateral fields in both eyes would mean bilateral central blindness. Imaging (MRI), CSF, and VEPs are the next steps for cortical vision loss.","wrong":{"0":"Right central blindness is the mirror image: decreased lateral field OS and medial field OD. This dog's pattern is the reverse.","1":"On the algorithm, normal PLRs without forebrain signs point to a partial lesion of the retina, optic nerve, or chiasm. This dog has forebrain signs.","2":"An optic nerve lesion falls in the no-forebrain-signs branch of the algorithm, and seizures and dull mentation do not fit it.","4":"Bilateral central blindness causes decreased medial and lateral fields in both eyes, not a split pattern."}},{"lec":"Ocular Signs of Systemic Disease","stem":"A 10-year-old castrated Miniature Schnauzer with diabetes mellitus for 2 years has a superficial corneal ulcer in the left eye that has not healed after 3 weeks of appropriate treatment. The ulcer edges are not loose, there is no infection on cytology, and both lenses have cataracts. Schirmer tear test is low-normal. A cotton-tip touch to the central cornea produces only a weak blink. Which diabetic change best explains the poor healing?","options":["Lens-induced uveitis","Lipid keratopathy","Diabetic retinopathy","Hypertensive microangiopathy","Reduced corneal sensation"],"correct":4,"why":"The lecture's diabetic ocular surface slide lists decreased tear production (STT), shorter tear film break-up time, conjunctival changes, decreased corneal sensation (CTT), and delayed wound healing with recurrent or slow-to-heal ulcers. Corneal nerves are crucial for regulating corneal sensitivity and eliciting protection, so a weak corneal touch response in a diabetic dog fits the reason this ulcer is slow to heal. Cataracts remain the headline diabetic eye sign.","wrong":{"0":"LIU is a real diabetic complication when cataract forms, but it is intraocular inflammation and does not explain a weak corneal touch response.","1":"Lipid keratopathy follows increased cholesterol. It is a lipid change, not the nerve change that slows ulcer healing.","2":"Diabetic retinopathy causes retinal hemorrhages and microaneurysms at the back of the eye, not a corneal problem.","3":"Concurrent hypertension occurs in 46% of diabetic dogs and contributes to retinopathy, not to poor corneal healing."}},{"lec":"Diseases of the Uvea","stem":"A 5-year-old spayed mixed-breed dog with idiopathic anterior uveitis started topical prednisolone acetate 1% four times daily 1 week ago. The workup found no infectious or neoplastic cause, and the cornea is fluorescein negative. At recheck, the eye is more comfortable, but mild aqueous flare and miosis remain. Which of the following is the most appropriate steroid plan now?","options":["Taper to every other day","Continue the induction dose","Switch to systemic prednisone","Stop the steroid, use an NSAID","Lowest effective maintenance dose"],"correct":1,"why":"The lecture's steroid paradigm: induce with the strongest steroid tolerated, and taper only when there are no signs of inflammation. Flare and miosis are still signs of active anterior uveitis, so the induction dose continues. Maintenance at the minimum effective strength comes later, after inflammation is gone. Local therapy is preferred to systemic therapy whenever possible.","wrong":{"0":"Improvement in comfort makes tapering tempting, but the lecture says to taper only when there are no signs of inflammation, and flare remains.","2":"Anterior uveitis is treated topically. The lecture prefers local therapy whenever possible and systemic therapy that spares steroids.","3":"NSAIDs are a valid anti-inflammatory, but steroids have better efficacy, and stopping induction while the eye is still inflamed leaves the uveitis undertreated.","4":"Maintenance at the minimum effective dose is the last step of the paradigm, used only after inflammation has resolved."}},{"lec":"Glaucoma","stem":"A 12-year-old castrated domestic shorthair cat has a mildly enlarged left pupil and IOP of 42 mmHg OS and 16 mmHg OD. There is minimal corneal edema, and the cat can still see. The anterior chamber of the left eye is very shallow, with the lens and iris pushed forward, and there is no aqueous flare. Topical medications have lowered IOP only briefly. Which of the following is the most appropriate definitive treatment?","options":["Topical latanoprost","Topical pilocarpine","Gonioshunt placement","Lensectomy","Enucleation"],"correct":3,"why":"A very shallow anterior chamber with the lens-iris diaphragm pushed forward is aqueous misdirection: aqueous humor is diverted into the vitreal chamber. The lecture's plan is to lower IOP medically (beta-blockers with caution in cats with cardiopulmonary disease, and CAIs), then surgically remove the lens. The lecture also notes that cats stay visual longer than dogs and show minimal corneal edema, which fits this case.","wrong":{"0":"Prostaglandin analogues are strong IOP drugs in dogs, but in cats they cause miosis and often (about 50%) do not lower IOP, and they do not reliably lower IOP in aqueous misdirection.","1":"Parasympathomimetics are not first-line drugs and do not work well in dogs and cats.","2":"Gonioshunts are a glaucoma surgery, but the lecture's specific surgery for aqueous misdirection is lens removal.","4":"Enucleation is a comfort procedure once vision is lost, or for feline diffuse iris melanoma with secondary glaucoma. This cat is still visual."}},{"lec":"Posterior Segment","stem":"A 10-year-old spayed Bichon Frise had phacoemulsification for cataracts in the right eye 5 weeks ago. The owner now reports that the dog is bumping into things on the right. Ocular ultrasound shows a complete retinal detachment in the right eye, attached only at the optic nerve head and the ora ciliaris retinae. Blood pressure, CBC, and chemistry are normal, and there is no active uveitis. Which of the following is the most appropriate treatment?","options":["Surgical reattachment","Systemic corticosteroids","Amlodipine","Monitoring for 4 weeks","Enucleation"],"correct":0,"why":"The lecture's rule is to identify the cause and treat accordingly. Tractional, traumatic, and post-surgical detachments (for example, after cataract surgery) need surgical reattachment. Treatment must be prompt, because the retina's main source of glucose and oxygen is the choroid, and oxygen can diffuse only 142 µm; once separated, the retina degenerates rapidly.","wrong":{"1":"Systemic steroids are the right choice for inflammatory and immune-mediated detachments. This eye has no inflammation, and the cause is post-surgical.","2":"Anti-hypertensive drugs treat metabolic causes such as systemic hypertension. Blood pressure is normal here.","3":"Waiting is tempting when an eye is comfortable, but prompt therapy is needed for sustained function, because the detached retina degenerates quickly.","4":"Enucleation is a comfort procedure for painful blind eyes. This eye is not painful and may regain function with surgery."}},{"lec":"Large Animal Eye Disease (SSI)","stem":"In February, three housed dairy heifers develop one cloudy eye each. They are fed silage from a feeder that they push their heads into. The affected eyes show miosis, aqueous flare, and photophobia, with no fluorescein uptake. No other cattle in the group are coughing or have nasal discharge, and no sheep are on the farm. Which of the following is the most likely cause?","options":["Moraxella bovis","Mycoplasma conjunctivae","Listeria monocytogenes","Ovine herpesvirus-2","Bovine herpesvirus-1"],"correct":2,"why":"Silage eye is caused by Listeria monocytogenes, a gram-positive, microaerophilic bacterium that grows in poorly fermented alkaline silage. Inoculation happens when the animal's head goes into the silage, so housed cattle fed silage are at risk. It presents as uveitis without an ulcer, which is why fluorescein stain is negative. Treatment is systemic penicillin or oxytetracycline with analgesia, plus subconjunctival antibiotics.","wrong":{"0":"Moraxella bovis causes IBK, which is a central corneal ulcer, usually in summer and early autumn with flies. These eyes are fluorescein negative.","1":"Mycoplasma conjunctivae causes pink eye in sheep, a keratoconjunctivitis spread at feed troughs in winter. It does not present as uveitis in cattle.","3":"OvHV-2 causes malignant catarrhal fever, transmitted from sheep to cattle. There are no sheep on this farm.","4":"BHV-1 causes IBR, with upper respiratory signs and usually bilateral serous ocular discharge. No respiratory signs are present."}},{"lec":"Ocular Signs of Systemic Disease","stem":"A 14-year-old spayed domestic shorthair cat is presented for sudden blindness. Both pupils are dilated with poor PLRs, and fundoscopy shows bullous retinal detachments with retinal hemorrhages in both eyes. Systolic blood pressure is 230 mmHg on repeated readings. Creatinine is 3.1 mg/dL (RI 0.8-2.4). Which of the following is the most appropriate treatment for the eyes?","options":["Systemic prednisolone","Surgical retinal reattachment","Topical flurbiprofen","Amlodipine","Taurine supplementation"],"correct":3,"why":"Hypertensive retinopathy is very common in older cats, which often present for acute blindness with mydriasis, poor PLRs, retinal detachments, and hemorrhage. It is usually secondary, here to renal disease. Therapy is to treat the underlying cause and give a systemic anti-hypertensive: a calcium channel blocker such as amlodipine, or an ACE inhibitor such as benazepril. Prognosis is guarded, but prompt therapy may let the retinas reattach and vision return (up to 4 weeks after detachment).","wrong":{"0":"Systemic steroids treat inflammatory and immune-mediated detachments. This detachment is metabolic (hypertensive) and needs blood pressure control.","1":"Surgical reattachment is for tractional, traumatic, and post-surgical detachments. Hypertensive detachments are treated medically.","2":"Topical NSAIDs treat anterior uveitis. They do not lower blood pressure, which is driving the detachment.","4":"Taurine deficiency causes retinal degeneration in cats on home-made diets, not bullous detachments with high blood pressure."}},{"lec":"Diseases of the Uvea","stem":"An 11-month-old intact male cat from a multi-cat household has been lethargic and intermittently febrile for 3 weeks. Both eyes have large, greasy-looking keratic precipitates on the ventral cornea, fibrin in the anterior chamber, and perivascular cuffing on fundoscopy. The uveitis has improved little after 10 days of topical prednisolone. Which of the following is the most likely cause?","options":["Feline coronavirus (FIP)","Feline leukemia virus","Feline immunodeficiency virus","Toxoplasma gondii","Feline diffuse iris melanoma"],"correct":0,"why":"FIP is caused by a mutation of feline enteric coronavirus. Its ocular form is a granulomatous anterior uveitis with \"mutton-fat\" KPs and fibrinous exudate in the anterior chamber, plus chorioretinitis with perivascular cuffing. It affects young cats and responds poorly to anti-inflammatory treatment. The lecture notes remdesivir and GS-441524 as therapies available in recent years.","wrong":{"1":"FeLV also causes uveitis in cats, but the lecture links it to lymphoma, anisocoria, and spastic pupil syndrome rather than mutton-fat KPs.","2":"FIV causes anterior uveitis and pars planitis and is often accompanied by toxoplasmosis. Granulomatous KPs and perivascular cuffing in a young cat fit FIP.","3":"Toxoplasmosis causes anterior uveitis and chorioretinitis, but the lecture does not describe mutton-fat KPs, and the young age and poor steroid response point to FIP.","4":"FDIM starts as flat pigmented freckles in the iris of older cats. It is a tumor, not a granulomatous uveitis."}},{"lec":"Investigating Vision Loss (SSI)","stem":"A 9-year-old spayed Dachshund went blind in both eyes over 3 days. She is alert, walks normally, and has no seizures, behavior change, or postural deficits. Pupils are dilated and PLRs are incomplete but present. The cornea, lens, and fundus look normal in both eyes, and IOP is 16 mmHg OU. Which of the following diagnostic tests should be performed first?","options":["MRI of the brain","CSF analysis","ERG","Visual evoked potentials","Blood lead level"],"correct":2,"why":"Once the eye exam is normal, the remaining causes are functional retinal disease (SARDS, early retinal toxicity) or lesions behind the eye. The lecture's rule at this breakpoint is to do the less invasive test first: ERG, then neurologic assessment with MRI and CSF if the ERG is normal. An extinguished ERG would confirm SARDS and spare the dog an unnecessary MRI. SARDS is usually acute, bilateral, and non-painful, with PLRs incomplete but not usually absent.","wrong":{"0":"MRI is part of the workup if the ERG is normal. The lecture warns that the worst outcome is a normal MRI followed by a SARDS diagnosis.","1":"CSF analysis comes with the neurologic assessment, after a normal ERG, and is more invasive.","3":"VEPs record the occipital cortex. They are used in the cortical vision loss workup, not as the first test for a dog without forebrain signs.","4":"Lead poisoning causes blindness in cattle on the large animal slides. It is not the lecture's first step for a dog with a normal fundus."}},{"lec":"Glaucoma","stem":"A 5-year-old female American Cocker Spaniel is treated for primary angle-closure glaucoma in the left eye, which is now blind. The right eye is visual and comfortable, with IOP of 18 mmHg, a narrow iridocorneal angle on gonioscopy, and no other abnormalities. The owner asks what to do for the right eye. Which of the following is the most appropriate plan?","options":["Recheck once IOP rises","Topical atropine","IV mannitol","Topical prednisolone","Topical timolol"],"correct":4,"why":"The lecture states that essentially all primary open-angle and primary closed-angle glaucoma is bilateral. The normotensive fellow eye should be treated with a topical beta-blocker, prostaglandin, or miotic to delay ocular hypertension. Untreated, the mean time to glaucoma is 7 months; medical treatment can delay onset to a mean of 35 months. Start treatment in the \"normal\" eye as soon as possible.","wrong":{"0":"A normal IOP today is reassuring, but primary glaucoma is always bilateral, and waiting gives up the delay that prophylaxis provides.","1":"Atropine dilates the pupil, and the lecture warns about post-dilation IOP elevations.","2":"Mannitol is an emergency drug for very high IOP. This eye is normotensive and needs long-term prophylaxis.","3":"Topical steroids treat uveitis. They are not one of the lecture's prophylactic drugs for the fellow eye."}},{"lec":"Large Animal Eye Disease (SSI)","stem":"A 12-year-old Warmblood gelding has a slowly progressive, superficial corneal opacity with dense vascularization in the right eye. He is only mildly uncomfortable. The eye is fluorescein negative, there is no aqueous flare or miosis, and there is no stromal abscess. Corneal cytology shows lymphocytes, plasma cells, and eosinophils without bacteria. The owner struggles to give daily drops and wants an option that will not slow corneal healing. Which of the following fits best?","options":["Topical dexamethasone drops","Cyclosporine implant","Topical atropine","Vitrectomy","Systemic flunixin"],"correct":1,"why":"Superficial opacity with vascularization, low pain, no ulcer or uveitis, and inflammatory cells without bacteria fit immune-mediated keratitis (IMMK), a T-cell-mediated disease. Topical steroids are standard, but cyclosporine is an immunomodulatory alternative that does not affect corneal healing, and implants give slow release when daily drops are a problem. IMMK is controlled, not cured, and needs lifelong management.","wrong":{"0":"Topical steroids are a standard IMMK treatment, which makes this tempting. They still need daily drops, which this owner cannot manage.","2":"Atropine is used for uveitis (ERU), which causes episodic attacks with miosis and flare. This horse has no uveitis.","3":"Vitrectomy is listed as a treatment for uveitis, not for a disease of the corneal surface.","4":"Flunixin is on the lecture's list of field NSAIDs for analgesia, but the IMMK treatments are topical steroids, cyclosporine, and surgery such as superficial keratectomy."}}];
+var LET = ["A", "B", "C", "D", "E"];
+var N = QS.length;
+
+function pctOf(right, n) { return n ? Math.round(100 * right / n) : 0; }
+function band(p) { return p < 50 ? "under-50" : (p < 70 ? "50-69" : (p < 85 ? "70-84" : "85-up")); }
+function gc(name) { try { if (window.goatcounter && window.goatcounter.count) { window.goatcounter.count({ path: name, title: name, event: true }); } } catch (e) {} }
+function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function toTop() { try { window.scrollTo(0, 0); } catch (e) {} }
+function blank() { var a = []; for (var i = 0; i < N; i++) a.push(null); return a; }
+function allIdx() { var a = []; for (var i = 0; i < N; i++) a.push(i); return a; }
+
+// first: first-try answer per question for this attempt; answers: latest answer (retries update it)
+// round: question indices in the current pass; fired: GoatCounter events already sent this attempt
+function freshAttempt() { return { first: blank(), answers: blank(), round: allIdx(), retry: false, cur: 0, sel: null, done: false, fired: {}, roundDone: {} }; }
+var S = freshAttempt();
+S.screen = "disclaimer";
+var KEY = "t4-weekly-" + CFG.id;
+function store(val) { try { window.localStorage.setItem(KEY, JSON.stringify(val)); } catch (e) {} }
+function loadSaved() { try { var v = window.localStorage.getItem(KEY); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+function save() { store({ first: S.first, answers: S.answers, round: S.round, retry: S.retry, cur: S.cur, done: S.done, fired: S.fired, roundDone: S.roundDone || {} }); }
+function validSaved(v) { return v && v.first && v.first.length === N && v.answers && v.answers.length === N && v.round && v.round.length && v.fired; }
+function fire(ev) { if (S.fired[ev]) return; S.fired[ev] = true; gc(CFG.id + "-" + ev); }
+
+function roundAnswered() { return S.round.filter(function (i) { return isCheckedInRound(i); }).length; }
+function isCheckedInRound(i) { return S.retry ? !!(S.roundDone && S.roundDone[i]) : S.first[i] !== null; }
+function shownAnswer(i) { return S.retry && S.round.indexOf(i) >= 0 && !(S.roundDone && S.roundDone[i]) ? null : S.answers[i]; }
+
+function score() {
+  var R = { right: 0, now: 0, byLec: {}, order: [] };
+  QS.forEach(function (q, i) {
+    var ok = S.first[i] === q.correct;
+    if (ok) R.right++;
+    if (S.answers[i] === q.correct) R.now++;
+    if (!R.byLec[q.lec]) { R.byLec[q.lec] = { right: 0, n: 0 }; R.order.push(q.lec); }
+    R.byLec[q.lec].n++; if (ok) R.byLec[q.lec].right++;
+  });
+  R.pct = pctOf(R.right, N);
+  R.review = R.order.filter(function (l) { return R.byLec[l].right < R.byLec[l].n; });
+  return R;
+}
+function stillMissed() { var m = []; QS.forEach(function (q, i) { if (S.answers[i] !== q.correct) m.push(i); }); return m; }
+
+var app = document.getElementById("app");
+
+function disclaimerScreen() {
+  app.innerHTML = '<section class="sheet"><h2>Before you start</h2><div class="notice">' +
+    '<p>This practice set is a resource to help you pinpoint where to spend more time fixing knowledge gaps.</p>' +
+    '<p>The questions are AI generated and based on the lecture slides. Faculty are the experts. They likely shared more context in lecture that is not on the slides.</p>' +
+    '<p><b>Best practice:</b> review your class notes and talk with faculty about any topic you are unsure about.</p>' +
+    '<p>Think of this resource as a tool to help you decide how to spend your study time. Do not make this resource, or any AI resource, the only tool you use to prepare for your final exam.</p>' +
+    '<p><b>Your privacy:</b> your answers and scores are not collected, saved by us, or shared. They stay in this browser on your device. The site only counts visits anonymously, with no names or personal information.</p></div>' +
+    '<label class="agree"><input type="checkbox" id="agree"> I understand</label>' +
+    '<div class="navrow"><span></span><button class="primary" type="button" id="cont" disabled>Continue</button></div></section>';
+  var a = document.getElementById("agree"), c = document.getElementById("cont");
+  a.onchange = function () { c.disabled = !a.checked; };
+  c.onclick = function () {
+    if (!a.checked) return;
+    gc(CFG.id + "-disclaimer-ok");
+    var v = loadSaved();
+    if (validSaved(v) && (v.done || v.first.some(function (x) { return x !== null; }))) { S.screen = "resume"; S.saved = v; }
+    else beginAttempt();
+    render(); toTop();
+  };
+}
+
+function resumeScreen() {
+  var v = S.saved, n = v.first.filter(function (x) { return x !== null; }).length;
+  app.innerHTML = '<section class="sheet"><h2>' + esc(CFG.title) + '</h2>' +
+    '<p>' + (v.done ? "You finished this set on this device before." : "You have checked " + n + " of " + N + " questions in this set on this device.") + '</p>' +
+    '<div class="navrow"><button type="button" id="fresh">Start over</button><button class="primary" type="button" id="resume">' + (v.done ? "See your results" : "Resume where you left off") + '</button></div></section>';
+  document.getElementById("fresh").onclick = function () { beginAttempt(); render(); toTop(); };
+  document.getElementById("resume").onclick = function () {
+    S.first = v.first; S.answers = v.answers; S.round = v.round; S.retry = !!v.retry; S.cur = v.cur || 0; S.done = !!v.done; S.fired = v.fired; S.sel = null;
+    S.roundDone = {};
+    if (S.retry) S.round.forEach(function (i) { if (S.answers[i] !== null && v.roundDone && v.roundDone[i]) S.roundDone[i] = true; });
+    S.screen = S.done && !S.retry ? "results" : "quiz";
+    if (S.screen === "quiz") fire("start");
+    render(); toTop();
+  };
+}
+
+function beginAttempt() {
+  S = freshAttempt(); S.screen = "quiz";
+  fire("start"); save();
+}
+
+function gridHtml() {
+  var h = '<div class="grid">';
+  QS.forEach(function (q, i) {
+    var c = [], a = shownAnswer(i), out = S.retry && S.round.indexOf(i) < 0;
+    if (a !== null) c.push(a === q.correct ? "r-ok" : "r-bad");
+    if (out) c.push("skip");
+    if (S.screen === "quiz" && i === S.cur) c.push("cur");
+    var st = a === null ? "not answered" : (a === q.correct ? "correct" : "missed");
+    h += '<button type="button" class="' + c.join(" ") + '" data-go="' + i + '" aria-label="Question ' + (i + 1) + ', ' + st + '">' + (i + 1) + '</button>';
+  });
+  return h + '</div>';
+}
+function bindGrid() { Array.prototype.forEach.call(document.querySelectorAll("[data-go]"), function (b) { b.onclick = function () { S.cur = +b.getAttribute("data-go"); S.sel = null; S.screen = "quiz"; save(); render(); toTop(); }; }); }
+
+function nextUnanswered() { for (var k = 0; k < S.round.length; k++) { if (!isCheckedInRound(S.round[k])) return S.round[k]; } return -1; }
+
+function quizScreen() {
+  var i = S.cur, q = QS[i], a = shownAnswer(i), done = a !== null, inRound = S.round.indexOf(i) >= 0;
+  var cnt = roundAnswered(), tot = S.round.length;
+  var h = '<section class="sheet"><div class="qhead"><span class="qnum">Question ' + (i + 1) + ' of ' + N + '</span><span class="meta">' + (S.retry ? "Retry round: " : "") + cnt + ' of ' + tot + ' checked</span></div>' +
+    '<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="' + tot + '" aria-valuenow="' + cnt + '"><i style="width:' + pctOf(cnt, tot) + '%"></i></div>' +
+    '<p class="stem">' + esc(q.stem) + '</p>';
+  if (!done && !inRound) {
+    h += '<p class="meta">This question is not part of the retry round.</p>';
+  }
+  if (!done) {
+    q.options.forEach(function (o, j) { h += '<button type="button" class="opt' + (S.sel === j ? " sel" : "") + '" data-opt="' + j + '" aria-pressed="' + (S.sel === j) + '"' + (inRound ? "" : " disabled") + '><span class="let">' + LET[j] + '</span><span class="txt">' + esc(o) + '</span></button>'; });
+  } else {
+    q.options.forEach(function (o, j) {
+      var c = j === q.correct ? " correct" : (j === a ? " wrongpick" : "");
+      var tag = j === q.correct ? " (correct answer)" : (j === a ? " (your answer)" : "");
+      h += '<div class="opt' + c + '"><span class="let">' + LET[j] + '</span><span class="txt">' + esc(o) + '<b>' + tag + '</b></span></div>';
+    });
+    var ok = a === q.correct;
+    h += '<div class="callout' + (ok ? " ok" : "") + '" id="verdict"><b>' + (ok ? "Correct." : "Not quite. The answer is " + LET[q.correct] + ".") + '</b></div>' +
+      '<p><span class="meta">Lecture:</span> <span class="pill" id="lec">' + esc(q.lec) + '</span></p>' +
+      '<div class="why"><b>Why ' + LET[q.correct] + '. ' + esc(q.options[q.correct]) + ' is correct:</b> ' + esc(q.why) + '</div>';
+    if (!ok) h += '<div class="pick"><b>Why your answer, ' + LET[a] + '. ' + esc(q.options[a]) + ', misses:</b> ' + esc(q.wrong[a]) + '</div>';
+    h += '<details class="others" id="others"><summary>Why the other options miss</summary>';
+    q.options.forEach(function (o, j) { if (j !== q.correct) h += '<p><b>' + LET[j] + '. ' + esc(o) + ':</b> ' + esc(q.wrong[j]) + '</p>'; });
+    h += '</details>';
+  }
+  var nu = nextUnanswered(), pos = S.round.indexOf(i);
+  h += '<div class="navrow"><span></span>';
+  if (!done && inRound) h += '<button type="button" class="primary" id="check"' + (S.sel === null ? " disabled" : "") + '>Check answer</button>';
+  else if (nu < 0) h += '<button type="button" class="teal" id="finish">See results</button>';
+  else h += '<button type="button" class="primary" id="next">Next question</button>';
+  h += '</div></section>' +
+    '<section class="sheet"><h3 style="margin-top:0">Question navigator</h3>' + gridHtml() +
+    '<div class="legend">Green = correct, red = missed. Select a number to go to that question.</div></section>';
+  app.innerHTML = h;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-opt]"), function (b) { b.onclick = function () { S.sel = +b.getAttribute("data-opt"); render(); }; });
+  var ck = document.getElementById("check");
+  if (ck) ck.onclick = function () {
+    if (S.sel === null) return;
+    S.answers[i] = S.sel;
+    if (!S.retry) S.first[i] = S.sel; else S.roundDone[i] = true;
+    S.sel = null; save(); render();
+  };
+  var nx = document.getElementById("next");
+  if (nx) nx.onclick = function () {
+    var target = -1;
+    for (var k = pos + 1; k < S.round.length; k++) { if (!isCheckedInRound(S.round[k])) { target = S.round[k]; break; } }
+    if (target < 0) target = nu;
+    S.cur = target; S.sel = null; save(); render(); toTop();
+  };
+  var fn = document.getElementById("finish");
+  if (fn) fn.onclick = finish;
+  bindGrid();
+}
+
+function finish() {
+  S.done = true; S.screen = "results"; S.sel = null;
+  if (!S.fired.complete) { var R = score(); fire("complete"); fire("score-" + band(R.pct)); }
+  if (S.retry) S.lastRetry = { right: S.round.filter(function (i) { return S.answers[i] === QS[i].correct; }).length, n: S.round.length };
+  S.retry = false; S.round = allIdx(); S.roundDone = {};
+  save(); render(); toTop();
+}
+
+function resultsScreen() {
+  var R = score(), miss = stillMissed();
+  var h = '<section class="sheet"><h2>Your results</h2><div class="big" id="score">' + R.right + ' of ' + N + ' (' + R.pct + '%)</div>' +
+    '<p class="meta">First try on each question.' + (R.now !== R.right ? ' After retrying missed questions: ' + R.now + ' of ' + N + '.' : '') + '</p>';
+  if (S.lastRetry) h += '<p class="meta">Last retry round: ' + S.lastRetry.right + ' of ' + S.lastRetry.n + ' correct.</p>';
+  if (R.review.length) {
+    h += '<div class="callout" id="review"><b>Review these lectures</b><ul>';
+    R.review.forEach(function (l) { h += '<li>' + esc(l) + ' (' + R.byLec[l].right + ' of ' + R.byLec[l].n + ')</li>'; });
+    h += '</ul></div>';
+  } else h += '<div class="callout ok" id="review"><b>No misses in this set.</b> Try the other set for this week to keep testing yourself.</div>';
+  h += '<h3>Score by lecture</h3><table id="bylec"><tr><th class="c1">Lecture</th><th class="num c2">Score</th></tr>';
+  R.order.forEach(function (l) { var r = R.byLec[l]; h += '<tr class="' + (r.right < r.n ? "low" : "") + '"><td>' + esc(l) + '</td><td class="num">' + r.right + ' / ' + r.n + '</td></tr>'; });
+  h += '</table>' +
+    '<h3>What to do next</h3><ol class="steps"><li><b>Go back to the lectures listed above.</b> Check those topics against your class notes and bring questions to faculty.</li>' +
+    '<li><b>Retry your misses.</b> Read the last line of the question first, then read the case looking for the clues it asks about.</li>' +
+    '<li><b>Try the other set.</b> It covers the same week with new questions.</li></ol>' +
+    '<div class="navrow"><button type="button" id="again">Start over</button>' + (miss.length ? '<button type="button" class="primary" id="retry">Retry missed questions only (' + miss.length + ')</button>' : '<span></span>') + '</div>' +
+    '<div class="links"><a href="' + CFG.other + '">' + esc(CFG.otherLabel) + '</a><a href="index.html">All weekly sets</a></div></section>' +
+    '<section class="sheet"><h3 style="margin-top:0">Review any question</h3>' + gridHtml() + '<div class="legend">Green = correct, red = missed. Select a number to see the question and explanation.</div></section>';
+  app.innerHTML = h;
+  var rt = document.getElementById("retry");
+  if (rt) rt.onclick = function () {
+    S.round = stillMissed(); S.retry = true; S.roundDone = {}; S.done = false; S.cur = S.round[0]; S.sel = null; S.screen = "quiz"; S.lastRetry = null;
+    save(); render(); toTop();
+  };
+  document.getElementById("again").onclick = function () { beginAttempt(); render(); toTop(); };
+  bindGrid();
+}
+
+function render() {
+  if (S.screen === "disclaimer") disclaimerScreen();
+  else if (S.screen === "resume") resumeScreen();
+  else if (S.screen === "quiz") quizScreen();
+  else resultsScreen();
+}
+render();
+</script>
+<script data-goatcounter="https://learningwithdra.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

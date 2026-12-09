@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="author" content="Dr. Renae Azziz">
+<title>Week 12 Systems 4 SSI: Set 1 | T4 Weekly Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root {
+  --navy:#14294B; --teal:#1F7A8C; --aqua:#E8F4F6; --yellow:#F5C518; --ink:#16202E; --muted:#4F5D6E; --rule:#C9D6DD;
+  --bg:#FBFCFC; --paper:#FFFFFF; --on:#FFFFFF; --red:#B8392F; --redbg:#FBECEA; --green:#2E7D4F; --greenbg:#E7F3EC;
+  --serif:Caladea, Cambria, Georgia, serif; --sans:"Source Sans 3", "Segoe UI", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --navy:#A9C7E8; --teal:#62B7C8; --aqua:#1A3140; --ink:#E4EAF0; --muted:#A6B4C2; --rule:#33465C;
+    --bg:#0F1826; --paper:#14202F; --on:#0F1826; --red:#F0948A; --redbg:#3A1F1E; --green:#86CDA2; --greenbg:#17301F;
+  }
+}
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; font-family:var(--serif); color:var(--ink); background:var(--bg); font-size:17px; line-height:1.55; overflow-wrap:break-word; }
+header { background:var(--bg); border-bottom:3px solid var(--navy); position:sticky; top:0; z-index:5; }
+.hwrap { max-width:760px; margin:0 auto; padding:10px 16px 9px; }
+.kicker { font-family:var(--sans); font-size:13px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--teal); text-decoration:none; }
+header h1 { font-size:21px; margin:0; color:var(--navy); line-height:1.25; }
+main { max-width:760px; margin:0 auto; padding:18px 16px 32px; }
+section.sheet { background:var(--paper); border:1px solid var(--rule); border-radius:2px; padding:22px 24px; margin-bottom:18px; }
+h2 { color:var(--navy); margin:0 0 12px; font-size:26px; line-height:1.25; }
+h3 { color:var(--navy); margin:22px 0 8px; font-size:19px; padding-bottom:4px; border-bottom:1px solid var(--rule); }
+p { margin:0 0 12px; }
+a { color:var(--teal); font-weight:600; }
+button, .btn { font-family:var(--sans); font-size:16px; font-weight:600; border-radius:3px; border:1px solid var(--navy); background:var(--paper); color:var(--navy); padding:9px 16px; cursor:pointer; line-height:1.3; text-decoration:none; display:inline-block; text-align:center; }
+button.primary { background:var(--navy); color:var(--on); }
+button.teal { background:var(--teal); border-color:var(--teal); color:var(--on); }
+button:disabled { opacity:.4; cursor:default; }
+button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible { outline:3px solid var(--yellow); outline-offset:2px; }
+ol.steps { padding-left:22px; }
+ol.steps li { margin-bottom:8px; }
+.notice { border-left:4px solid var(--yellow); background:var(--aqua); padding:14px 16px; margin:0 0 16px; }
+.notice p:last-child { margin-bottom:0; }
+.agree { font-family:var(--sans); font-size:17px; font-weight:600; display:flex; align-items:center; gap:10px; margin:6px 0 4px; cursor:pointer; }
+.agree input { width:22px; height:22px; margin:0; accent-color:var(--navy); }
+.qhead { display:flex; justify-content:space-between; align-items:baseline; gap:6px 12px; flex-wrap:wrap; margin-bottom:8px; }
+.qnum { color:var(--navy); font-weight:700; font-size:21px; }
+.meta { font-family:var(--sans); color:var(--muted); font-size:14px; }
+.prog { height:8px; background:var(--aqua); border:1px solid var(--rule); overflow:hidden; margin:0 0 14px; }
+.prog i { display:block; height:100%; background:var(--teal); }
+.stem { margin:0 0 16px; padding-top:10px; border-top:1px solid var(--rule); white-space:pre-wrap; }
+.opt { display:flex; align-items:flex-start; gap:12px; width:100%; text-align:left; border:1px solid var(--rule); background:var(--paper); color:var(--ink); border-radius:3px; padding:10px 12px; margin-bottom:8px; font-family:var(--serif); font-weight:400; font-size:inherit; }
+.opt .let { flex:0 0 30px; height:30px; border:1px solid var(--navy); border-radius:50%; color:var(--navy); font-family:var(--sans); font-weight:700; display:flex; align-items:center; justify-content:center; }
+.opt.sel { border-color:var(--navy); background:var(--aqua); box-shadow:inset 3px 0 0 var(--navy); }
+.opt.sel .let { background:var(--navy); color:var(--on); }
+.opt.correct { border-color:var(--green); background:var(--greenbg); }
+.opt.correct .let { background:var(--green); border-color:var(--green); color:var(--on); }
+.opt.wrongpick { border-color:var(--red); background:var(--redbg); }
+.opt.wrongpick .let { background:var(--red); border-color:var(--red); color:var(--on); }
+.opt .txt { padding-top:2px; min-width:0; }
+.navrow { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-top:16px; }
+.grid { display:grid; grid-template-columns:repeat(15, minmax(0, 1fr)); gap:5px; }
+.grid button { padding:6px 0; font-size:14px; font-weight:600; min-width:0; }
+.grid button.cur { outline:3px solid var(--teal); outline-offset:1px; }
+.grid button.r-ok { background:var(--greenbg); border-color:var(--green); color:var(--green); }
+.grid button.r-bad { background:var(--redbg); border-color:var(--red); color:var(--red); }
+.grid button.skip { opacity:.45; }
+.legend { font-family:var(--sans); font-size:14px; color:var(--muted); margin-top:8px; }
+.big { font-size:42px; font-weight:700; color:var(--navy); line-height:1.2; margin-bottom:6px; }
+table { table-layout:fixed; border-collapse:collapse; width:100%; font-size:16px; margin-bottom:10px; }
+th { font-family:var(--sans); font-size:14px; text-transform:uppercase; letter-spacing:.04em; color:var(--navy); text-align:left; padding:6px 8px; border-bottom:2px solid var(--navy); }
+td { border-bottom:1px solid var(--rule); padding:7px 8px; vertical-align:top; }
+td.num, th.num { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+th.c1 { width:70%; } th.c2 { width:30%; }
+tr.low td { background:var(--redbg); }
+tr.low td:first-child { box-shadow:inset 4px 0 0 var(--red); }
+.callout { border:1px solid var(--red); background:var(--redbg); padding:12px 14px; margin:12px 0; }
+.callout b { color:var(--red); }
+.callout.ok { border-color:var(--green); background:var(--greenbg); }
+.callout.ok b { color:var(--green); }
+.callout ul { margin:6px 0 0; padding-left:20px; }
+.why { background:var(--aqua); border-left:4px solid var(--navy); padding:12px 14px; margin-top:12px; }
+.why b { color:var(--navy); }
+.pick { border:1px solid var(--red); border-left-width:4px; padding:12px 14px; margin-top:10px; }
+details.others { margin-top:12px; }
+details.others summary { cursor:pointer; font-family:var(--sans); font-weight:600; color:var(--navy); }
+details.others p { margin:10px 0 0; }
+.pill { display:inline-block; font-family:var(--sans); border:1px solid var(--teal); color:var(--teal); border-radius:2px; padding:1px 8px; font-size:14px; font-weight:600; }
+.links { font-family:var(--sans); font-size:16px; margin:16px 0 0; display:flex; gap:8px 18px; flex-wrap:wrap; }
+.hidden { display:none !important; }
+footer { max-width:760px; margin:0 auto; text-align:center; color:var(--muted); font-size:14px; padding:14px 16px 28px; border-top:1px solid var(--rule); }
+@media (max-width:600px) {
+  body { font-size:16px; }
+  .grid { grid-template-columns:repeat(8, minmax(0, 1fr)); }
+  h2 { font-size:22px; }
+  .big { font-size:34px; }
+  section.sheet { padding:16px 14px; }
+  .navrow button { flex:1 1 40%; }
+  header h1 { font-size:18px; }
+  table { font-size:15px; }
+}
+@media print {
+  header { position:static; }
+  .navrow, .grid, .legend, .prog { display:none !important; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap"><a class="kicker" href="index.html">T4 Weekly Practice</a><h1>Week 12 Systems 4 SSI: Set 1</h1></div>
+</header>
+<main id="app"></main>
+<footer>Question design framework by Dr. R. Azziz, Board Review Strategist, SGU SVM. Study tool only.</footer>
+<script>
+var CFG = {"id":"w12s1","title":"Week 12 Systems 4 SSI: Set 1","other":"week-12-set-2.html","otherLabel":"Try Set 2 for Week 12"};
+var QS = [{"lec":"Cardiovascular and Respiratory Toxins","stem":"A 22-kg Labrador retriever ate a bag of unsweetened baker's chocolate about 1 hour ago. He is restless and panting, his heart rate is 190 beats/min, and the owner says he has urinated several times since arriving. The toxic components are methylxanthines. Which of the following best describes how these compounds produce his clinical signs?","options":["Vitamin K epoxide reductase inhibition","Na+-K+-ATPase inhibition","Cytochrome c oxidase inhibition","Methemoglobin formation","Phosphodiesterase inhibition"],"correct":4,"why":"Theobromine and caffeine are methylxanthines that inhibit the phosphodiesterase enzyme, increase intracellular calcium, and inhibit cellular adenosine receptors. The result is stimulation of the CNS and the heart (increased contractility of skeletal and cardiac muscle), which explains the restlessness and tachycardia, plus diuresis, which explains the frequent urination. Unsweetened baker's chocolate and cocoa powder are the most toxic types; white chocolate is the least. Decontamination is usually within 2 hours of ingestion, for example apomorphine 0.03-0.04 mg/kg in dogs.","wrong":{"0":"This is the mechanism of warfarin and of dicoumarol from moldy sweet clover. It depletes clotting factors and causes bleeding, not CNS stimulation and diuresis.","1":"Na+-K+-ATPase inhibition is the cardiac glycoside mechanism (foxglove, oleander, milkweed, Bufo toads). Those toxins typically cause bradycardia and AV block rather than restless tachycardia with diuresis.","2":"Cytochrome c oxidase inhibition is how cyanide from Prunus species blocks cellular respiration. It causes sudden death with cherry-red blood, not this picture.","3":"Methemoglobin forms when nitrite oxidizes hemoglobin iron in nitrate poisoning, mainly in ruminants. It causes dark blood and hypoxia, not stimulation of the heart and kidneys."}},{"lec":"Focal-to-Multifocal Alopecia","stem":"A 7-year-old spayed West Highland white terrier with seasonal allergies has erythema, lichenification, and hyperpigmentation of the ventral abdomen and interdigital skin, with a greasy exudate. There are no papules, pustules, or collarettes. Tape cytology shows large numbers of cocci and rods with no neutrophils and no yeast. Which of the following is the most likely diagnosis?","options":["Bacterial overgrowth syndrome","Superficial bacterial folliculitis","Pyotraumatic dermatitis","Impetigo","Intertrigo"],"correct":0,"why":"Bacterial overgrowth syndrome is a surface pyoderma with erythema, exudate, lichenification, and hyperpigmentation on the ventral abdomen, interdigital skin, and pinnae. Its cytology is unique: large numbers of bacteria with few or no neutrophils. Culture is not needed because topical therapy is always the treatment of choice for surface pyoderma, with antiseptics such as chlorhexidine 2-4% for about 2 weeks. Long-term control depends on managing the underlying allergy.","wrong":{"1":"SBF is the most common superficial pyoderma, so it is a natural guess. It produces follicular papules, pustules, and epidermal collarettes, and cytology shows cocci with neutrophils.","2":"Hot spots are a surface pyoderma too, but they are rapid in onset, exudative, and localized (cheek, neck, thigh, rump). Their cytology shows cocci, often with neutrophils.","3":"Impetigo produces non-follicular pustules in young dogs (or bullous lesions in immunocompromised adults). This adult dog has no pustules.","4":"Intertrigo is a surface pyoderma confined to skin folds (facial, lip, vulvar, tail). Its cytology shows cocci, often with neutrophils, and these lesions are not fold-based."}},{"lec":"Equine Medical Respiratory Conditions","stem":"An ambulatory veterinarian examines a 9-year-old Warmblood gelding at a boarding barn for fever, cough, and reduced exercise tolerance. A rebreathing exam provokes coughing and reveals abnormal lung sounds on the right side. The practice owns a portable radiography unit. Which of the following is the most useful imaging method on the farm to evaluate this horse's thorax?","options":["Portable thoracic radiographs","Skull radiographs","Thoracic ultrasound","Upper airway endoscopy","CT scan"],"correct":2,"why":"Abnormal findings on the rebreathing exam place the problem in the lower airway. The lecture states that portable machines are unable to image the thorax of adult horses; only referral centers and universities have powerful stationary units, which take 4 overlapping lateral views. Ultrasound is therefore the preferred method of thoracic imaging in the field, and a rectal probe can be used.","wrong":{"0":"Radiographs seem the obvious choice because the practice owns the unit. The slides state that portable machines cannot image the thorax of adult horses.","1":"Skull radiographs are an upper respiratory diagnostic. They do not evaluate the lungs or pleural space.","3":"Endoscopy examines the upper airway (nasal passage, guttural pouches, larynx, upper trachea). It does not image the lung or pleura.","4":"CT is listed with the upper respiratory diagnostics and is not a field imaging tool for the adult equine thorax."}},{"lec":"Pruritic Diseases Part I","stem":"A 3-year-old neutered male Beagle that hikes near a fox den has had intense pruritus (9/10) for 3 weeks, with papules and crusts on the pinnal margins, elbows, and hocks. Rubbing a pinnal margin makes him scratch with the hind limb. Prednisone from another clinic gave almost no relief. Broad superficial skin scrapings from five sites, including crust, are negative. Which of the following is the best next step?","options":["Elimination diet trial","Therapeutic mite trial","IgG ELISA for Sarcoptes","Higher prednisone dose","Intradermal allergy test"],"correct":1,"why":"Distribution is the most important clinical clue for sarcoptic mange: pinnal margins, elbows, hocks, legs, and ventrum, with severe pruritus that responds poorly to corticosteroids. A positive pinnal-pedal reflex is seen in about 80% of affected dogs, and wild canids (the fox den) are a common source. Mites are found on scrapings only 25-50% of the time, so the lecture recommends a therapeutic trial when scrapings are negative but suspicion is high. Treat all in-contact animals, for example with an isoxazoline as labeled.","wrong":{"0":"An elimination diet trial investigates CAFR, which targets ears, feet, and abdomen and takes 8-12 weeks. It does not address a high suspicion of scabies.","2":"Serology is tempting after negative scrapings, but the IgG ELISA is not typically done. It can be falsely negative early in disease and falsely positive for months after cure.","3":"Scabies is typically non-responsive or minimally responsive to corticosteroids. A higher dose does not treat the mites.","4":"Intradermal testing selects allergens for immunotherapy after atopic dermatitis is diagnosed. It is not a diagnostic test for scabies."}},{"lec":"Erosive, Ulcerative, and Crusting Dermatoses","stem":"A 5-year-old male Akita has had crusts, erosions, and loss of pigment on the nasal planum, dorsal muzzle, and pinnae for 2 months. He is mildly pruritic, and an ophthalmic exam is normal. Cytology of an intact pustule shows rafts of large, round, nucleated keratinocytes with many neutrophils and no bacteria. A dermatophyte culture is negative. Which of the following is the most likely diagnosis?","options":["Discoid lupus erythematosus","Zinc responsive dermatosis","Epitheliotropic T-cell lymphoma","Pemphigus foliaceus","Uveodermatologic syndrome"],"correct":3,"why":"Rafts of acantholytic keratinocytes (AKs) with neutrophils and no organisms are the signature of the subcorneal pustule in pemphigus foliaceus. IgG autoantibodies target desmosomes (desmocollin-1 in dogs), so nucleated keratinocytes rise prematurely to the surface. Akitas and Chow Chows are predisposed to the facial pattern, and pruritus is usually absent to mild. Diagnosis needs the clinical pattern, evidence of AKs, and exclusion of other acantholytic diseases (dermatophytosis, bacterial folliculitis).","wrong":{"0":"DLE also targets the nasal planum and causes depigmentation. It has no pustules and no AKs; histopathology shows a lymphocytic interface dermatitis.","1":"ZRD crusts the face of Nordic breeds, but its hallmark is parakeratotic hyperkeratosis, not pustules full of AKs.","2":"ETCL can depigment the nose, but it occurs in older animals and cytology shows lymphocytes.","4":"VKH-like disease depigments the face, but ocular signs typically come first, and histopathology shows a histiocytic lichenoid interface with melanophages."}},{"lec":"Cardiovascular and Respiratory Toxins","stem":"In late autumn after a long drought, a beef producer feeds a new load of sorghum hay to 40 cows. Within hours, 6 cows have weak, labored breathing, muscle trembling, and a staggering gait. Two are found dead, and blood collected at necropsy is dark-colored. Which of the following is the most appropriate treatment for the affected cows?","options":["Hydroxocobalamin","Vitamin K1","Methylene blue","Ascorbic acid","Thiamine"],"correct":2,"why":"Nitrate accumulates in sorghum, pearl millet, and sudan grass after a prolonged dry period or frost. In the rumen, nitrate is converted to nitrite, which oxidizes hemoglobin iron to methemoglobin that cannot carry oxygen; 30-40% conversion causes clinical signs and 80% is fatal. Signs appear within hours, and tissues and blood are dark. Treatment is methylene blue (1-2% solution), 4-15 mg/kg IV; oral probiotics before introducing high-nitrate forage help prevent it.","wrong":{"0":"Hydroxocobalamin is a cyanide antidote. Cyanide toxicosis (Prunus) also causes sudden death, but blood is cherry red because hemoglobin cannot release oxygen.","1":"Vitamin K1 treats sweet clover and anticoagulant rodenticide toxicosis, which cause hemorrhage, not respiratory distress with dark blood.","3":"Ascorbic acid is listed for methemoglobinemia, but in red maple toxicosis of horses. For nitrate poisoning the lecture's treatment is methylene blue.","4":"Thiamine treats bracken fern thiaminase toxicosis in monogastrics such as horses. It does not reverse methemoglobin."}},{"lec":"Pruritic Diseases Part II","stem":"A 2-year-old spayed Labrador retriever has nonseasonal pruritus of the face, concave pinnae, axillae, and front feet. Flea combing and skin scrapings were negative, bacterial and yeast infections were treated, and a strict 10-week elimination diet with challenge did not change the pruritus. The owner asks for an allergy test \"to prove it is allergies.\" Which of the following is the appropriate use of intradermal or IgE serology testing in this dog?","options":["Selecting allergens for ASIT","Confirming atopic dermatitis","Ruling out food allergy","Choosing an antipruritic drug","Excluding ectoparasites"],"correct":0,"why":"This dog has completed the 4-step workup, so atopic dermatitis is a clinical diagnosis made by exclusion, with Favrot's criteria as support. The lecture states that allergy testing is recommended only if the owner wants lifelong allergen-specific immunotherapy, is performed after the diagnosis, and exists to identify allergens for immunotherapy, not to make the diagnosis. Positive results are supportive rather than diagnostic, and false positives and negatives occur in 10-30%.","wrong":{"1":"This is the owner's assumption, but normal animals can test positive and allergic animals can test negative. The diagnosis of cAD rests on excluding other causes.","2":"Only a strict elimination diet trial with provocation can diagnose or rule out food allergy, and this dog has already completed one.","3":"Drug choice is based on patient factors (acute flare vs long-term control, concurrent disease). The test's purpose is to choose immunotherapy allergens.","4":"Ectoparasites are ruled out with flea combing, scrapings, and trial therapy, the first step of the workup."}},{"lec":"Focal-to-Multifocal Alopecia","stem":"A 6-year-old German shepherd has widespread hemorrhagic bullae, draining tracts, and thick crusts on the trunk and pressure points, with fever and enlarged lymph nodes. Cytology shows pyogranulomatous inflammation with a few cocci. Culture from a punch biopsy grows Staphylococcus pseudintermedius susceptible to cephalexin and oxacillin. Cephalexin and chlorhexidine baths are started. Which of the following is the best plan for the antibiotic course?","options":["2 weeks, then re-examine","Stop when lesions improve","6 weeks without rechecks","Switch to topical therapy alone","3 weeks, then re-examine"],"correct":4,"why":"This is deep bacterial folliculitis and furunculosis, to which German shepherds are predisposed, with a risk of sepsis. Widespread deep pyoderma always needs systemic antimicrobials chosen by culture and susceptibility. The lecture gives an initial 3-week course with re-examination, continuing until the infection resolves (typically 6 weeks or less), plus adjunctive antiseptics, pain control (gabapentin 8-10 mg/kg q 8-12 h), and a search for the underlying cause.","wrong":{"0":"A 2-week course with a recheck is the plan for superficial pyoderma. Deep infection starts with a 3-week course.","1":"Stopping once primary lesions resolve applies to superficial pyoderma. Deep pyoderma continues until the infection resolves, guided by re-examination.","2":"Six weeks is the typical upper limit, but regular re-examination is what guides the duration. A fixed course without rechecks skips that step.","3":"Topical therapy alone is for surface and superficial pyoderma. Widespread deep pyoderma always requires systemic therapy."}},{"lec":"CBL","stem":"At the first recheck in a pruritus workup, a 3-year-old dog has been on a monthly isoxazoline since the initial visit, and flea combing and skin scrapings at that visit were negative. Cytology now shows that the bacterial and yeast infection treated at the first visit has resolved, yet the owner reports the dog is still scratching its ears and licking its paws. Which of the following is the next logical step in the workup?","options":["Intradermal allergy testing","Strict elimination diet trial","Repeat antimicrobial course","Bacterial culture and susceptibility","Lime sulfur dips"],"correct":1,"why":"The CBL recheck asks exactly this: diagnostic testing suggests the secondary infection has resolved, so why is the patient still itchy, and what comes next? Worksheet 2 asks each group to plan a diet trial (exact diet, length, and strict owner instructions). This follows the 4-step method from the pruritus lectures: rule out ectoparasites, treat secondary infections, then investigate CAFR with a strict 8-12 week elimination diet and challenge before diagnosing atopic dermatitis.","wrong":{"0":"Allergy testing selects allergens for immunotherapy after cAD is diagnosed, and food allergy must be investigated first.","2":"Cytology shows the infection has resolved, so another antimicrobial course adds nothing and works against stewardship.","3":"Culture guides systemic therapy for an active infection. There is no infection left to culture.","4":"Lime sulfur dips treat mites. Ectoparasites have been addressed with scrapings and an isoxazoline, which also kills mites."}},{"lec":"Cardiovascular and Respiratory Toxins","stem":"A 4-year-old farm dog was seen drinking from a container of paraquat herbicide 3 hours ago. She has vomited twice, has eye and nasal irritation, and is becoming tachypneic. Her owner asks what the hospital will do. Which of the following therapies should be withheld?","options":["N-acetylcysteine","Activated charcoal","IV fluid diuresis","Oxygen therapy","Hospitalization"],"correct":3,"why":"Paraquat has no antidote. The lungs retain it more than any other organ, where it destroys alveolar pneumocytes and causes pulmonary edema and fibrosis through oxidative free-radical damage. The lecture states that oxygen is contraindicated because it worsens the toxicity. Prompt treatment (within a few hours) aims to reduce absorption, promote elimination by diuresis, and limit oxidative damage with antioxidants, and the prognosis is usually poor.","wrong":{"0":"N-acetylcysteine is the antioxidant therapy the lecture recommends to limit oxidative damage.","1":"Decontamination with or without charcoal is part of the plan to reduce gastrointestinal absorption.","2":"IV fluids are used, cautiously, to promote diuresis and elimination.","4":"Outpatient therapy is not recommended for paraquat, so this dog should be hospitalized."}},{"lec":"Equine Medical Respiratory Conditions","stem":"A 3-year-old Quarter Horse mare in isolation on a boarding farm has a temperature of 102.5°F, an abscessed left retropharyngeal lymph node, and purulent nasal discharge. She is bright and eating, and a strangles point-of-care PCR on a nasal swab is positive. Which of the following is the most appropriate treatment?","options":["Systemic penicillin","Intranasal live vaccine","IM extract vaccine","Release to her paddock","Hot packs and NSAIDs"],"correct":4,"why":"For a strangles horse that is not \"sick,\" the lecture says no antibiotics: give symptomatic care (NSAIDs such as flunixin 1 mg/kg q 12-24 h), soft feed, hot packs on the abscesses, and guttural pouch flushing with antibiotic infusions. In the lecture case, the filly was rechecked in 1 week with no purulent material in the pouch and resolved lymph node swelling. She stays isolated because shedding starts 2-3 days after fever and continues for 2-3 weeks.","wrong":{"0":"Penicillin is the drug of choice, which makes it tempting, but the lecture reserves antibiotics for sick horses.","1":"Strangles vaccines must never be given to an infected animal.","2":"The IM extract vaccine is also contraindicated in an infected horse.","3":"She must stay isolated until she has 3 negative PCRs or cultures; shedding continues for 2-3 weeks."}},{"lec":"Focal-to-Multifocal Alopecia","stem":"A 4-month-old Persian kitten adopted from a crowded shelter has circular areas of alopecia with scale on the face and ears and mild pruritus. A Wood's lamp held 3 cm from the lesions shows no fluorescence. Which of the following is the best next diagnostic test?","options":["Toothbrush fungal culture","Deep skin scraping","Tape cytology","Bacterial culture and susceptibility","Skin biopsy"],"correct":0,"why":"Young age, a Persian, group housing, and face and ear lesions all fit dermatophytosis, and 98% of feline cases are Microsporum canis. Only M. canis fluoresces, and only about 72% of isolates do, so a negative Wood's lamp does not rule it out. The lecture names the Mackenzie toothbrush technique as the most sensitive fungal culture method; fungal PCR is highly sensitive but cannot separate active infection from fomite carriage.","wrong":{"1":"Deep skin scraping is the test for follicular Demodex. It does not detect dermatophytes.","2":"Tape cytology is the main test for Malassezia and helps find D. gatoi. It is not the dermatophyte test.","3":"Bacterial C&S guides systemic antibiotics for pyoderma. It will not grow a dermatophyte.","4":"Biopsy with special stains is useful for nodular lesions such as kerions or pseudomycetomas, not for routine alopecic lesions."}},{"lec":"Pruritic Diseases Part II","stem":"A 10-year-old neutered male West Highland white terrier with long-standing atopic dermatitis has a flare of pruritus, and cytology shows no secondary infection. He has diabetes mellitus and a skin tumor scheduled for removal next week. Which of the following is the most appropriate antipruritic?","options":["Oclacitinib","Prednisone","Lokivetmab","Cyclosporine A","Antihistamine"],"correct":2,"why":"Lokivetmab is an IL-31 monoclonal antibody that relieves pruritus within days, can be used long term, and is described as a great option for sick dogs because it controls pruritus without immunomodulation. Its only listed caution is known hypersensitivity, and it works best for non-complicated allergies, as here with no infection. It requires regular veterinary visits and is not for cats.","wrong":{"0":"Oclacitinib gives rapid relief, but the JAK inhibitors list neoplasia as a reason to avoid or use caution.","1":"Glucocorticoids give rapid relief, but diabetes is a listed reason to avoid or use caution.","3":"Cyclosporine is immunosuppressive with a very slow onset (2-4 weeks), so it will not settle an acute flare.","4":"Antihistamines help only a small percentage of allergic animals."}},{"lec":"Pruritic Diseases Part I","stem":"A 4-year-old spayed West Highland white terrier has generalized pruritus focused on the ears and feet with recurrent ear infections. Fleas and mites were ruled out and secondary infections were treated. The owner then fed an over-the-counter venison and potato diet as the only food, treat, and chew for 10 weeks, with no improvement. Which of the following is the main limitation of this diet trial?","options":["Trial too short","Unlabeled ingredients","Food intolerance","Missing challenge phase","Hydrolysate cross-reactivity"],"correct":1,"why":"The lecture warns that studies of over-the-counter diets using PCR or ELISA found contamination or unlabeled ingredients in up to 83% of tested diets. A diagnostic diet should be a prescription novel or hydrolyzed protein diet, or a home-cooked diet (less risk of cross-contamination). When a trial shows no improvement, consider confounders such as cross-reactivity, partial hydrolysates, and compliance; some patients need a second trial.","wrong":{"0":"The trial lasted 10 weeks, inside the 8-12 week window, and about 80% resolution is expected after 5-6 weeks.","2":"Food intolerance is a non-immune, dose-dependent reaction. It is a different entity and does not explain a flawed trial.","3":"The challenge is performed only after improvement is seen, and this dog did not improve.","4":"Partial hydrolysates can trigger reactions in dogs allergic to the parent protein, but this was a novel protein diet, not a hydrolyzed one."}},{"lec":"Erosive, Ulcerative, and Crusting Dermatoses","stem":"An 11-year-old neutered male Shetland sheepdog has severe crusting and fissures on all footpads and is reluctant to walk. Bloodwork shows a nonregenerative anemia, glucose 220 mg/dL (RI 70-140), and ALP 900 U/L (RI 20-150). Abdominal ultrasound shows a \"honeycomb\" liver, plasma amino acids are low, and the dog is moderately pruritic. Which of the following is the most appropriate treatment plan?","options":["Immunosuppressive prednisone","Elemental zinc","Lomustine","Amino acid supplementation","Imiquimod cream"],"correct":3,"why":"Superficial necrolytic dermatitis (hepatocutaneous syndrome) affects older, male, small-breed dogs such as Shelties, with footpad crusting in 94% of cases, hyperglycemia, elevated ALP, a honeycomb liver, and hypoaminoacidemia in all cases with skin lesions. The lecture's before-and-after case improved with targeted enteral amino acid supplementation and a high-protein diet, and IV amino acid infusions extended survival to 12 months or more. Treat secondary infections and pain, and avoid corticosteroids in pruritic SND patients.","wrong":{"0":"The lecture specifically says to avoid corticosteroids in pruritic SND patients, and this dog is hyperglycemic.","1":"Elemental zinc treats ZRD. It also causes parakeratotic crusting, but it does not explain hypoaminoacidemia or the liver changes.","2":"Lomustine is the ETCL treatment with the best prognosis, not an SND treatment.","4":"Imiquimod is used for Bowen's in situ carcinoma in cats."}}];
+var LET = ["A", "B", "C", "D", "E"];
+var N = QS.length;
+
+function pctOf(right, n) { return n ? Math.round(100 * right / n) : 0; }
+function band(p) { return p < 50 ? "under-50" : (p < 70 ? "50-69" : (p < 85 ? "70-84" : "85-up")); }
+function gc(name) { try { if (window.goatcounter && window.goatcounter.count) { window.goatcounter.count({ path: name, title: name, event: true }); } } catch (e) {} }
+function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function toTop() { try { window.scrollTo(0, 0); } catch (e) {} }
+function blank() { var a = []; for (var i = 0; i < N; i++) a.push(null); return a; }
+function allIdx() { var a = []; for (var i = 0; i < N; i++) a.push(i); return a; }
+
+// first: first-try answer per question for this attempt; answers: latest answer (retries update it)
+// round: question indices in the current pass; fired: GoatCounter events already sent this attempt
+function freshAttempt() { return { first: blank(), answers: blank(), round: allIdx(), retry: false, cur: 0, sel: null, done: false, fired: {}, roundDone: {} }; }
+var S = freshAttempt();
+S.screen = "disclaimer";
+var KEY = "t4-weekly-" + CFG.id;
+function store(val) { try { window.localStorage.setItem(KEY, JSON.stringify(val)); } catch (e) {} }
+function loadSaved() { try { var v = window.localStorage.getItem(KEY); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+function save() { store({ first: S.first, answers: S.answers, round: S.round, retry: S.retry, cur: S.cur, done: S.done, fired: S.fired, roundDone: S.roundDone || {} }); }
+function validSaved(v) { return v && v.first && v.first.length === N && v.answers && v.answers.length === N && v.round && v.round.length && v.fired; }
+function fire(ev) { if (S.fired[ev]) return; S.fired[ev] = true; gc(CFG.id + "-" + ev); }
+
+function roundAnswered() { return S.round.filter(function (i) { return isCheckedInRound(i); }).length; }
+function isCheckedInRound(i) { return S.retry ? !!(S.roundDone && S.roundDone[i]) : S.first[i] !== null; }
+function shownAnswer(i) { return S.retry && S.round.indexOf(i) >= 0 && !(S.roundDone && S.roundDone[i]) ? null : S.answers[i]; }
+
+function score() {
+  var R = { right: 0, now: 0, byLec: {}, order: [] };
+  QS.forEach(function (q, i) {
+    var ok = S.first[i] === q.correct;
+    if (ok) R.right++;
+    if (S.answers[i] === q.correct) R.now++;
+    if (!R.byLec[q.lec]) { R.byLec[q.lec] = { right: 0, n: 0 }; R.order.push(q.lec); }
+    R.byLec[q.lec].n++; if (ok) R.byLec[q.lec].right++;
+  });
+  R.pct = pctOf(R.right, N);
+  R.review = R.order.filter(function (l) { return R.byLec[l].right < R.byLec[l].n; });
+  return R;
+}
+function stillMissed() { var m = []; QS.forEach(function (q, i) { if (S.answers[i] !== q.correct) m.push(i); }); return m; }
+
+var app = document.getElementById("app");
+
+function disclaimerScreen() {
+  app.innerHTML = '<section class="sheet"><h2>Before you start</h2><div class="notice">' +
+    '<p>This practice set is a resource to help you pinpoint where to spend more time fixing knowledge gaps.</p>' +
+    '<p>The questions are AI generated and based on the lecture slides. Faculty are the experts. They likely shared more context in lecture that is not on the slides.</p>' +
+    '<p><b>Best practice:</b> review your class notes and talk with faculty about any topic you are unsure about.</p>' +
+    '<p>Think of this resource as a tool to help you decide how to spend your study time. Do not make this resource, or any AI resource, the only tool you use to prepare for your final exam.</p>' +
+    '<p><b>Your privacy:</b> your answers and scores are not collected, saved by us, or shared. They stay in this browser on your device. The site only counts visits anonymously, with no names or personal information.</p></div>' +
+    '<label class="agree"><input type="checkbox" id="agree"> I understand</label>' +
+    '<div class="navrow"><span></span><button class="primary" type="button" id="cont" disabled>Continue</button></div></section>';
+  var a = document.getElementById("agree"), c = document.getElementById("cont");
+  a.onchange = function () { c.disabled = !a.checked; };
+  c.onclick = function () {
+    if (!a.checked) return;
+    gc(CFG.id + "-disclaimer-ok");
+    var v = loadSaved();
+    if (validSaved(v) && (v.done || v.first.some(function (x) { return x !== null; }))) { S.screen = "resume"; S.saved = v; }
+    else beginAttempt();
+    render(); toTop();
+  };
+}
+
+function resumeScreen() {
+  var v = S.saved, n = v.first.filter(function (x) { return x !== null; }).length;
+  app.innerHTML = '<section class="sheet"><h2>' + esc(CFG.title) + '</h2>' +
+    '<p>' + (v.done ? "You finished this set on this device before." : "You have checked " + n + " of " + N + " questions in this set on this device.") + '</p>' +
+    '<div class="navrow"><button type="button" id="fresh">Start over</button><button class="primary" type="button" id="resume">' + (v.done ? "See your results" : "Resume where you left off") + '</button></div></section>';
+  document.getElementById("fresh").onclick = function () { beginAttempt(); render(); toTop(); };
+  document.getElementById("resume").onclick = function () {
+    S.first = v.first; S.answers = v.answers; S.round = v.round; S.retry = !!v.retry; S.cur = v.cur || 0; S.done = !!v.done; S.fired = v.fired; S.sel = null;
+    S.roundDone = {};
+    if (S.retry) S.round.forEach(function (i) { if (S.answers[i] !== null && v.roundDone && v.roundDone[i]) S.roundDone[i] = true; });
+    S.screen = S.done && !S.retry ? "results" : "quiz";
+    if (S.screen === "quiz") fire("start");
+    render(); toTop();
+  };
+}
+
+function beginAttempt() {
+  S = freshAttempt(); S.screen = "quiz";
+  fire("start"); save();
+}
+
+function gridHtml() {
+  var h = '<div class="grid">';
+  QS.forEach(function (q, i) {
+    var c = [], a = shownAnswer(i), out = S.retry && S.round.indexOf(i) < 0;
+    if (a !== null) c.push(a === q.correct ? "r-ok" : "r-bad");
+    if (out) c.push("skip");
+    if (S.screen === "quiz" && i === S.cur) c.push("cur");
+    var st = a === null ? "not answered" : (a === q.correct ? "correct" : "missed");
+    h += '<button type="button" class="' + c.join(" ") + '" data-go="' + i + '" aria-label="Question ' + (i + 1) + ', ' + st + '">' + (i + 1) + '</button>';
+  });
+  return h + '</div>';
+}
+function bindGrid() { Array.prototype.forEach.call(document.querySelectorAll("[data-go]"), function (b) { b.onclick = function () { S.cur = +b.getAttribute("data-go"); S.sel = null; S.screen = "quiz"; save(); render(); toTop(); }; }); }
+
+function nextUnanswered() { for (var k = 0; k < S.round.length; k++) { if (!isCheckedInRound(S.round[k])) return S.round[k]; } return -1; }
+
+function quizScreen() {
+  var i = S.cur, q = QS[i], a = shownAnswer(i), done = a !== null, inRound = S.round.indexOf(i) >= 0;
+  var cnt = roundAnswered(), tot = S.round.length;
+  var h = '<section class="sheet"><div class="qhead"><span class="qnum">Question ' + (i + 1) + ' of ' + N + '</span><span class="meta">' + (S.retry ? "Retry round: " : "") + cnt + ' of ' + tot + ' checked</span></div>' +
+    '<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="' + tot + '" aria-valuenow="' + cnt + '"><i style="width:' + pctOf(cnt, tot) + '%"></i></div>' +
+    '<p class="stem">' + esc(q.stem) + '</p>';
+  if (!done && !inRound) {
+    h += '<p class="meta">This question is not part of the retry round.</p>';
+  }
+  if (!done) {
+    q.options.forEach(function (o, j) { h += '<button type="button" class="opt' + (S.sel === j ? " sel" : "") + '" data-opt="' + j + '" aria-pressed="' + (S.sel === j) + '"' + (inRound ? "" : " disabled") + '><span class="let">' + LET[j] + '</span><span class="txt">' + esc(o) + '</span></button>'; });
+  } else {
+    q.options.forEach(function (o, j) {
+      var c = j === q.correct ? " correct" : (j === a ? " wrongpick" : "");
+      var tag = j === q.correct ? " (correct answer)" : (j === a ? " (your answer)" : "");
+      h += '<div class="opt' + c + '"><span class="let">' + LET[j] + '</span><span class="txt">' + esc(o) + '<b>' + tag + '</b></span></div>';
+    });
+    var ok = a === q.correct;
+    h += '<div class="callout' + (ok ? " ok" : "") + '" id="verdict"><b>' + (ok ? "Correct." : "Not quite. The answer is " + LET[q.correct] + ".") + '</b></div>' +
+      '<p><span class="meta">Lecture:</span> <span class="pill" id="lec">' + esc(q.lec) + '</span></p>' +
+      '<div class="why"><b>Why ' + LET[q.correct] + '. ' + esc(q.options[q.correct]) + ' is correct:</b> ' + esc(q.why) + '</div>';
+    if (!ok) h += '<div class="pick"><b>Why your answer, ' + LET[a] + '. ' + esc(q.options[a]) + ', misses:</b> ' + esc(q.wrong[a]) + '</div>';
+    h += '<details class="others" id="others"><summary>Why the other options miss</summary>';
+    q.options.forEach(function (o, j) { if (j !== q.correct) h += '<p><b>' + LET[j] + '. ' + esc(o) + ':</b> ' + esc(q.wrong[j]) + '</p>'; });
+    h += '</details>';
+  }
+  var nu = nextUnanswered(), pos = S.round.indexOf(i);
+  h += '<div class="navrow"><span></span>';
+  if (!done && inRound) h += '<button type="button" class="primary" id="check"' + (S.sel === null ? " disabled" : "") + '>Check answer</button>';
+  else if (nu < 0) h += '<button type="button" class="teal" id="finish">See results</button>';
+  else h += '<button type="button" class="primary" id="next">Next question</button>';
+  h += '</div></section>' +
+    '<section class="sheet"><h3 style="margin-top:0">Question navigator</h3>' + gridHtml() +
+    '<div class="legend">Green = correct, red = missed. Select a number to go to that question.</div></section>';
+  app.innerHTML = h;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-opt]"), function (b) { b.onclick = function () { S.sel = +b.getAttribute("data-opt"); render(); }; });
+  var ck = document.getElementById("check");
+  if (ck) ck.onclick = function () {
+    if (S.sel === null) return;
+    S.answers[i] = S.sel;
+    if (!S.retry) S.first[i] = S.sel; else S.roundDone[i] = true;
+    S.sel = null; save(); render();
+  };
+  var nx = document.getElementById("next");
+  if (nx) nx.onclick = function () {
+    var target = -1;
+    for (var k = pos + 1; k < S.round.length; k++) { if (!isCheckedInRound(S.round[k])) { target = S.round[k]; break; } }
+    if (target < 0) target = nu;
+    S.cur = target; S.sel = null; save(); render(); toTop();
+  };
+  var fn = document.getElementById("finish");
+  if (fn) fn.onclick = finish;
+  bindGrid();
+}
+
+function finish() {
+  S.done = true; S.screen = "results"; S.sel = null;
+  if (!S.fired.complete) { var R = score(); fire("complete"); fire("score-" + band(R.pct)); }
+  if (S.retry) S.lastRetry = { right: S.round.filter(function (i) { return S.answers[i] === QS[i].correct; }).length, n: S.round.length };
+  S.retry = false; S.round = allIdx(); S.roundDone = {};
+  save(); render(); toTop();
+}
+
+function resultsScreen() {
+  var R = score(), miss = stillMissed();
+  var h = '<section class="sheet"><h2>Your results</h2><div class="big" id="score">' + R.right + ' of ' + N + ' (' + R.pct + '%)</div>' +
+    '<p class="meta">First try on each question.' + (R.now !== R.right ? ' After retrying missed questions: ' + R.now + ' of ' + N + '.' : '') + '</p>';
+  if (S.lastRetry) h += '<p class="meta">Last retry round: ' + S.lastRetry.right + ' of ' + S.lastRetry.n + ' correct.</p>';
+  if (R.review.length) {
+    h += '<div class="callout" id="review"><b>Review these lectures</b><ul>';
+    R.review.forEach(function (l) { h += '<li>' + esc(l) + ' (' + R.byLec[l].right + ' of ' + R.byLec[l].n + ')</li>'; });
+    h += '</ul></div>';
+  } else h += '<div class="callout ok" id="review"><b>No misses in this set.</b> Try the other set for this week to keep testing yourself.</div>';
+  h += '<h3>Score by lecture</h3><table id="bylec"><tr><th class="c1">Lecture</th><th class="num c2">Score</th></tr>';
+  R.order.forEach(function (l) { var r = R.byLec[l]; h += '<tr class="' + (r.right < r.n ? "low" : "") + '"><td>' + esc(l) + '</td><td class="num">' + r.right + ' / ' + r.n + '</td></tr>'; });
+  h += '</table>' +
+    '<h3>What to do next</h3><ol class="steps"><li><b>Go back to the lectures listed above.</b> Check those topics against your class notes and bring questions to faculty.</li>' +
+    '<li><b>Retry your misses.</b> Read the last line of the question first, then read the case looking for the clues it asks about.</li>' +
+    '<li><b>Try the other set.</b> It covers the same week with new questions.</li></ol>' +
+    '<div class="navrow"><button type="button" id="again">Start over</button>' + (miss.length ? '<button type="button" class="primary" id="retry">Retry missed questions only (' + miss.length + ')</button>' : '<span></span>') + '</div>' +
+    '<div class="links"><a href="' + CFG.other + '">' + esc(CFG.otherLabel) + '</a><a href="index.html">All weekly sets</a></div></section>' +
+    '<section class="sheet"><h3 style="margin-top:0">Review any question</h3>' + gridHtml() + '<div class="legend">Green = correct, red = missed. Select a number to see the question and explanation.</div></section>';
+  app.innerHTML = h;
+  var rt = document.getElementById("retry");
+  if (rt) rt.onclick = function () {
+    S.round = stillMissed(); S.retry = true; S.roundDone = {}; S.done = false; S.cur = S.round[0]; S.sel = null; S.screen = "quiz"; S.lastRetry = null;
+    save(); render(); toTop();
+  };
+  document.getElementById("again").onclick = function () { beginAttempt(); render(); toTop(); };
+  bindGrid();
+}
+
+function render() {
+  if (S.screen === "disclaimer") disclaimerScreen();
+  else if (S.screen === "resume") resumeScreen();
+  else if (S.screen === "quiz") quizScreen();
+  else resultsScreen();
+}
+render();
+</script>
+<script data-goatcounter="https://learningwithdra.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

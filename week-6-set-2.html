@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="author" content="Dr. Renae Azziz">
+<title>Week 6 Systems 4 IIO: Set 2 | T4 Weekly Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root {
+  --navy:#14294B; --teal:#1F7A8C; --aqua:#E8F4F6; --yellow:#F5C518; --ink:#16202E; --muted:#4F5D6E; --rule:#C9D6DD;
+  --bg:#FBFCFC; --paper:#FFFFFF; --on:#FFFFFF; --red:#B8392F; --redbg:#FBECEA; --green:#2E7D4F; --greenbg:#E7F3EC;
+  --serif:Caladea, Cambria, Georgia, serif; --sans:"Source Sans 3", "Segoe UI", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --navy:#A9C7E8; --teal:#62B7C8; --aqua:#1A3140; --ink:#E4EAF0; --muted:#A6B4C2; --rule:#33465C;
+    --bg:#0F1826; --paper:#14202F; --on:#0F1826; --red:#F0948A; --redbg:#3A1F1E; --green:#86CDA2; --greenbg:#17301F;
+  }
+}
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; font-family:var(--serif); color:var(--ink); background:var(--bg); font-size:17px; line-height:1.55; overflow-wrap:break-word; }
+header { background:var(--bg); border-bottom:3px solid var(--navy); position:sticky; top:0; z-index:5; }
+.hwrap { max-width:760px; margin:0 auto; padding:10px 16px 9px; }
+.kicker { font-family:var(--sans); font-size:13px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--teal); text-decoration:none; }
+header h1 { font-size:21px; margin:0; color:var(--navy); line-height:1.25; }
+main { max-width:760px; margin:0 auto; padding:18px 16px 32px; }
+section.sheet { background:var(--paper); border:1px solid var(--rule); border-radius:2px; padding:22px 24px; margin-bottom:18px; }
+h2 { color:var(--navy); margin:0 0 12px; font-size:26px; line-height:1.25; }
+h3 { color:var(--navy); margin:22px 0 8px; font-size:19px; padding-bottom:4px; border-bottom:1px solid var(--rule); }
+p { margin:0 0 12px; }
+a { color:var(--teal); font-weight:600; }
+button, .btn { font-family:var(--sans); font-size:16px; font-weight:600; border-radius:3px; border:1px solid var(--navy); background:var(--paper); color:var(--navy); padding:9px 16px; cursor:pointer; line-height:1.3; text-decoration:none; display:inline-block; text-align:center; }
+button.primary { background:var(--navy); color:var(--on); }
+button.teal { background:var(--teal); border-color:var(--teal); color:var(--on); }
+button:disabled { opacity:.4; cursor:default; }
+button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible { outline:3px solid var(--yellow); outline-offset:2px; }
+ol.steps { padding-left:22px; }
+ol.steps li { margin-bottom:8px; }
+.notice { border-left:4px solid var(--yellow); background:var(--aqua); padding:14px 16px; margin:0 0 16px; }
+.notice p:last-child { margin-bottom:0; }
+.agree { font-family:var(--sans); font-size:17px; font-weight:600; display:flex; align-items:center; gap:10px; margin:6px 0 4px; cursor:pointer; }
+.agree input { width:22px; height:22px; margin:0; accent-color:var(--navy); }
+.qhead { display:flex; justify-content:space-between; align-items:baseline; gap:6px 12px; flex-wrap:wrap; margin-bottom:8px; }
+.qnum { color:var(--navy); font-weight:700; font-size:21px; }
+.meta { font-family:var(--sans); color:var(--muted); font-size:14px; }
+.prog { height:8px; background:var(--aqua); border:1px solid var(--rule); overflow:hidden; margin:0 0 14px; }
+.prog i { display:block; height:100%; background:var(--teal); }
+.stem { margin:0 0 16px; padding-top:10px; border-top:1px solid var(--rule); white-space:pre-wrap; }
+.opt { display:flex; align-items:flex-start; gap:12px; width:100%; text-align:left; border:1px solid var(--rule); background:var(--paper); color:var(--ink); border-radius:3px; padding:10px 12px; margin-bottom:8px; font-family:var(--serif); font-weight:400; font-size:inherit; }
+.opt .let { flex:0 0 30px; height:30px; border:1px solid var(--navy); border-radius:50%; color:var(--navy); font-family:var(--sans); font-weight:700; display:flex; align-items:center; justify-content:center; }
+.opt.sel { border-color:var(--navy); background:var(--aqua); box-shadow:inset 3px 0 0 var(--navy); }
+.opt.sel .let { background:var(--navy); color:var(--on); }
+.opt.correct { border-color:var(--green); background:var(--greenbg); }
+.opt.correct .let { background:var(--green); border-color:var(--green); color:var(--on); }
+.opt.wrongpick { border-color:var(--red); background:var(--redbg); }
+.opt.wrongpick .let { background:var(--red); border-color:var(--red); color:var(--on); }
+.opt .txt { padding-top:2px; min-width:0; }
+.navrow { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-top:16px; }
+.grid { display:grid; grid-template-columns:repeat(15, minmax(0, 1fr)); gap:5px; }
+.grid button { padding:6px 0; font-size:14px; font-weight:600; min-width:0; }
+.grid button.cur { outline:3px solid var(--teal); outline-offset:1px; }
+.grid button.r-ok { background:var(--greenbg); border-color:var(--green); color:var(--green); }
+.grid button.r-bad { background:var(--redbg); border-color:var(--red); color:var(--red); }
+.grid button.skip { opacity:.45; }
+.legend { font-family:var(--sans); font-size:14px; color:var(--muted); margin-top:8px; }
+.big { font-size:42px; font-weight:700; color:var(--navy); line-height:1.2; margin-bottom:6px; }
+table { table-layout:fixed; border-collapse:collapse; width:100%; font-size:16px; margin-bottom:10px; }
+th { font-family:var(--sans); font-size:14px; text-transform:uppercase; letter-spacing:.04em; color:var(--navy); text-align:left; padding:6px 8px; border-bottom:2px solid var(--navy); }
+td { border-bottom:1px solid var(--rule); padding:7px 8px; vertical-align:top; }
+td.num, th.num { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+th.c1 { width:70%; } th.c2 { width:30%; }
+tr.low td { background:var(--redbg); }
+tr.low td:first-child { box-shadow:inset 4px 0 0 var(--red); }
+.callout { border:1px solid var(--red); background:var(--redbg); padding:12px 14px; margin:12px 0; }
+.callout b { color:var(--red); }
+.callout.ok { border-color:var(--green); background:var(--greenbg); }
+.callout.ok b { color:var(--green); }
+.callout ul { margin:6px 0 0; padding-left:20px; }
+.why { background:var(--aqua); border-left:4px solid var(--navy); padding:12px 14px; margin-top:12px; }
+.why b { color:var(--navy); }
+.pick { border:1px solid var(--red); border-left-width:4px; padding:12px 14px; margin-top:10px; }
+details.others { margin-top:12px; }
+details.others summary { cursor:pointer; font-family:var(--sans); font-weight:600; color:var(--navy); }
+details.others p { margin:10px 0 0; }
+.pill { display:inline-block; font-family:var(--sans); border:1px solid var(--teal); color:var(--teal); border-radius:2px; padding:1px 8px; font-size:14px; font-weight:600; }
+.links { font-family:var(--sans); font-size:16px; margin:16px 0 0; display:flex; gap:8px 18px; flex-wrap:wrap; }
+.hidden { display:none !important; }
+footer { max-width:760px; margin:0 auto; text-align:center; color:var(--muted); font-size:14px; padding:14px 16px 28px; border-top:1px solid var(--rule); }
+@media (max-width:600px) {
+  body { font-size:16px; }
+  .grid { grid-template-columns:repeat(8, minmax(0, 1fr)); }
+  h2 { font-size:22px; }
+  .big { font-size:34px; }
+  section.sheet { padding:16px 14px; }
+  .navrow button { flex:1 1 40%; }
+  header h1 { font-size:18px; }
+  table { font-size:15px; }
+}
+@media print {
+  header { position:static; }
+  .navrow, .grid, .legend, .prog { display:none !important; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap"><a class="kicker" href="index.html">T4 Weekly Practice</a><h1>Week 6 Systems 4 IIO: Set 2</h1></div>
+</header>
+<main id="app"></main>
+<footer>Question design framework by Dr. R. Azziz, Board Review Strategist, SGU SVM. Study tool only.</footer>
+<script>
+var CFG = {"id":"w6s2","title":"Week 6 Systems 4 IIO: Set 2","other":"week-6-set-1.html","otherLabel":"Try Set 1 for Week 6"};
+var QS = [{"lec":"Public Health 2","stem":"A multistate outbreak of human salmonellosis is traced to eggs from one layer operation. The hens look healthy, and Salmonella Enteritidis is isolated from eggs, litter, and environmental swabs. Investigators conclude that infection is passing from hens into the eggs they lay. The producer wants to stop this route of spread when the flock is replaced. Which of the following measures most directly addresses it?","options":["Rodent control","SE-free parent stock","Refrigerating eggs","Egg pasteurization","Environmental sampling"],"correct":1,"why":"Infection passing from hen to egg is vertical transmission, which the lecture lists for Salmonella Enteritidis in poultry. Infected birds are often asymptomatic, as these hens are. The lecture's first egg-safety measures are that egg-type breeders must be free from Enteritidis and that layers are obtained from clean parent stock, which keeps the replacement flock from starting out infected. Biosecurity, rodent control, egg and environmental testing, diversion to pasteurization, and refrigeration are the other layers of control.","wrong":{"0":"Rodent control is on the lecture's prevention list, because infected rodents contaminate the environment. It addresses environmental spread, not hen-to-egg transmission.","2":"Refrigerating eggs is a lecture control measure for egg safety. It acts after the egg is laid and does not stop infected hens from passing Salmonella into eggs.","3":"Diverting eggs to pasteurization protects consumers. It does nothing to stop infection in the flock.","4":"Testing eggs and environmental samples is part of the lecture's plan. Testing detects infection; it does not prevent vertical transmission."}},{"lec":"Antimicrobial Stewardship","stem":"A small farm raises ducks that are sold for meat at a local market. Several ducks develop respiratory signs, and the owner asks the veterinarian, who has a valid VCPR with the farm, to treat them with oseltamivir, a neuraminidase inhibitor left over from a family member's influenza prescription. FARAD could be consulted for a withdrawal interval. Which of the following best describes the status of this drug for these ducks?","options":["Allowed under a valid VCPR","Allowed with a FARAD interval","Prohibited only in chickens","Prohibited in ducks","Restricted only in lactating animals"],"correct":3,"why":"The lecture lists adamantanes and neuraminidase inhibitors among drugs prohibited or restricted for ELDU in food animals. They are used to treat or prevent influenza A in humans and are prohibited in chickens, turkeys, and ducks. A valid VCPR and a FARAD interval cannot make a prohibited use legal. Detection of prohibited residues in carcasses is a regulatory violation that must be reported to the FDA.","wrong":{"0":"A valid VCPR is the first requirement for legal ELDU, which makes this tempting. It does not override a prohibition.","1":"A science-based withdrawal interval is required for legal ELDU. No withdrawal interval makes a prohibited drug acceptable.","2":"Chickens are on the list, which makes this a near miss. The prohibition covers chickens, turkeys, and ducks.","4":"Lactation-based restrictions appear on the slides for sulfonamides in dairy cattle. The neuraminidase inhibitor prohibition is by poultry species."}},{"lec":"Mast Cell Tumors","stem":"A 6-year-old neutered male boxer had a dermal mast cell tumor removed with complete margins. Histopathology reports a high-grade (Grade III) tumor. The owner has already agreed to staging and post-operative chemotherapy. She asks whether a prognostic panel (Ki67, AgNOR, and c-kit mutation status) should be run to decide between toceranib and vinblastine. Which of the following is the most accurate response?","options":["It will not predict drug response","It will choose toceranib if c-kit is mutated","Breed outweighs the panel","It replaces histologic grade","Ki67 measures division speed"],"correct":0,"why":"The lecture says prognostic panels give more information on expected behavior and should be run only if they will change what you recommend, such as staging and chemotherapy versus none. They will not predict response to therapy, based on a study comparing toceranib with vinblastine. This owner has already chosen staging and chemotherapy, so the panel would not change the plan. Grade remains the key prognostic factor for dermal MCT.","wrong":{"1":"c-kit status is part of the panel, which makes this sound logical. The lecture states the panel will not predict response to toceranib versus vinblastine.","2":"Boxers often have lower-grade tumors, which tempts people to rely on breed. The lecture stresses that grade is still more prognostic than breed.","3":"The panel adds information but does not replace grade. The lecture says grade is still used for dermal MCT, with a panel only if needed.","4":"Ki67 is on the panel, but the lecture defines it as the number of cells dividing. AgNOR reflects the speed of division."}},{"lec":"Systemic Fungal Infections","stem":"A 4-year-old intact male boxer living in Phoenix, Arizona, has a 6-week history of cough, fever, weight loss, and chronic right forelimb lameness. Thoracic radiographs show perihilar lymphadenopathy. The new cage-side IMMY test is positive, and coccidioidomycosis is diagnosed. He is stable and will be treated as an outpatient with an azole. The owner asks how long treatment will last. Which of the following is the most appropriate plan?","options":["Until clinical signs resolve","2 months past sign resolution","4-6 months beyond clinical cure","4-6 months, stopping when signs resolve","One treatment"],"correct":2,"why":"A young, intact male, medium to large outdoor dog in Arizona with cough, perihilar lymphadenopathy, and chronic lameness fits coccidioidomycosis. The lecture says to treat all dogs, because of historically high mortality, with azoles for outpatients and amphotericin B lipid complex if life threatening. Treatment continues for a minimum of 4-6 months beyond clinical cure, because relapse is common. If dogs get sick, 25% will disseminate and die.","wrong":{"0":"\"Continue until no clinical signs\" is the lecture's blastomycosis rule. For coccidioidomycosis, treatment goes well beyond clinical cure because relapse is common.","1":"Treating 2 months past resolution of signs is the cryptococcosis rule. Coccidioidomycosis needs at least 4-6 months beyond clinical cure.","3":"Itraconazole for 4-6 months with resolution of signs is the histoplasmosis plan. Coccidioidomycosis requires the 4-6 months to come after clinical cure.","4":"A single treatment cures most dogs with nasal aspergillosis (85% after 1 topical treatment). It does not apply to disseminated coccidioidomycosis."}},{"lec":"Public Health 3","stem":"A dairy herd in a state that is free of bovine TB has had confirmed paratuberculosis (Johne's disease) for several years. On routine caudal fold tuberculin testing, 8 cows are TB responders. All 8 are sent to slaughter, where no granulomatous lesions are found, and culture for Mycobacterium bovis is negative for every cow. Which of the following best explains the positive CFT results?","options":["Early M. bovis infection","Suppressed immunity","Reading at 72 hours","Spillover from white-tailed deer","Johne's disease exposure"],"correct":4,"why":"The lecture lists exposure to other Mycobacterium spp. as a cause of false positives on the CFT, naming M. avium subsp. paratuberculosis (Johne's disease) and atypical environmental mycobacteria. Negative culture, the gold standard, in all 8 responders supports false positives. The CFT result is only presumptive for exposure to Mycobacterium spp., which is why responders need further testing.","wrong":{"0":"Early infection is a CFT error the lecture lists, which makes it tempting. It causes false negatives, before the animal mounts a detectable cell-mediated response, not false positives.","1":"Suppressed immunity is also on the lecture's list of CFT errors. It causes false negatives, not false positives.","2":"About 72 hours is the correct reading time on the slide. Correct technique does not create false positives.","3":"White-tailed deer are the lecture's Michigan wildlife reservoir, a source of true M. bovis infection. These cows had no lesions and negative M. bovis culture."}},{"lec":"Meat Inspection","stem":"You are the public health veterinarian at a beef plant reviewing stunning with a penetrating captive bolt. You watch several steers immediately after the stun, before shackling, to make sure each one was rendered insensible on the first application. Which of the following findings in a stunned steer indicates an effective stun?","options":["Eyes tracking movement","Righting reflex","Rhythmic breathing","Vocalizing","Absent corneal reflex"],"correct":4,"why":"The lecture lists the signs of an unconscious animal after effective stunning: immediate collapse, no eye movement or tracking, floppy ears, head, and neck, no corneal reflex (no blink response), and absence of rhythmic breathing. The Humane Slaughter Act of 1978 requires that animals be rendered insensible to pain on the first application of the stunning device before being shackled, hoisted, or bled.","wrong":{"0":"Eye movement can look like a reflex rather than awareness. The lecture lists eye tracking or blinking as a sign of a conscious animal and a failed stun.","1":"A righting reflex can occur in a collapsed animal, which makes it seem minor. The lecture lists it as a sign of failed stunning.","2":"Breathing may seem expected because the heart keeps beating after a penetrating bolt. The lecture requires absence of rhythmic breathing for an effective stun.","3":"Vocalization is listed as a possible sign of a conscious animal, meaning the stun failed."}},{"lec":"CBL","stem":"A 3-year-old neutered male indoor-outdoor cat has a 2-day history of hiding and not eating. Rectal temperature is 104.6°F (reference interval 100-103.1°F), heart rate 172 beats/min, mucous membranes tacky, and there is a painful swelling with scabs over the right hindlimb. A presumptive diagnosis of cellulitis from a cat bite is made. The owner chooses outpatient care: a buprenorphine injection, SQ crystalloid fluids, and the first antibiotic tablet in the clinic, with medications to continue at home. Which of the following should be started only once the cat is eating?","options":["Buprenorphine injection","SQ crystalloid fluids","Oral NSAID","Oral antibiotic","Gabapentin"],"correct":2,"why":"In the CBL's treatment trial for a febrile cat with bite-wound cellulitis, SQ fluids, opioid analgesia, and antibiotics were all given straight away. The NSAID was a \"yes, but\": oral medication was given only after the SQ fluids had absorbed and the cat was eating. The outpatient plan dispensed oral Metacam to start in 6-8 hours if he started to eat. Appetite stimulants were \"not yet.\"","wrong":{"0":"Opioids are also analgesics, so they seem to share the NSAID's caution. The CBL gave buprenorphine by injection in the clinic at once.","1":"The cat's membranes are tacky, which is why fluids are given now. The CBL gave 200 mL SQ crystalloid in the clinic, before the NSAID.","3":"The antibiotic continues at home, which makes timing feel flexible. The CBL gave the first tablet in the clinic and dispensed 5 days, without waiting for appetite.","4":"Gabapentin was dispensed in the CBL plan, but in case the cat needed to come back for further investigation. Its use was not tied to eating."}},{"lec":"Prescribing in Livestock Species","stem":"A 4-H member's market lamb, which will be sold for slaughter after the county fair, has a superficial wire cut on the forelimb. The family's veterinarian has a valid VCPR and examined the lamb today. The owner asks whether she can apply a nitrofurazone wound ointment she has at home. Which of the following best describes this use?","options":["Permitted with a FARAD interval","Prohibited, including topical use","Permitted because sheep are minor","Permitted under a valid VCPR","Permitted if no approved drug exists"],"correct":1,"why":"Nitrofurazone is on the lecture's list of drugs prohibited for ELDU in the US (Group I), which covers all nitrofuran agents. ELDU of these drugs is not permitted ever in any food-producing animal species, because of human health concerns. The Antimicrobial Stewardship lecture adds that the nitrofuran prohibition includes topical use. A market lamb is a food animal, so the ointment cannot be used.","wrong":{"0":"A FARAD withdrawal interval is part of legal ELDU. It cannot legalize a drug on the prohibited list.","2":"Sheep are a minor species under the lecture's definition, which makes ELDU more common in them. The Group I prohibition applies to every food-producing species.","3":"A valid VCPR is the first gate of the decision tree. It does not override a prohibition.","4":"Lack of an approved drug is a condition for legal ELDU. The decision tree still stops if the drug is not allowed for ELDU in food animals."}},{"lec":"Public Health 2","stem":"A 34-year-old woman who has never eaten pork is diagnosed with cysticercosis after seizures lead to imaging of her brain. Screening of her household finds that a family member who recently returned from a region where pigs roam freely has taeniasis caused by Taenia solium. Which of the following is the most likely way the woman was infected?","options":["Ingesting T. solium eggs","Eating undercooked pork","Eating undercooked beef","Eating raw predator fish","Eating raw fish with larvae"],"correct":0,"why":"The lecture states that T. solium causes both taeniasis and cysticercosis in humans. Humans are accidental intermediate hosts and become infected by ingesting eggs, while swine are the natural intermediate host and humans are the definitive host. A household member with taeniasis sheds eggs in stool, so hand hygiene, sanitation, and finding persons with taeniasis are the lecture's intervention points.","wrong":{"1":"Undercooked pork is the classic T. solium source, which makes this tempting. Eating cysts in pork causes taeniasis (adult worms in the gut), and this woman never eats pork.","2":"Beef is the other Taenia source in the lecture. Cysticerci in undercooked beef cause T. saginata taeniasis, an adult worm in the human gut; human cysticercosis is described for T. solium.","3":"Raw or undercooked larger predator fish transmit Diphyllobothrium, the broad fish tapeworm, not T. solium.","4":"Raw fish containing larvae transmits Anisakis, whose definitive hosts are marine mammals. It is not linked to Taenia."}},{"lec":"Antimicrobial Stewardship","stem":"A 5-year-old spayed female German shepherd is admitted to the ICU with suspected septic peritonitis. She is depressed, rectal temperature is 104.4°F, heart rate 168 beats/min, and blood lactate is 5.8 mmol/L (reference interval less than 2.5 mmol/L). Samples are sent for culture and susceptibility, and parenteral antimicrobials are started while results are pending. Which of the following dosing approaches does the lecture recommend for this patient?","options":["High-end dose, long interval","Low-end dose, longest interval","Oral course for 7-10 days","High-end dose, short interval","Wait for culture results"],"correct":3,"why":"Overwhelming sepsis and life-threatening infection fall under the lecture's critical illness slide. Treatment is parenteral for at least 3-5 days, at the high end of the dosage range and the low end of the dosing interval. C&S is still performed, because in the ICU the antimicrobial is changed 35-45% of the time based on C&S. Empiric use is appropriate in emergencies while waiting for culture.","wrong":{"0":"A high-end dose is right, which makes this a near miss. The lecture pairs it with the low end of the dosing interval, meaning more frequent dosing.","1":"This is the reverse of the lecture's critical illness rule, which uses the high end of the dose range and the low end of the interval.","2":"7-10 days is the lecture's course for a simple infection in an immunocompetent patient. Critical illness calls for parenteral treatment.","4":"C&S is essential, but the lecture lists emergency treatment as an appropriate empiric use while waiting for results."}},{"lec":"Mast Cell Tumors","stem":"A 10-year-old neutered male golden retriever had a high-grade (Grade III) dermal mast cell tumor removed from the thigh with complete margins. Staging is negative, and the dog will start vinblastine and prednisone after surgery. The owner asks what side effects to watch for at home during the protocol. Which of the following best describes the toxicity profile the lecture lists for vinblastine?","options":["GI upset and marrow suppression","Esophageal stricture","Keratoconjunctivitis sicca","Nephrotoxicity and ototoxicity","Cartilage damage in young animals"],"correct":0,"why":"Vinblastine and prednisone is the lecture's post-operative protocol for high-risk MCT: 8 treatments over 12 weeks with a definitive end point, a median survival of 3.7 years, and 70% survival at 2 years post-op. The lecture lists vinblastine side effects as GI and bone marrow suppression. It also notes that vinblastine is a vesicant.","wrong":{"1":"Esophageal stricture is a drug toxicity from this week's antimicrobial lecture. It belongs to doxycycline in cats, not vinblastine.","2":"KCS is a well-known drug side effect on this week's slides. It is listed for sulfonamides.","3":"This pair is listed for aminoglycosides in the antimicrobial lecture, not for chemotherapy.","4":"Cartilage damage in young animals is an enrofloxacin side effect in the antimicrobial lecture."}},{"lec":"Systemic Fungal Infections","stem":"A 2-year-old intact male English pointer lives on a farm and spends much of his day in an old barn with a chicken coop and a bat roost. He has a 6-week history of diarrhea that began with mucus and straining and now includes large-volume watery stools, with fever and severe weight loss. Albumin is 1.9 g/dL (reference interval 2.5-3.9 g/dL), and total calcium is 12.8 mg/dL (reference interval 9.0-11.5 mg/dL). Which of the following is the most likely cause?","options":["Blastomyces dermatitidis","Coccidioides immitis","Cryptococcus neoformans","Aspergillus fumigatus","Histoplasma capsulatum"],"correct":4,"why":"Histoplasmosis outbreaks are associated with chicken coops, bird roosts, and bat habitats, and affected animals are usually younger than 4 years. Male pointers, Weimaraners, and Brittanys may be overrepresented. In dogs, GI signs often start as large intestinal diarrhea and progress to small intestinal signs, with fever, anorexia, and severe weight loss. Hypoalbuminemia and hypercalcemia are listed chemistry findings, and cytology is the key definitive test.","wrong":{"0":"Blastomycosis also affects young male sporting dogs and can cause hypercalcemia. The lecture ties it to water and to pulmonary, lymph node, eye, skin, and bone disease, not progressive diarrhea.","1":"Coccidioides causes disease in young intact male dogs too. It is acquired by inhalation in endemic areas such as California and Arizona and causes hilar lymphadenopathy and cough.","2":"Cryptococcus is linked to bird droppings, which fits the barn. It is the most common fungal infection of cats and mainly affects the nasal cavity, sinuses, skin, and lungs.","3":"Aspergillus is ubiquitous, so barn exposure seems to fit. The lecture describes nasal and frontal sinus disease in mesaticephalic and dolichocephalic dogs."}},{"lec":"Public Health 3","stem":"A state uses the same bovine TB screening test, with unchanged sensitivity and specificity, in two zones. Zone 1 surrounds a wildlife reservoir and has a TB prevalence of 30%. Zone 2 is far from wildlife and has a prevalence of 2%. A regulatory veterinarian compares how the results should be interpreted in each zone. Which of the following statements is correct?","options":["PPV is lower in Zone 1","Sensitivity is higher in Zone 1","NPV is the same in both zones","NPV is lower in Zone 1","PPV is the same in both zones"],"correct":3,"why":"The lecture states that predictive values are affected by the prevalence of disease: PPV increases with prevalence, and NPV decreases as prevalence increases. Its worked examples use the same test (sensitivity 95%, specificity 90%) and give NPV 99.8% at 5% prevalence but 98.6% at 20% prevalence. So the higher-prevalence Zone 1 has the lower NPV and the higher PPV.","wrong":{"0":"This reverses the rule. In the lecture's examples, PPV rose from 33.5% at 5% prevalence to 70.4% at 20% prevalence.","1":"Sensitivity is TP/(TP + FN), a property of the test. The lecture's examples keep sensitivity fixed at 95% across zones with different prevalence.","2":"NPV changes with prevalence. In the lecture's examples it fell from 99.8% to 98.6% as prevalence rose.","4":"PPV is the predictive value most affected by prevalence in the lecture's examples, rising as prevalence rises."}},{"lec":"Meat Inspection","stem":"A 6-year-old Holstein cow is delivered to a slaughter establishment. At ante-mortem inspection she is apprehensive and aggressive in the pen, overreacts to sound and touch, and is ataxic when moved. The owner reports she has lost weight over several months despite a normal appetite. The public health veterinarian suspects bovine spongiform encephalopathy. Which of the following is the correct disposition?","options":["Suspect, slaughtered separately","Condemned","Passed for slaughter","Passed, head condemned at post-mortem","U.S. Suspect with special post-mortem"],"correct":1,"why":"Behavioral change, hyperesthesia, ataxia, and weight loss despite a normal appetite are the lecture's clinical signs of BSE, a prion disease of cattle. Animals suspected of BSE must be strictly condemned and excluded from the food chain, because BSE is linked to variant Creutzfeldt-Jakob disease in humans. BSE is on the lecture's list of conditions requiring condemnation at ante-mortem inspection, with rabies, listeriosis, scrapie, heavy metal poisoning, and severe CNS disorders.","wrong":{"0":"Suspect status covers animals with abnormal signs needing further examination, which fits a first look. A suspected BSE case must be condemned, not slaughtered.","2":"About 99% of animals pass ante-mortem inspection. This cow has the neurologic signs of a condition that requires condemnation.","3":"Passing the carcass and condemning the head is the lecture's judgment for actinomycosis (lumpy jaw), not a CNS disease.","4":"U.S. Suspect status with a special post-mortem is how tuberculin reactors are handled. It does not apply to BSE."}},{"lec":"CBL","stem":"A 5-year-old intact male springer spaniel has a 4-day history of lethargy and hyporexia. Rectal temperature is 105.1°F (reference interval 100.2-102.8°F). A full physical exam, including rectal palpation of the prostate, fundic exam, and neurologic exam, finds no localizing signs. CBC shows mild neutrophilia, urinalysis is normal, and a 4Dx test is negative. A treatment trial is started, but at the 24-hour recheck he is still febrile and not eating. Which of the following is the most appropriate next step?","options":["Retrovirus testing","Appetite stimulant","Thoracic and abdominal radiographs","Withers pinch test","Add a second antimicrobial to the trial"],"correct":2,"why":"The CBL's plan for a dog with fever that does not respond to the treatment trial is to repeat the CBC, chemistry, and urinalysis, take chest and abdominal radiographs, and consider blood culture and arthrocentesis. In the CBL dog, the fever was eventually traced to a migrating grass seed foreign body, which shows why the search for a source continues. Rechecking at 24 hours is how the response to the trial is judged.","wrong":{"0":"Retrovirus testing is part of the CBL's fever workup, so it seems like a gap to fill. It is on the cat list, not the dog list.","1":"The dog is not eating, which makes this tempting. Appetite stimulants were \"not yet\" in the CBL; finding the source of fever comes first.","3":"The withers pinch test appears in the CBL's cow case, where it checks for cranial abdominal pain from hardware disease. It does not apply to a dog.","4":"Changing drugs feels like the next move after a failed trial. The CBL's non-response plan is more diagnostics, not another antimicrobial."}}];
+var LET = ["A", "B", "C", "D", "E"];
+var N = QS.length;
+
+function pctOf(right, n) { return n ? Math.round(100 * right / n) : 0; }
+function band(p) { return p < 50 ? "under-50" : (p < 70 ? "50-69" : (p < 85 ? "70-84" : "85-up")); }
+function gc(name) { try { if (window.goatcounter && window.goatcounter.count) { window.goatcounter.count({ path: name, title: name, event: true }); } } catch (e) {} }
+function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function toTop() { try { window.scrollTo(0, 0); } catch (e) {} }
+function blank() { var a = []; for (var i = 0; i < N; i++) a.push(null); return a; }
+function allIdx() { var a = []; for (var i = 0; i < N; i++) a.push(i); return a; }
+
+// first: first-try answer per question for this attempt; answers: latest answer (retries update it)
+// round: question indices in the current pass; fired: GoatCounter events already sent this attempt
+function freshAttempt() { return { first: blank(), answers: blank(), round: allIdx(), retry: false, cur: 0, sel: null, done: false, fired: {}, roundDone: {} }; }
+var S = freshAttempt();
+S.screen = "disclaimer";
+var KEY = "t4-weekly-" + CFG.id;
+function store(val) { try { window.localStorage.setItem(KEY, JSON.stringify(val)); } catch (e) {} }
+function loadSaved() { try { var v = window.localStorage.getItem(KEY); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+function save() { store({ first: S.first, answers: S.answers, round: S.round, retry: S.retry, cur: S.cur, done: S.done, fired: S.fired, roundDone: S.roundDone || {} }); }
+function validSaved(v) { return v && v.first && v.first.length === N && v.answers && v.answers.length === N && v.round && v.round.length && v.fired; }
+function fire(ev) { if (S.fired[ev]) return; S.fired[ev] = true; gc(CFG.id + "-" + ev); }
+
+function roundAnswered() { return S.round.filter(function (i) { return isCheckedInRound(i); }).length; }
+function isCheckedInRound(i) { return S.retry ? !!(S.roundDone && S.roundDone[i]) : S.first[i] !== null; }
+function shownAnswer(i) { return S.retry && S.round.indexOf(i) >= 0 && !(S.roundDone && S.roundDone[i]) ? null : S.answers[i]; }
+
+function score() {
+  var R = { right: 0, now: 0, byLec: {}, order: [] };
+  QS.forEach(function (q, i) {
+    var ok = S.first[i] === q.correct;
+    if (ok) R.right++;
+    if (S.answers[i] === q.correct) R.now++;
+    if (!R.byLec[q.lec]) { R.byLec[q.lec] = { right: 0, n: 0 }; R.order.push(q.lec); }
+    R.byLec[q.lec].n++; if (ok) R.byLec[q.lec].right++;
+  });
+  R.pct = pctOf(R.right, N);
+  R.review = R.order.filter(function (l) { return R.byLec[l].right < R.byLec[l].n; });
+  return R;
+}
+function stillMissed() { var m = []; QS.forEach(function (q, i) { if (S.answers[i] !== q.correct) m.push(i); }); return m; }
+
+var app = document.getElementById("app");
+
+function disclaimerScreen() {
+  app.innerHTML = '<section class="sheet"><h2>Before you start</h2><div class="notice">' +
+    '<p>This practice set is a resource to help you pinpoint where to spend more time fixing knowledge gaps.</p>' +
+    '<p>The questions are AI generated and based on the lecture slides. Faculty are the experts. They likely shared more context in lecture that is not on the slides.</p>' +
+    '<p><b>Best practice:</b> review your class notes and talk with faculty about any topic you are unsure about.</p>' +
+    '<p>Think of this resource as a tool to help you decide how to spend your study time. Do not make this resource, or any AI resource, the only tool you use to prepare for your final exam.</p>' +
+    '<p><b>Your privacy:</b> your answers and scores are not collected, saved by us, or shared. They stay in this browser on your device. The site only counts visits anonymously, with no names or personal information.</p></div>' +
+    '<label class="agree"><input type="checkbox" id="agree"> I understand</label>' +
+    '<div class="navrow"><span></span><button class="primary" type="button" id="cont" disabled>Continue</button></div></section>';
+  var a = document.getElementById("agree"), c = document.getElementById("cont");
+  a.onchange = function () { c.disabled = !a.checked; };
+  c.onclick = function () {
+    if (!a.checked) return;
+    gc(CFG.id + "-disclaimer-ok");
+    var v = loadSaved();
+    if (validSaved(v) && (v.done || v.first.some(function (x) { return x !== null; }))) { S.screen = "resume"; S.saved = v; }
+    else beginAttempt();
+    render(); toTop();
+  };
+}
+
+function resumeScreen() {
+  var v = S.saved, n = v.first.filter(function (x) { return x !== null; }).length;
+  app.innerHTML = '<section class="sheet"><h2>' + esc(CFG.title) + '</h2>' +
+    '<p>' + (v.done ? "You finished this set on this device before." : "You have checked " + n + " of " + N + " questions in this set on this device.") + '</p>' +
+    '<div class="navrow"><button type="button" id="fresh">Start over</button><button class="primary" type="button" id="resume">' + (v.done ? "See your results" : "Resume where you left off") + '</button></div></section>';
+  document.getElementById("fresh").onclick = function () { beginAttempt(); render(); toTop(); };
+  document.getElementById("resume").onclick = function () {
+    S.first = v.first; S.answers = v.answers; S.round = v.round; S.retry = !!v.retry; S.cur = v.cur || 0; S.done = !!v.done; S.fired = v.fired; S.sel = null;
+    S.roundDone = {};
+    if (S.retry) S.round.forEach(function (i) { if (S.answers[i] !== null && v.roundDone && v.roundDone[i]) S.roundDone[i] = true; });
+    S.screen = S.done && !S.retry ? "results" : "quiz";
+    if (S.screen === "quiz") fire("start");
+    render(); toTop();
+  };
+}
+
+function beginAttempt() {
+  S = freshAttempt(); S.screen = "quiz";
+  fire("start"); save();
+}
+
+function gridHtml() {
+  var h = '<div class="grid">';
+  QS.forEach(function (q, i) {
+    var c = [], a = shownAnswer(i), out = S.retry && S.round.indexOf(i) < 0;
+    if (a !== null) c.push(a === q.correct ? "r-ok" : "r-bad");
+    if (out) c.push("skip");
+    if (S.screen === "quiz" && i === S.cur) c.push("cur");
+    var st = a === null ? "not answered" : (a === q.correct ? "correct" : "missed");
+    h += '<button type="button" class="' + c.join(" ") + '" data-go="' + i + '" aria-label="Question ' + (i + 1) + ', ' + st + '">' + (i + 1) + '</button>';
+  });
+  return h + '</div>';
+}
+function bindGrid() { Array.prototype.forEach.call(document.querySelectorAll("[data-go]"), function (b) { b.onclick = function () { S.cur = +b.getAttribute("data-go"); S.sel = null; S.screen = "quiz"; save(); render(); toTop(); }; }); }
+
+function nextUnanswered() { for (var k = 0; k < S.round.length; k++) { if (!isCheckedInRound(S.round[k])) return S.round[k]; } return -1; }
+
+function quizScreen() {
+  var i = S.cur, q = QS[i], a = shownAnswer(i), done = a !== null, inRound = S.round.indexOf(i) >= 0;
+  var cnt = roundAnswered(), tot = S.round.length;
+  var h = '<section class="sheet"><div class="qhead"><span class="qnum">Question ' + (i + 1) + ' of ' + N + '</span><span class="meta">' + (S.retry ? "Retry round: " : "") + cnt + ' of ' + tot + ' checked</span></div>' +
+    '<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="' + tot + '" aria-valuenow="' + cnt + '"><i style="width:' + pctOf(cnt, tot) + '%"></i></div>' +
+    '<p class="stem">' + esc(q.stem) + '</p>';
+  if (!done && !inRound) {
+    h += '<p class="meta">This question is not part of the retry round.</p>';
+  }
+  if (!done) {
+    q.options.forEach(function (o, j) { h += '<button type="button" class="opt' + (S.sel === j ? " sel" : "") + '" data-opt="' + j + '" aria-pressed="' + (S.sel === j) + '"' + (inRound ? "" : " disabled") + '><span class="let">' + LET[j] + '</span><span class="txt">' + esc(o) + '</span></button>'; });
+  } else {
+    q.options.forEach(function (o, j) {
+      var c = j === q.correct ? " correct" : (j === a ? " wrongpick" : "");
+      var tag = j === q.correct ? " (correct answer)" : (j === a ? " (your answer)" : "");
+      h += '<div class="opt' + c + '"><span class="let">' + LET[j] + '</span><span class="txt">' + esc(o) + '<b>' + tag + '</b></span></div>';
+    });
+    var ok = a === q.correct;
+    h += '<div class="callout' + (ok ? " ok" : "") + '" id="verdict"><b>' + (ok ? "Correct." : "Not quite. The answer is " + LET[q.correct] + ".") + '</b></div>' +
+      '<p><span class="meta">Lecture:</span> <span class="pill" id="lec">' + esc(q.lec) + '</span></p>' +
+      '<div class="why"><b>Why ' + LET[q.correct] + '. ' + esc(q.options[q.correct]) + ' is correct:</b> ' + esc(q.why) + '</div>';
+    if (!ok) h += '<div class="pick"><b>Why your answer, ' + LET[a] + '. ' + esc(q.options[a]) + ', misses:</b> ' + esc(q.wrong[a]) + '</div>';
+    h += '<details class="others" id="others"><summary>Why the other options miss</summary>';
+    q.options.forEach(function (o, j) { if (j !== q.correct) h += '<p><b>' + LET[j] + '. ' + esc(o) + ':</b> ' + esc(q.wrong[j]) + '</p>'; });
+    h += '</details>';
+  }
+  var nu = nextUnanswered(), pos = S.round.indexOf(i);
+  h += '<div class="navrow"><span></span>';
+  if (!done && inRound) h += '<button type="button" class="primary" id="check"' + (S.sel === null ? " disabled" : "") + '>Check answer</button>';
+  else if (nu < 0) h += '<button type="button" class="teal" id="finish">See results</button>';
+  else h += '<button type="button" class="primary" id="next">Next question</button>';
+  h += '</div></section>' +
+    '<section class="sheet"><h3 style="margin-top:0">Question navigator</h3>' + gridHtml() +
+    '<div class="legend">Green = correct, red = missed. Select a number to go to that question.</div></section>';
+  app.innerHTML = h;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-opt]"), function (b) { b.onclick = function () { S.sel = +b.getAttribute("data-opt"); render(); }; });
+  var ck = document.getElementById("check");
+  if (ck) ck.onclick = function () {
+    if (S.sel === null) return;
+    S.answers[i] = S.sel;
+    if (!S.retry) S.first[i] = S.sel; else S.roundDone[i] = true;
+    S.sel = null; save(); render();
+  };
+  var nx = document.getElementById("next");
+  if (nx) nx.onclick = function () {
+    var target = -1;
+    for (var k = pos + 1; k < S.round.length; k++) { if (!isCheckedInRound(S.round[k])) { target = S.round[k]; break; } }
+    if (target < 0) target = nu;
+    S.cur = target; S.sel = null; save(); render(); toTop();
+  };
+  var fn = document.getElementById("finish");
+  if (fn) fn.onclick = finish;
+  bindGrid();
+}
+
+function finish() {
+  S.done = true; S.screen = "results"; S.sel = null;
+  if (!S.fired.complete) { var R = score(); fire("complete"); fire("score-" + band(R.pct)); }
+  if (S.retry) S.lastRetry = { right: S.round.filter(function (i) { return S.answers[i] === QS[i].correct; }).length, n: S.round.length };
+  S.retry = false; S.round = allIdx(); S.roundDone = {};
+  save(); render(); toTop();
+}
+
+function resultsScreen() {
+  var R = score(), miss = stillMissed();
+  var h = '<section class="sheet"><h2>Your results</h2><div class="big" id="score">' + R.right + ' of ' + N + ' (' + R.pct + '%)</div>' +
+    '<p class="meta">First try on each question.' + (R.now !== R.right ? ' After retrying missed questions: ' + R.now + ' of ' + N + '.' : '') + '</p>';
+  if (S.lastRetry) h += '<p class="meta">Last retry round: ' + S.lastRetry.right + ' of ' + S.lastRetry.n + ' correct.</p>';
+  if (R.review.length) {
+    h += '<div class="callout" id="review"><b>Review these lectures</b><ul>';
+    R.review.forEach(function (l) { h += '<li>' + esc(l) + ' (' + R.byLec[l].right + ' of ' + R.byLec[l].n + ')</li>'; });
+    h += '</ul></div>';
+  } else h += '<div class="callout ok" id="review"><b>No misses in this set.</b> Try the other set for this week to keep testing yourself.</div>';
+  h += '<h3>Score by lecture</h3><table id="bylec"><tr><th class="c1">Lecture</th><th class="num c2">Score</th></tr>';
+  R.order.forEach(function (l) { var r = R.byLec[l]; h += '<tr class="' + (r.right < r.n ? "low" : "") + '"><td>' + esc(l) + '</td><td class="num">' + r.right + ' / ' + r.n + '</td></tr>'; });
+  h += '</table>' +
+    '<h3>What to do next</h3><ol class="steps"><li><b>Go back to the lectures listed above.</b> Check those topics against your class notes and bring questions to faculty.</li>' +
+    '<li><b>Retry your misses.</b> Read the last line of the question first, then read the case looking for the clues it asks about.</li>' +
+    '<li><b>Try the other set.</b> It covers the same week with new questions.</li></ol>' +
+    '<div class="navrow"><button type="button" id="again">Start over</button>' + (miss.length ? '<button type="button" class="primary" id="retry">Retry missed questions only (' + miss.length + ')</button>' : '<span></span>') + '</div>' +
+    '<div class="links"><a href="' + CFG.other + '">' + esc(CFG.otherLabel) + '</a><a href="index.html">All weekly sets</a></div></section>' +
+    '<section class="sheet"><h3 style="margin-top:0">Review any question</h3>' + gridHtml() + '<div class="legend">Green = correct, red = missed. Select a number to see the question and explanation.</div></section>';
+  app.innerHTML = h;
+  var rt = document.getElementById("retry");
+  if (rt) rt.onclick = function () {
+    S.round = stillMissed(); S.retry = true; S.roundDone = {}; S.done = false; S.cur = S.round[0]; S.sel = null; S.screen = "quiz"; S.lastRetry = null;
+    save(); render(); toTop();
+  };
+  document.getElementById("again").onclick = function () { beginAttempt(); render(); toTop(); };
+  bindGrid();
+}
+
+function render() {
+  if (S.screen === "disclaimer") disclaimerScreen();
+  else if (S.screen === "resume") resumeScreen();
+  else if (S.screen === "quiz") quizScreen();
+  else resultsScreen();
+}
+render();
+</script>
+<script data-goatcounter="https://learningwithdra.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

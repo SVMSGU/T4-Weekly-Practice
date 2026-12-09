@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="author" content="Dr. Renae Azziz">
+<title>Week 4 Systems 4 IIO: Set 2 | T4 Weekly Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root {
+  --navy:#14294B; --teal:#1F7A8C; --aqua:#E8F4F6; --yellow:#F5C518; --ink:#16202E; --muted:#4F5D6E; --rule:#C9D6DD;
+  --bg:#FBFCFC; --paper:#FFFFFF; --on:#FFFFFF; --red:#B8392F; --redbg:#FBECEA; --green:#2E7D4F; --greenbg:#E7F3EC;
+  --serif:Caladea, Cambria, Georgia, serif; --sans:"Source Sans 3", "Segoe UI", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --navy:#A9C7E8; --teal:#62B7C8; --aqua:#1A3140; --ink:#E4EAF0; --muted:#A6B4C2; --rule:#33465C;
+    --bg:#0F1826; --paper:#14202F; --on:#0F1826; --red:#F0948A; --redbg:#3A1F1E; --green:#86CDA2; --greenbg:#17301F;
+  }
+}
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; font-family:var(--serif); color:var(--ink); background:var(--bg); font-size:17px; line-height:1.55; overflow-wrap:break-word; }
+header { background:var(--bg); border-bottom:3px solid var(--navy); position:sticky; top:0; z-index:5; }
+.hwrap { max-width:760px; margin:0 auto; padding:10px 16px 9px; }
+.kicker { font-family:var(--sans); font-size:13px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--teal); text-decoration:none; }
+header h1 { font-size:21px; margin:0; color:var(--navy); line-height:1.25; }
+main { max-width:760px; margin:0 auto; padding:18px 16px 32px; }
+section.sheet { background:var(--paper); border:1px solid var(--rule); border-radius:2px; padding:22px 24px; margin-bottom:18px; }
+h2 { color:var(--navy); margin:0 0 12px; font-size:26px; line-height:1.25; }
+h3 { color:var(--navy); margin:22px 0 8px; font-size:19px; padding-bottom:4px; border-bottom:1px solid var(--rule); }
+p { margin:0 0 12px; }
+a { color:var(--teal); font-weight:600; }
+button, .btn { font-family:var(--sans); font-size:16px; font-weight:600; border-radius:3px; border:1px solid var(--navy); background:var(--paper); color:var(--navy); padding:9px 16px; cursor:pointer; line-height:1.3; text-decoration:none; display:inline-block; text-align:center; }
+button.primary { background:var(--navy); color:var(--on); }
+button.teal { background:var(--teal); border-color:var(--teal); color:var(--on); }
+button:disabled { opacity:.4; cursor:default; }
+button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible { outline:3px solid var(--yellow); outline-offset:2px; }
+ol.steps { padding-left:22px; }
+ol.steps li { margin-bottom:8px; }
+.notice { border-left:4px solid var(--yellow); background:var(--aqua); padding:14px 16px; margin:0 0 16px; }
+.notice p:last-child { margin-bottom:0; }
+.agree { font-family:var(--sans); font-size:17px; font-weight:600; display:flex; align-items:center; gap:10px; margin:6px 0 4px; cursor:pointer; }
+.agree input { width:22px; height:22px; margin:0; accent-color:var(--navy); }
+.qhead { display:flex; justify-content:space-between; align-items:baseline; gap:6px 12px; flex-wrap:wrap; margin-bottom:8px; }
+.qnum { color:var(--navy); font-weight:700; font-size:21px; }
+.meta { font-family:var(--sans); color:var(--muted); font-size:14px; }
+.prog { height:8px; background:var(--aqua); border:1px solid var(--rule); overflow:hidden; margin:0 0 14px; }
+.prog i { display:block; height:100%; background:var(--teal); }
+.stem { margin:0 0 16px; padding-top:10px; border-top:1px solid var(--rule); white-space:pre-wrap; }
+.opt { display:flex; align-items:flex-start; gap:12px; width:100%; text-align:left; border:1px solid var(--rule); background:var(--paper); color:var(--ink); border-radius:3px; padding:10px 12px; margin-bottom:8px; font-family:var(--serif); font-weight:400; font-size:inherit; }
+.opt .let { flex:0 0 30px; height:30px; border:1px solid var(--navy); border-radius:50%; color:var(--navy); font-family:var(--sans); font-weight:700; display:flex; align-items:center; justify-content:center; }
+.opt.sel { border-color:var(--navy); background:var(--aqua); box-shadow:inset 3px 0 0 var(--navy); }
+.opt.sel .let { background:var(--navy); color:var(--on); }
+.opt.correct { border-color:var(--green); background:var(--greenbg); }
+.opt.correct .let { background:var(--green); border-color:var(--green); color:var(--on); }
+.opt.wrongpick { border-color:var(--red); background:var(--redbg); }
+.opt.wrongpick .let { background:var(--red); border-color:var(--red); color:var(--on); }
+.opt .txt { padding-top:2px; min-width:0; }
+.navrow { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-top:16px; }
+.grid { display:grid; grid-template-columns:repeat(15, minmax(0, 1fr)); gap:5px; }
+.grid button { padding:6px 0; font-size:14px; font-weight:600; min-width:0; }
+.grid button.cur { outline:3px solid var(--teal); outline-offset:1px; }
+.grid button.r-ok { background:var(--greenbg); border-color:var(--green); color:var(--green); }
+.grid button.r-bad { background:var(--redbg); border-color:var(--red); color:var(--red); }
+.grid button.skip { opacity:.45; }
+.legend { font-family:var(--sans); font-size:14px; color:var(--muted); margin-top:8px; }
+.big { font-size:42px; font-weight:700; color:var(--navy); line-height:1.2; margin-bottom:6px; }
+table { table-layout:fixed; border-collapse:collapse; width:100%; font-size:16px; margin-bottom:10px; }
+th { font-family:var(--sans); font-size:14px; text-transform:uppercase; letter-spacing:.04em; color:var(--navy); text-align:left; padding:6px 8px; border-bottom:2px solid var(--navy); }
+td { border-bottom:1px solid var(--rule); padding:7px 8px; vertical-align:top; }
+td.num, th.num { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+th.c1 { width:70%; } th.c2 { width:30%; }
+tr.low td { background:var(--redbg); }
+tr.low td:first-child { box-shadow:inset 4px 0 0 var(--red); }
+.callout { border:1px solid var(--red); background:var(--redbg); padding:12px 14px; margin:12px 0; }
+.callout b { color:var(--red); }
+.callout.ok { border-color:var(--green); background:var(--greenbg); }
+.callout.ok b { color:var(--green); }
+.callout ul { margin:6px 0 0; padding-left:20px; }
+.why { background:var(--aqua); border-left:4px solid var(--navy); padding:12px 14px; margin-top:12px; }
+.why b { color:var(--navy); }
+.pick { border:1px solid var(--red); border-left-width:4px; padding:12px 14px; margin-top:10px; }
+details.others { margin-top:12px; }
+details.others summary { cursor:pointer; font-family:var(--sans); font-weight:600; color:var(--navy); }
+details.others p { margin:10px 0 0; }
+.pill { display:inline-block; font-family:var(--sans); border:1px solid var(--teal); color:var(--teal); border-radius:2px; padding:1px 8px; font-size:14px; font-weight:600; }
+.links { font-family:var(--sans); font-size:16px; margin:16px 0 0; display:flex; gap:8px 18px; flex-wrap:wrap; }
+.hidden { display:none !important; }
+footer { max-width:760px; margin:0 auto; text-align:center; color:var(--muted); font-size:14px; padding:14px 16px 28px; border-top:1px solid var(--rule); }
+@media (max-width:600px) {
+  body { font-size:16px; }
+  .grid { grid-template-columns:repeat(8, minmax(0, 1fr)); }
+  h2 { font-size:22px; }
+  .big { font-size:34px; }
+  section.sheet { padding:16px 14px; }
+  .navrow button { flex:1 1 40%; }
+  header h1 { font-size:18px; }
+  table { font-size:15px; }
+}
+@media print {
+  header { position:static; }
+  .navrow, .grid, .legend, .prog { display:none !important; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap"><a class="kicker" href="index.html">T4 Weekly Practice</a><h1>Week 4 Systems 4 IIO: Set 2</h1></div>
+</header>
+<main id="app"></main>
+<footer>Question design framework by Dr. R. Azziz, Board Review Strategist, SGU SVM. Study tool only.</footer>
+<script>
+var CFG = {"id":"w4s2","title":"Week 4 Systems 4 IIO: Set 2","other":"week-4-set-1.html","otherLabel":"Try Set 1 for Week 4"};
+var QS = [{"lec":"Morphologic Diagnosis","stem":"A pathology report on an adult goat with chronic weight loss lists four lines: (1) \"Diffuse, severe, chronic, granulomatous enteritis\"; (2) \"Mycobacterial enteritis\"; (3) \"Mycobacterium avium subsp. paratuberculosis\"; (4) \"Johne's disease.\" Which of the following correctly identifies line 2?","options":["Morphologic diagnosis","Etiologic diagnosis","Etiology","Disease name","Differential diagnosis"],"correct":1,"why":"An etiologic diagnosis combines the causative agent with the site or type of lesion, as in \"mycobacterial enteritis.\" Line 1 is the morphologic diagnosis (what it looks like), line 3 is the etiology (the agent only), and line 4 is the disease name. These are the lecture's own examples.","wrong":{"0":"The morphologic diagnosis is line 1. It describes severity, duration, distribution, exudate, and tissue, without naming the cause.","2":"Etiology is the agent alone, with no organ or lesion information (line 3).","3":"The disease name is the commonly accepted name, Johne's disease (line 4).","4":"A differential diagnosis is a list of possible causes, not a single pathology line."}},{"lec":"Common Immune-Mediated Diseases","stem":"A 5-year-old spayed female Jack Russell Terrier has collapsed. PCV is 10% (RI 35-55%) with 180,000/µL reticulocytes, and total bilirubin is 3.6 mg/dL (RI 0.1-1.0). The smear shows anisocytosis, polychromasia, and a few spherocytes. A Coombs test and flow cytometry are not available. Which of the following best describes where she stands against the lecture's criteria for diagnosing IMHA?","options":["Coombs test still required","Pigmenturia needed to confirm","Splenomegaly needed to confirm","Criteria already met","Saline agglutination still required"],"correct":3,"why":"The lecture diagnoses IMHA with 2 of 5 positive tests: spherocytes, Coombs, autoagglutination, elevated total bilirubin, and flow cytometry. Puck already has spherocytes and a high bilirubin, so she meets the criteria. The next step is to decide whether the IMHA is associative, with a history, infectious testing by geography (Babesia, Mycoplasma), and imaging.","wrong":{"0":"A Coombs test is one of the five criteria, but two are already positive.","1":"Pigmenturia supports hemolysis but is not one of the five criteria.","2":"Splenomegaly is common with extravascular hemolysis but is not a diagnostic criterion.","4":"Autoagglutination is a criterion, but two criteria are already met."}},{"lec":"Vector-Borne Diseases in Small Animals","stem":"A 4-year-old intact male American Pit Bull Terrier seized from a dog-fighting operation has hemolytic anemia. A blood smear shows many small, ring-shaped intraerythrocytic piroplasms, and PCR confirms Babesia gibsoni. He is stable after supportive care. Which of the following is the most appropriate antiprotozoal treatment?","options":["Atovaquone with azithromycin","Imidocarb dipropionate","Doxycycline","Clindamycin monotherapy for 2 weeks","Prednisone alone"],"correct":0,"why":"The lecture treats B. gibsoni with atovaquone 13.5 mg/kg PO q8h, given with a fatty meal, plus azithromycin 10 mg/kg PO q24h for 10 days. Imidocarb is the treatment for B. canis. B. gibsoni affects Pit Bulls more severely and spreads through bites as well as ticks. Survivors stay subclinically infected and should not be blood donors.","wrong":{"1":"Imidocarb is the right Babesia drug for B. canis, which has large, irregular piroplasms. B. gibsoni is treated with atovaquone and azithromycin.","2":"Doxycycline treats rickettsial infections and is part of the B. canis triple therapy, not the B. gibsoni protocol.","3":"Clindamycin is listed for persistently infected animals, not as first-line monotherapy.","4":"Immunosuppression alone ignores the trigger and can worsen infection."}},{"lec":"Transfusion Medicine","stem":"A 6-year-old DEA 1.1-positive Labrador with IMHA received a whole blood transfusion 10 days ago and now needs a second transfusion. The technician sets up a major crossmatch with a DEA 1.1-positive donor. Which of the following combinations does the major crossmatch test?","options":["Patient RBCs with donor plasma","Patient RBCs with patient plasma","Donor RBCs with patient plasma","Donor RBCs with donor plasma","Patient RBCs with saline only"],"correct":2,"why":"A major crossmatch mixes donor red cells with patient plasma or serum to look for recipient antibodies that will destroy the transfused cells. The minor crossmatch mixes donor plasma with patient red cells. Any dog with a previous transfusion must be crossmatched, and the test is repeated if 4 or more days pass between transfusions. A compatible crossmatch does not rule out a reaction.","wrong":{"0":"This is the minor crossmatch, which looks for donor antibodies against patient cells.","1":"Patient cells with patient plasma is a control tube. If it agglutinates (as in IMHA), the crossmatch cannot be interpreted.","3":"Donor cells with donor plasma is the donor's own control.","4":"Mixing patient blood with saline is the saline agglutination test for IMHA, not a crossmatch."}},{"lec":"Approach to Anemia and Thrombocytopenia","stem":"A 7-year-old spayed female dog has blood in her pleural space, pericardium, and abdomen on FAST scans. The fluid does not clot, and its PCV is 29% (peripheral PCV 19%). CBC shows a regenerative anemia and platelets of 55,000/µL (RI 200,000-450,000). There is no history of trauma, and no petechiae are present. Which of the following is the most appropriate next diagnostic test?","options":["Platelet function testing","Bone marrow aspirate","Buccal mucosal bleeding time","Coombs test","PT and aPTT"],"correct":4,"why":"Cavity bleeds point to a secondary hemostasis problem (coagulation factors), while surface bleeds such as petechiae point to platelets. The lecture notes that Sparkles' platelets are above 40,000/µL, so they are not the cause of her bleeding. Her mild thrombocytopenia is from consumption. PT and PTT test for the suspected coagulopathy, such as anticoagulant rodenticide.","wrong":{"0":"Platelet function tests look for thrombopathies, which cause surface and mucosal bleeding, not cavity bleeds.","1":"A marrow aspirate is for several non-regenerating cell lines. This anemia is regenerative.","2":"BMBT tests primary hemostasis, which is not the problem with cavity hemorrhage.","3":"Coombs supports IMHA. This dog is losing whole blood, not destroying red cells."}},{"lec":"Immunomodulation","stem":"A 7-year-old neutered male German Shepherd has tenesmus, dyschezia, and mucopurulent anal discharge. Under sedation there are multiple draining tracts around the entire anus. CBC and urinalysis are within reference intervals. The owner wants the approach with the best chance of success. Which of the following is the most appropriate first-line management?","options":["Laser ablation of each fistula","Deroofing and fulguration","Prednisone with cephalexin","Cyclosporine","Carprofen"],"correct":3,"why":"Perianal fistulas in German Shepherds are treated as an immune-mediated disease, and the lecture's case uses the immunosuppressive drug cyclosporine as the core therapy. Cyclosporine is classed as immunosuppressive with only mild anti-inflammatory effect. Before starting, a minimum database (CBC, chemistry, urinalysis) is needed, and the dose is adjusted to response, side effects, and cost.","wrong":{"0":"Surgical options are offered for fistulas, but the immune basis means surgery alone often fails.","1":"Deroofing and fulguration is an older surgical approach with similar limits.","2":"Prednisone and an antibiotic can help, but cyclosporine is the targeted immunosuppressant for this disease.","4":"NSAIDs are anti-inflammatory but not immunosuppressive."}},{"lec":"Introduction to Vector-Borne Diseases","stem":"A 10-year-old Quarter Horse in Florida develops ataxia, muscle fasciculations, and fever in August. West Nile virus is confirmed. The barn owner is worried the horse will infect other horses and the family through mosquitoes. Which of the following best describes the horse's role in WNV transmission?","options":["Reservoir host","Dead-end host","Amplifying host with birds","Biological vector","Mechanical vector"],"correct":1,"why":"Humans and horses are dead-end hosts for WNV. They do not develop enough viremia to infect feeding mosquitoes, so the virus is not maintained in them. WNV is maintained in a cycle between wild birds and mosquitoes, and about 99% of human infections come from mosquito bites. Prevention focuses on integrated mosquito management, repellents, and surveillance.","wrong":{"0":"Wild birds, not horses, maintain the virus with mosquitoes.","2":"Birds are the amplifying hosts; horses do not amplify the virus.","3":"Mosquitoes are the biological vector.","4":"Horses carry no infectious virus to other animals."}},{"lec":"CBL","stem":"A 9-year-old Thoroughbred gelding had a large hemorrhage from a guttural pouch lesion 6 days ago. Today his PCV is 22% (RI 32-53%). No reticulocytes are seen on the smear, and the laboratory reports an MCV of 58 fL, up from 44 fL on a CBC 2 months ago (RI 37-59 fL). Which of the following findings best indicates that this horse's anemia is regenerating?","options":["Rising MCV","The absent reticulocytes","The PCV of 22%","Normochromic indices","Basophilic stippling"],"correct":0,"why":"The CBL notes that horses do not release reticulocytes into circulation, so regeneration shows instead as macrocytosis (a rising MCV). A non-regenerative equine anemia shows no macrocytosis. Reticulocyte counts in other species rise 3-4 days after blood loss, so day 6 is the right time to look for a response.","wrong":{"1":"Missing reticulocytes would suggest non-regeneration in a dog or cat. Horses do not release them, so their absence says nothing here.","2":"The PCV shows the anemia, not whether the marrow is responding.","3":"Normochromic indices are seen in both regenerative and non-regenerative anemia.","4":"Basophilic stippling is the expected regenerative change in ruminants, not horses."}},{"lec":"Morphologic Diagnosis","stem":"A 9-year-old dolphin dies suddenly. At necropsy, the pericardial sac is opened, and the entire epicardial and pericardial surface is covered by a yellow, stringy, rough, glassy material that peels away. There is no fibrous tissue or granulation tissue beneath it. Pasteurella is later cultured. Which of the following is the best morphologic diagnosis?","options":["Severe, chronic, diffuse, fibrinous pericarditis","Severe, acute, multifocal, suppurative pericarditis","Pasteurella pericarditis","Severe, acute, diffuse, serous pericarditis","Severe, acute, diffuse, fibrinous pericarditis"],"correct":4,"why":"Yellow, stringy, glassy material is fibrin, and covering the whole surface makes it diffuse. For inflammatory lesions the lecture bases duration on the exudate: fibrin with no fibrous or granulation tissue fits acute. This is the lecture's dolphin example: pericarditis, fibrinous, diffuse, acute, severe.","wrong":{"0":"Fibrin can persist, but chronic lesions would show fibrous or granulation tissue, which is absent.","1":"Suppurative exudate is creamy pus, and the lesion covers the whole surface rather than scattered foci.","2":"Naming the agent with the lesion makes an etiologic diagnosis, not a morphologic one.","3":"Serous exudate is mostly plasma and appears flat and pale, not stringy."}},{"lec":"Transfusion Medicine","stem":"A dairy farmer needs whole blood for a cow with an abomasal ulcer that is bleeding. A healthy, mature donor cow of the same breed weighs 800 kg and has a normal PCV. The veterinarian plans to collect the largest volume that can be taken safely at one time. Which of the following volumes is most appropriate?","options":["800 mL","80 liters","8 liters","24 liters","64 liters"],"correct":2,"why":"A ruminant's blood volume is about 8% of body weight (about 80 mL/kg), and it can lose about 10% of blood volume (1% of body weight) safely. That is 10 mL/kg, or 10 × 800 = 8,000 mL = 8 liters. An adult cow typically gives about 5 L, an adult sheep about 800 mL. Losses above 30% of blood volume (3% of body weight) are critical.","wrong":{"0":"800 mL is 1 mL/kg, a tenth of the safe volume; it is the lecture's figure for an adult sheep.","1":"80 liters is more than the cow's total blood volume.","3":"24 liters is 30% of blood volume, the critical loss level.","4":"64 liters is the cow's entire blood volume."}},{"lec":"Common Immune-Mediated Diseases","stem":"A 5-year-old spayed female Bernese Mountain Dog has 1 month of waxing and waning lethargy, poor appetite, and shifting lameness. Temperature is 103.2°F. Both carpi, tarsi, and stifles are swollen, warm, and painful with effusion. Radiographs show soft tissue swelling only. Which of the following tests is needed to diagnose immune-mediated polyarthropathy?","options":["Joint radiographs repeated in 2 weeks","Antinuclear antibody test","Tick-borne serology","Arthrocentesis, cytology, culture","Bone marrow aspirate"],"correct":3,"why":"Effusion in several joints with fever suggests infectious or immune-mediated polyarthropathy or neoplasia. The lecture says IMPA is confirmed by arthrocentesis, with cytology and culture; sterile inflammation is diagnostic. Tick-borne serology and other trigger tests are still needed to decide whether it is associative.","wrong":{"0":"Radiographs rule out other causes but cannot show inflamed joint fluid.","1":"ANA testing relates to SLE, which is not the first test for IMPA in this lecture.","2":"Serology looks for vector-borne triggers. It does not prove the joints are immune-mediated.","4":"A marrow aspirate is for non-regenerative cytopenias."}},{"lec":"Vector-Borne Diseases in Small Animals","stem":"A healthy 3-year-old Golden Retriever in Connecticut has a positive C6 antibody result on a routine SNAP 4Dx screen. He has no lameness, fever, or other clinical signs, and has never received a Lyme vaccine. The owner asks what to do next. Which of the following is the most appropriate step?","options":["Doxycycline for 30 days","Screen urine for proteinuria","Quantitative C6 to predict illness","Repeat the SNAP in 1 week","Western blot for vaccine status"],"correct":1,"why":"The lecture recommends screening healthy dogs in endemic areas for Lyme antibodies and, if positive, screening for proteinuria. Lyme nephritis is the most serious complication, and most infected dogs never develop clinical disease. The magnitude of the quantitative C6 result does not predict illness, and treating a healthy seropositive dog raises antimicrobial stewardship questions.","wrong":{"0":"Doxycycline 10 mg/kg q12h for 30 days is the treatment for dogs with clinical signs.","2":"The lecture states that the magnitude of the quantitative C6 does not predict illness.","3":"Repeating the SNAP adds nothing; the dog has been exposed.","4":"A Western blot separates infected from vaccinated dogs, but this dog was never vaccinated."}},{"lec":"Approach to Anemia and Thrombocytopenia","stem":"A healthy 4-year-old Labrador has pre-anesthetic bloodwork before a dental. The analyzer reports platelets of 62,000/µL (RI 200,000-500,000). The dog has no petechiae, ecchymoses, or bleeding. The sample was difficult to collect and needed two attempts. On the smear, large platelet clumps are seen at the feathered edge. Which of the following is the most appropriate next step?","options":["Redraw a clean sample","Begin a thrombocytopenia work-up","Start prednisone","Bone marrow aspirate","Cancel the dental permanently"],"correct":0,"why":"When low platelets are found in a normal patient, the lecture asks first whether the result is real. A traumatic draw causes platelet clumping, which is more common than true thrombocytopenia and falsely lowers the count. Redraw a clean stick, and start a thrombocytopenia work-up only if the count is still low. Sighthounds with inherited macrothrombocytes are another false result.","wrong":{"1":"A full work-up is indicated if the clean sample is still low.","2":"Immunosuppression for an unconfirmed count risks real harm.","3":"A marrow aspirate is far too invasive for a likely artifact.","4":"The count is probably falsely low and needs confirmation first."}},{"lec":"Immunomodulation","stem":"A 6-year-old spayed female dog with atopic dermatitis and recurrent otitis is about to start long-term immunosuppressive therapy. A CBC and chemistry panel were run last week and are within reference intervals. She lives in an area endemic for tick-borne disease and is on tick prevention. Which of the following tests should also be completed before starting therapy?","options":["Thoracic radiographs","Bone marrow aspirate","Urinalysis","ACTH stimulation test","Coagulation panel"],"correct":2,"why":"The lecture's minimum database before immunosuppressive therapy is a CBC, chemistry (liver enzymes and renal values), urinalysis to rule out a subclinical UTI, and a tick-borne panel in dogs when indicated. Immunosuppression can turn a hidden UTI into a resistant one. During treatment, monitor for GI signs, opportunistic infection, and systemic effects, and taper rather than stop abruptly.","wrong":{"0":"Thoracic radiographs help search for triggers of an immune-mediated disease but are not part of the minimum database.","1":"A marrow aspirate is not a baseline test.","3":"Adrenal testing is not on the lecture's pre-treatment list.","4":"Coagulation tests are not part of the minimum database."}},{"lec":"Introduction to Vector-Borne Diseases","stem":"A 5-year-old outdoor dog in Grenada, where heartworm is endemic year-round, is due for annual screening. The owner missed several months of preventive last year. The clinic usually runs only a microfilaria test on fresh blood. Which of the following screening approaches is most likely to detect infection?","options":["Microfilaria test alone","Antigen test alone","Thoracic radiographs alone","Heartworm antibody titer in serum","Antigen and microfilaria tests"],"correct":4,"why":"The adult worm antigen test is the preferred test, sensitive and specific, but a small fraction of infected dogs test negative, and some infected dogs have no microfilariae. Combining the antigen test with a microfilaria test increases the chance of diagnosis and is confirmatory. Routine annual screening is advised in endemic areas, where transmission occurs year-round.","wrong":{"0":"Some infected dogs have no circulating microfilariae, so this alone misses cases.","1":"Antigen testing is preferred, but a small fraction of infected dogs test negative.","2":"Imaging can detect adult worms but is not a screening test.","3":"Antibody testing is not the lecture's method for dogs."}}];
+var LET = ["A", "B", "C", "D", "E"];
+var N = QS.length;
+
+function pctOf(right, n) { return n ? Math.round(100 * right / n) : 0; }
+function band(p) { return p < 50 ? "under-50" : (p < 70 ? "50-69" : (p < 85 ? "70-84" : "85-up")); }
+function gc(name) { try { if (window.goatcounter && window.goatcounter.count) { window.goatcounter.count({ path: name, title: name, event: true }); } } catch (e) {} }
+function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function toTop() { try { window.scrollTo(0, 0); } catch (e) {} }
+function blank() { var a = []; for (var i = 0; i < N; i++) a.push(null); return a; }
+function allIdx() { var a = []; for (var i = 0; i < N; i++) a.push(i); return a; }
+
+// first: first-try answer per question for this attempt; answers: latest answer (retries update it)
+// round: question indices in the current pass; fired: GoatCounter events already sent this attempt
+function freshAttempt() { return { first: blank(), answers: blank(), round: allIdx(), retry: false, cur: 0, sel: null, done: false, fired: {}, roundDone: {} }; }
+var S = freshAttempt();
+S.screen = "disclaimer";
+var KEY = "t4-weekly-" + CFG.id;
+function store(val) { try { window.localStorage.setItem(KEY, JSON.stringify(val)); } catch (e) {} }
+function loadSaved() { try { var v = window.localStorage.getItem(KEY); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+function save() { store({ first: S.first, answers: S.answers, round: S.round, retry: S.retry, cur: S.cur, done: S.done, fired: S.fired, roundDone: S.roundDone || {} }); }
+function validSaved(v) { return v && v.first && v.first.length === N && v.answers && v.answers.length === N && v.round && v.round.length && v.fired; }
+function fire(ev) { if (S.fired[ev]) return; S.fired[ev] = true; gc(CFG.id + "-" + ev); }
+
+function roundAnswered() { return S.round.filter(function (i) { return isCheckedInRound(i); }).length; }
+function isCheckedInRound(i) { return S.retry ? !!(S.roundDone && S.roundDone[i]) : S.first[i] !== null; }
+function shownAnswer(i) { return S.retry && S.round.indexOf(i) >= 0 && !(S.roundDone && S.roundDone[i]) ? null : S.answers[i]; }
+
+function score() {
+  var R = { right: 0, now: 0, byLec: {}, order: [] };
+  QS.forEach(function (q, i) {
+    var ok = S.first[i] === q.correct;
+    if (ok) R.right++;
+    if (S.answers[i] === q.correct) R.now++;
+    if (!R.byLec[q.lec]) { R.byLec[q.lec] = { right: 0, n: 0 }; R.order.push(q.lec); }
+    R.byLec[q.lec].n++; if (ok) R.byLec[q.lec].right++;
+  });
+  R.pct = pctOf(R.right, N);
+  R.review = R.order.filter(function (l) { return R.byLec[l].right < R.byLec[l].n; });
+  return R;
+}
+function stillMissed() { var m = []; QS.forEach(function (q, i) { if (S.answers[i] !== q.correct) m.push(i); }); return m; }
+
+var app = document.getElementById("app");
+
+function disclaimerScreen() {
+  app.innerHTML = '<section class="sheet"><h2>Before you start</h2><div class="notice">' +
+    '<p>This practice set is a resource to help you pinpoint where to spend more time fixing knowledge gaps.</p>' +
+    '<p>The questions are AI generated and based on the lecture slides. Faculty are the experts. They likely shared more context in lecture that is not on the slides.</p>' +
+    '<p><b>Best practice:</b> review your class notes and talk with faculty about any topic you are unsure about.</p>' +
+    '<p>Think of this resource as a tool to help you decide how to spend your study time. Do not make this resource, or any AI resource, the only tool you use to prepare for your final exam.</p>' +
+    '<p><b>Your privacy:</b> your answers and scores are not collected, saved by us, or shared. They stay in this browser on your device. The site only counts visits anonymously, with no names or personal information.</p></div>' +
+    '<label class="agree"><input type="checkbox" id="agree"> I understand</label>' +
+    '<div class="navrow"><span></span><button class="primary" type="button" id="cont" disabled>Continue</button></div></section>';
+  var a = document.getElementById("agree"), c = document.getElementById("cont");
+  a.onchange = function () { c.disabled = !a.checked; };
+  c.onclick = function () {
+    if (!a.checked) return;
+    gc(CFG.id + "-disclaimer-ok");
+    var v = loadSaved();
+    if (validSaved(v) && (v.done || v.first.some(function (x) { return x !== null; }))) { S.screen = "resume"; S.saved = v; }
+    else beginAttempt();
+    render(); toTop();
+  };
+}
+
+function resumeScreen() {
+  var v = S.saved, n = v.first.filter(function (x) { return x !== null; }).length;
+  app.innerHTML = '<section class="sheet"><h2>' + esc(CFG.title) + '</h2>' +
+    '<p>' + (v.done ? "You finished this set on this device before." : "You have checked " + n + " of " + N + " questions in this set on this device.") + '</p>' +
+    '<div class="navrow"><button type="button" id="fresh">Start over</button><button class="primary" type="button" id="resume">' + (v.done ? "See your results" : "Resume where you left off") + '</button></div></section>';
+  document.getElementById("fresh").onclick = function () { beginAttempt(); render(); toTop(); };
+  document.getElementById("resume").onclick = function () {
+    S.first = v.first; S.answers = v.answers; S.round = v.round; S.retry = !!v.retry; S.cur = v.cur || 0; S.done = !!v.done; S.fired = v.fired; S.sel = null;
+    S.roundDone = {};
+    if (S.retry) S.round.forEach(function (i) { if (S.answers[i] !== null && v.roundDone && v.roundDone[i]) S.roundDone[i] = true; });
+    S.screen = S.done && !S.retry ? "results" : "quiz";
+    if (S.screen === "quiz") fire("start");
+    render(); toTop();
+  };
+}
+
+function beginAttempt() {
+  S = freshAttempt(); S.screen = "quiz";
+  fire("start"); save();
+}
+
+function gridHtml() {
+  var h = '<div class="grid">';
+  QS.forEach(function (q, i) {
+    var c = [], a = shownAnswer(i), out = S.retry && S.round.indexOf(i) < 0;
+    if (a !== null) c.push(a === q.correct ? "r-ok" : "r-bad");
+    if (out) c.push("skip");
+    if (S.screen === "quiz" && i === S.cur) c.push("cur");
+    var st = a === null ? "not answered" : (a === q.correct ? "correct" : "missed");
+    h += '<button type="button" class="' + c.join(" ") + '" data-go="' + i + '" aria-label="Question ' + (i + 1) + ', ' + st + '">' + (i + 1) + '</button>';
+  });
+  return h + '</div>';
+}
+function bindGrid() { Array.prototype.forEach.call(document.querySelectorAll("[data-go]"), function (b) { b.onclick = function () { S.cur = +b.getAttribute("data-go"); S.sel = null; S.screen = "quiz"; save(); render(); toTop(); }; }); }
+
+function nextUnanswered() { for (var k = 0; k < S.round.length; k++) { if (!isCheckedInRound(S.round[k])) return S.round[k]; } return -1; }
+
+function quizScreen() {
+  var i = S.cur, q = QS[i], a = shownAnswer(i), done = a !== null, inRound = S.round.indexOf(i) >= 0;
+  var cnt = roundAnswered(), tot = S.round.length;
+  var h = '<section class="sheet"><div class="qhead"><span class="qnum">Question ' + (i + 1) + ' of ' + N + '</span><span class="meta">' + (S.retry ? "Retry round: " : "") + cnt + ' of ' + tot + ' checked</span></div>' +
+    '<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="' + tot + '" aria-valuenow="' + cnt + '"><i style="width:' + pctOf(cnt, tot) + '%"></i></div>' +
+    '<p class="stem">' + esc(q.stem) + '</p>';
+  if (!done && !inRound) {
+    h += '<p class="meta">This question is not part of the retry round.</p>';
+  }
+  if (!done) {
+    q.options.forEach(function (o, j) { h += '<button type="button" class="opt' + (S.sel === j ? " sel" : "") + '" data-opt="' + j + '" aria-pressed="' + (S.sel === j) + '"' + (inRound ? "" : " disabled") + '><span class="let">' + LET[j] + '</span><span class="txt">' + esc(o) + '</span></button>'; });
+  } else {
+    q.options.forEach(function (o, j) {
+      var c = j === q.correct ? " correct" : (j === a ? " wrongpick" : "");
+      var tag = j === q.correct ? " (correct answer)" : (j === a ? " (your answer)" : "");
+      h += '<div class="opt' + c + '"><span class="let">' + LET[j] + '</span><span class="txt">' + esc(o) + '<b>' + tag + '</b></span></div>';
+    });
+    var ok = a === q.correct;
+    h += '<div class="callout' + (ok ? " ok" : "") + '" id="verdict"><b>' + (ok ? "Correct." : "Not quite. The answer is " + LET[q.correct] + ".") + '</b></div>' +
+      '<p><span class="meta">Lecture:</span> <span class="pill" id="lec">' + esc(q.lec) + '</span></p>' +
+      '<div class="why"><b>Why ' + LET[q.correct] + '. ' + esc(q.options[q.correct]) + ' is correct:</b> ' + esc(q.why) + '</div>';
+    if (!ok) h += '<div class="pick"><b>Why your answer, ' + LET[a] + '. ' + esc(q.options[a]) + ', misses:</b> ' + esc(q.wrong[a]) + '</div>';
+    h += '<details class="others" id="others"><summary>Why the other options miss</summary>';
+    q.options.forEach(function (o, j) { if (j !== q.correct) h += '<p><b>' + LET[j] + '. ' + esc(o) + ':</b> ' + esc(q.wrong[j]) + '</p>'; });
+    h += '</details>';
+  }
+  var nu = nextUnanswered(), pos = S.round.indexOf(i);
+  h += '<div class="navrow"><span></span>';
+  if (!done && inRound) h += '<button type="button" class="primary" id="check"' + (S.sel === null ? " disabled" : "") + '>Check answer</button>';
+  else if (nu < 0) h += '<button type="button" class="teal" id="finish">See results</button>';
+  else h += '<button type="button" class="primary" id="next">Next question</button>';
+  h += '</div></section>' +
+    '<section class="sheet"><h3 style="margin-top:0">Question navigator</h3>' + gridHtml() +
+    '<div class="legend">Green = correct, red = missed. Select a number to go to that question.</div></section>';
+  app.innerHTML = h;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-opt]"), function (b) { b.onclick = function () { S.sel = +b.getAttribute("data-opt"); render(); }; });
+  var ck = document.getElementById("check");
+  if (ck) ck.onclick = function () {
+    if (S.sel === null) return;
+    S.answers[i] = S.sel;
+    if (!S.retry) S.first[i] = S.sel; else S.roundDone[i] = true;
+    S.sel = null; save(); render();
+  };
+  var nx = document.getElementById("next");
+  if (nx) nx.onclick = function () {
+    var target = -1;
+    for (var k = pos + 1; k < S.round.length; k++) { if (!isCheckedInRound(S.round[k])) { target = S.round[k]; break; } }
+    if (target < 0) target = nu;
+    S.cur = target; S.sel = null; save(); render(); toTop();
+  };
+  var fn = document.getElementById("finish");
+  if (fn) fn.onclick = finish;
+  bindGrid();
+}
+
+function finish() {
+  S.done = true; S.screen = "results"; S.sel = null;
+  if (!S.fired.complete) { var R = score(); fire("complete"); fire("score-" + band(R.pct)); }
+  if (S.retry) S.lastRetry = { right: S.round.filter(function (i) { return S.answers[i] === QS[i].correct; }).length, n: S.round.length };
+  S.retry = false; S.round = allIdx(); S.roundDone = {};
+  save(); render(); toTop();
+}
+
+function resultsScreen() {
+  var R = score(), miss = stillMissed();
+  var h = '<section class="sheet"><h2>Your results</h2><div class="big" id="score">' + R.right + ' of ' + N + ' (' + R.pct + '%)</div>' +
+    '<p class="meta">First try on each question.' + (R.now !== R.right ? ' After retrying missed questions: ' + R.now + ' of ' + N + '.' : '') + '</p>';
+  if (S.lastRetry) h += '<p class="meta">Last retry round: ' + S.lastRetry.right + ' of ' + S.lastRetry.n + ' correct.</p>';
+  if (R.review.length) {
+    h += '<div class="callout" id="review"><b>Review these lectures</b><ul>';
+    R.review.forEach(function (l) { h += '<li>' + esc(l) + ' (' + R.byLec[l].right + ' of ' + R.byLec[l].n + ')</li>'; });
+    h += '</ul></div>';
+  } else h += '<div class="callout ok" id="review"><b>No misses in this set.</b> Try the other set for this week to keep testing yourself.</div>';
+  h += '<h3>Score by lecture</h3><table id="bylec"><tr><th class="c1">Lecture</th><th class="num c2">Score</th></tr>';
+  R.order.forEach(function (l) { var r = R.byLec[l]; h += '<tr class="' + (r.right < r.n ? "low" : "") + '"><td>' + esc(l) + '</td><td class="num">' + r.right + ' / ' + r.n + '</td></tr>'; });
+  h += '</table>' +
+    '<h3>What to do next</h3><ol class="steps"><li><b>Go back to the lectures listed above.</b> Check those topics against your class notes and bring questions to faculty.</li>' +
+    '<li><b>Retry your misses.</b> Read the last line of the question first, then read the case looking for the clues it asks about.</li>' +
+    '<li><b>Try the other set.</b> It covers the same week with new questions.</li></ol>' +
+    '<div class="navrow"><button type="button" id="again">Start over</button>' + (miss.length ? '<button type="button" class="primary" id="retry">Retry missed questions only (' + miss.length + ')</button>' : '<span></span>') + '</div>' +
+    '<div class="links"><a href="' + CFG.other + '">' + esc(CFG.otherLabel) + '</a><a href="index.html">All weekly sets</a></div></section>' +
+    '<section class="sheet"><h3 style="margin-top:0">Review any question</h3>' + gridHtml() + '<div class="legend">Green = correct, red = missed. Select a number to see the question and explanation.</div></section>';
+  app.innerHTML = h;
+  var rt = document.getElementById("retry");
+  if (rt) rt.onclick = function () {
+    S.round = stillMissed(); S.retry = true; S.roundDone = {}; S.done = false; S.cur = S.round[0]; S.sel = null; S.screen = "quiz"; S.lastRetry = null;
+    save(); render(); toTop();
+  };
+  document.getElementById("again").onclick = function () { beginAttempt(); render(); toTop(); };
+  bindGrid();
+}
+
+function render() {
+  if (S.screen === "disclaimer") disclaimerScreen();
+  else if (S.screen === "resume") resumeScreen();
+  else if (S.screen === "quiz") quizScreen();
+  else resultsScreen();
+}
+render();
+</script>
+<script data-goatcounter="https://learningwithdra.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

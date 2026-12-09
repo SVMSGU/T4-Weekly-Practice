@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="author" content="Dr. Renae Azziz">
+<title>Week 2 Systems 4 FCM: Set 2 | T4 Weekly Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root {
+  --navy:#14294B; --teal:#1F7A8C; --aqua:#E8F4F6; --yellow:#F5C518; --ink:#16202E; --muted:#4F5D6E; --rule:#C9D6DD;
+  --bg:#FBFCFC; --paper:#FFFFFF; --on:#FFFFFF; --red:#B8392F; --redbg:#FBECEA; --green:#2E7D4F; --greenbg:#E7F3EC;
+  --serif:Caladea, Cambria, Georgia, serif; --sans:"Source Sans 3", "Segoe UI", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --navy:#A9C7E8; --teal:#62B7C8; --aqua:#1A3140; --ink:#E4EAF0; --muted:#A6B4C2; --rule:#33465C;
+    --bg:#0F1826; --paper:#14202F; --on:#0F1826; --red:#F0948A; --redbg:#3A1F1E; --green:#86CDA2; --greenbg:#17301F;
+  }
+}
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; font-family:var(--serif); color:var(--ink); background:var(--bg); font-size:17px; line-height:1.55; overflow-wrap:break-word; }
+header { background:var(--bg); border-bottom:3px solid var(--navy); position:sticky; top:0; z-index:5; }
+.hwrap { max-width:760px; margin:0 auto; padding:10px 16px 9px; }
+.kicker { font-family:var(--sans); font-size:13px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--teal); text-decoration:none; }
+header h1 { font-size:21px; margin:0; color:var(--navy); line-height:1.25; }
+main { max-width:760px; margin:0 auto; padding:18px 16px 32px; }
+section.sheet { background:var(--paper); border:1px solid var(--rule); border-radius:2px; padding:22px 24px; margin-bottom:18px; }
+h2 { color:var(--navy); margin:0 0 12px; font-size:26px; line-height:1.25; }
+h3 { color:var(--navy); margin:22px 0 8px; font-size:19px; padding-bottom:4px; border-bottom:1px solid var(--rule); }
+p { margin:0 0 12px; }
+a { color:var(--teal); font-weight:600; }
+button, .btn { font-family:var(--sans); font-size:16px; font-weight:600; border-radius:3px; border:1px solid var(--navy); background:var(--paper); color:var(--navy); padding:9px 16px; cursor:pointer; line-height:1.3; text-decoration:none; display:inline-block; text-align:center; }
+button.primary { background:var(--navy); color:var(--on); }
+button.teal { background:var(--teal); border-color:var(--teal); color:var(--on); }
+button:disabled { opacity:.4; cursor:default; }
+button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible { outline:3px solid var(--yellow); outline-offset:2px; }
+ol.steps { padding-left:22px; }
+ol.steps li { margin-bottom:8px; }
+.notice { border-left:4px solid var(--yellow); background:var(--aqua); padding:14px 16px; margin:0 0 16px; }
+.notice p:last-child { margin-bottom:0; }
+.agree { font-family:var(--sans); font-size:17px; font-weight:600; display:flex; align-items:center; gap:10px; margin:6px 0 4px; cursor:pointer; }
+.agree input { width:22px; height:22px; margin:0; accent-color:var(--navy); }
+.qhead { display:flex; justify-content:space-between; align-items:baseline; gap:6px 12px; flex-wrap:wrap; margin-bottom:8px; }
+.qnum { color:var(--navy); font-weight:700; font-size:21px; }
+.meta { font-family:var(--sans); color:var(--muted); font-size:14px; }
+.prog { height:8px; background:var(--aqua); border:1px solid var(--rule); overflow:hidden; margin:0 0 14px; }
+.prog i { display:block; height:100%; background:var(--teal); }
+.stem { margin:0 0 16px; padding-top:10px; border-top:1px solid var(--rule); white-space:pre-wrap; }
+.opt { display:flex; align-items:flex-start; gap:12px; width:100%; text-align:left; border:1px solid var(--rule); background:var(--paper); color:var(--ink); border-radius:3px; padding:10px 12px; margin-bottom:8px; font-family:var(--serif); font-weight:400; font-size:inherit; }
+.opt .let { flex:0 0 30px; height:30px; border:1px solid var(--navy); border-radius:50%; color:var(--navy); font-family:var(--sans); font-weight:700; display:flex; align-items:center; justify-content:center; }
+.opt.sel { border-color:var(--navy); background:var(--aqua); box-shadow:inset 3px 0 0 var(--navy); }
+.opt.sel .let { background:var(--navy); color:var(--on); }
+.opt.correct { border-color:var(--green); background:var(--greenbg); }
+.opt.correct .let { background:var(--green); border-color:var(--green); color:var(--on); }
+.opt.wrongpick { border-color:var(--red); background:var(--redbg); }
+.opt.wrongpick .let { background:var(--red); border-color:var(--red); color:var(--on); }
+.opt .txt { padding-top:2px; min-width:0; }
+.navrow { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-top:16px; }
+.grid { display:grid; grid-template-columns:repeat(15, minmax(0, 1fr)); gap:5px; }
+.grid button { padding:6px 0; font-size:14px; font-weight:600; min-width:0; }
+.grid button.cur { outline:3px solid var(--teal); outline-offset:1px; }
+.grid button.r-ok { background:var(--greenbg); border-color:var(--green); color:var(--green); }
+.grid button.r-bad { background:var(--redbg); border-color:var(--red); color:var(--red); }
+.grid button.skip { opacity:.45; }
+.legend { font-family:var(--sans); font-size:14px; color:var(--muted); margin-top:8px; }
+.big { font-size:42px; font-weight:700; color:var(--navy); line-height:1.2; margin-bottom:6px; }
+table { table-layout:fixed; border-collapse:collapse; width:100%; font-size:16px; margin-bottom:10px; }
+th { font-family:var(--sans); font-size:14px; text-transform:uppercase; letter-spacing:.04em; color:var(--navy); text-align:left; padding:6px 8px; border-bottom:2px solid var(--navy); }
+td { border-bottom:1px solid var(--rule); padding:7px 8px; vertical-align:top; }
+td.num, th.num { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+th.c1 { width:70%; } th.c2 { width:30%; }
+tr.low td { background:var(--redbg); }
+tr.low td:first-child { box-shadow:inset 4px 0 0 var(--red); }
+.callout { border:1px solid var(--red); background:var(--redbg); padding:12px 14px; margin:12px 0; }
+.callout b { color:var(--red); }
+.callout.ok { border-color:var(--green); background:var(--greenbg); }
+.callout.ok b { color:var(--green); }
+.callout ul { margin:6px 0 0; padding-left:20px; }
+.why { background:var(--aqua); border-left:4px solid var(--navy); padding:12px 14px; margin-top:12px; }
+.why b { color:var(--navy); }
+.pick { border:1px solid var(--red); border-left-width:4px; padding:12px 14px; margin-top:10px; }
+details.others { margin-top:12px; }
+details.others summary { cursor:pointer; font-family:var(--sans); font-weight:600; color:var(--navy); }
+details.others p { margin:10px 0 0; }
+.pill { display:inline-block; font-family:var(--sans); border:1px solid var(--teal); color:var(--teal); border-radius:2px; padding:1px 8px; font-size:14px; font-weight:600; }
+.links { font-family:var(--sans); font-size:16px; margin:16px 0 0; display:flex; gap:8px 18px; flex-wrap:wrap; }
+.hidden { display:none !important; }
+footer { max-width:760px; margin:0 auto; text-align:center; color:var(--muted); font-size:14px; padding:14px 16px 28px; border-top:1px solid var(--rule); }
+@media (max-width:600px) {
+  body { font-size:16px; }
+  .grid { grid-template-columns:repeat(8, minmax(0, 1fr)); }
+  h2 { font-size:22px; }
+  .big { font-size:34px; }
+  section.sheet { padding:16px 14px; }
+  .navrow button { flex:1 1 40%; }
+  header h1 { font-size:18px; }
+  table { font-size:15px; }
+}
+@media print {
+  header { position:static; }
+  .navrow, .grid, .legend, .prog { display:none !important; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap"><a class="kicker" href="index.html">T4 Weekly Practice</a><h1>Week 2 Systems 4 FCM: Set 2</h1></div>
+</header>
+<main id="app"></main>
+<footer>Question design framework by Dr. R. Azziz, Board Review Strategist, SGU SVM. Study tool only.</footer>
+<script>
+var CFG = {"id":"w2s2","title":"Week 2 Systems 4 FCM: Set 2","other":"week-2-set-1.html","otherLabel":"Try Set 1 for Week 2"};
+var QS = [{"lec":"Equine Anesthesia","stem":"A 12-year-old Warmblood mare weighing 560 kg needs standing sedation for a 90-minute dental extraction. Analgesia will come from a maxillary nerve block and butorphanol, and her head will be supported. The surgeon asks for the alpha-2 agonist that keeps her steadiest on her feet for the whole procedure. Which of the following is most appropriate?","options":["Xylazine","Detomidine","Romifidine","Medetomidine","Acepromazine"],"correct":2,"why":"Romifidine produces less ataxia and head drop (horses may appear less sedated) and has the longest duration of the equine alpha-2s on the lecture's cards, 90-120 minutes, matching a 90-minute standing procedure. Analgesia is already covered by the nerve block and opioid, so the priority is stability. The lecture's sample standing protocol pairs romifidine with butorphanol, with CRIs of both if needed. Standing sedation also requires an IV catheter, a urinary catheter (alpha-2s cause diuresis), head support, and dedicated monitoring.","wrong":{"0":"Xylazine is the most familiar equine sedative. It causes the most head drop and ataxia and lasts only 20-30 minutes.","1":"Detomidine lasts 60-90 minutes and is the most analgesic option. Analgesia is already provided here, and the lecture credits romifidine, not detomidine, with the least ataxia.","3":"Medetomidine is highly alpha-2 selective. It is not on the lecture's equine sedation cards, and its duration ranks below romifidine.","4":"Acepromazine reduces anxiety and is licensed in horses. It is a tranquilizer with no analgesia, not an alpha-2 agonist, and the lecture uses it only before an alpha-2."}},{"lec":"Suture Materials and Needles","stem":"A 4-year-old neutered male Labrador retriever had a contaminated bite wound debrided and closed, with the subcutaneous layer closed using braided polyglactin 910. Three weeks later, a draining tract persists at the incision despite appropriate antibiotics, and culture grows Staphylococcus pseudintermedius. At revision, the tract leads to a buried knot. Which of the following best explains why the infection persists?","options":["Wicking along the suture","Enzymatic digestion","Seroma formation","Incisional dehiscence","Excessive suture memory"],"correct":0,"why":"Wicking is the movement of fluid and bacteria into the spaces between multifilament fibers, where they can cause or sustain infection. Infection risk ranks multifilament above coated multifilament above monofilament, which is why the lecture says multifilament sutures should not be used in contaminated environments. A monofilament suture would have been a better choice for this contaminated wound. Staphylococcus pseudintermedius is the contaminant the asepsis lecture names in surgical site infections.","wrong":{"1":"Enzymatic digestion causes strong tissue reaction, which can look like infection. It applies to natural sutures such as catgut; polyglactin is synthetic and absorbed by hydrolysis.","2":"Seromas follow failure to close dead space. A seroma is a fluid pocket, not a chronic draining tract leading to a knot.","3":"Dehiscence is failure of the closure to hold. This incision is intact apart from a tract down to a buried knot.","4":"Memory is a handling property, mainly a problem with stiff monofilaments. It does not harbor bacteria."}},{"lec":"Pig Anesthesia","stem":"A 2-year-old breeding boar weighing 180 kg is sedated IM for hoof trimming with azaperone 3 mg/kg, midazolam 0.2 mg/kg, and ketamine 5 mg/kg. He is left undisturbed for 20 minutes. He becomes well sedated but develops hypotension, hypothermia, hypersalivation, and a prolapsed penis. Which of the following is the most likely cause of the penile prolapse?","options":["Ketamine","Midazolam","Porcine stress syndrome","Hypothermia","Azaperone dose"],"correct":4,"why":"Azaperone is a butyrophenone (D2 antagonist) that reduces anxiety, aggression, and stress in pigs. Its side effects include hypotension and hypothermia from alpha-1 blockade, hypersalivation, and penile prolapse, and the lecture advises avoiding doses above 1 mg/kg in boars. This boar received 3 mg/kg. The lecture's sample combinations use azaperone at 1-2 mg/kg with midazolam or butorphanol and ketamine.","wrong":{"0":"Ketamine is part of nearly every pig sedation combination. It is not linked to penile prolapse in the lecture.","1":"Midazolam is unreliable alone in adult pigs and is combined with ketamine. It does not cause penile prolapse.","2":"Pigs are highly stress-sensitive, so stress syndrome comes to mind. It causes rigidity, hyperthermia, and hypercapnia, not hypothermia and prolapse.","3":"Hypothermia is present in this boar. It is another azaperone side effect, not the cause of the prolapse."}},{"lec":"Abdominal Radiographs I","stem":"A 6-year-old neutered male Great Dane has 3 days of lethargy and intermittent abdominal discomfort; mucous membranes are pale. Abdominal radiographs show a large C-shaped soft-tissue opacity in the mid-abdomen on both views. On the VD view, no soft tissue is seen in the left cranial abdomen where the head of the spleen is normally found. Serosal detail is mildly reduced, and the stomach contains a normal amount of gas in a normal position. Which of the following is the most likely diagnosis?","options":["Gastric dilatation-volvulus","Splenic torsion","Splenic mass","Congestive splenomegaly","Hepatomegaly"],"correct":1,"why":"Splenic torsion is most common in large-breed, deep-chested dogs such as Great Danes, alone or with GDV. Its radiographic hallmark is abnormal position: on the VD view the head of the spleen is missing from its normal left cranial location, and both views show a large C-shaped soft-tissue opacity in the central abdomen. Poor serosal detail reflects peritoneal fluid, and gas within the spleen suggests necrosis. A normal stomach rules out concurrent GDV.","wrong":{"0":"GDV often accompanies splenic torsion in this type of dog. This stomach has a normal amount of gas in a normal position.","2":"A splenic mass enlarges the spleen and displaces intestines. A mass at the head displaces bowel right and caudally; a missing head with a C shape points to torsion.","3":"Congestion enlarges the spleen, so the size fits. Congestive splenomegaly keeps the spleen in its normal position.","4":"Hepatomegaly causes a large cranial abdominal soft-tissue opacity. It produces rounded liver margins and caudal gastric axis displacement, not a C-shaped mid-abdominal structure."}},{"lec":"Surgical Asepsis and Sterility","stem":"A referral hospital sterilizes a heat-sensitive arthroscopy camera in its gas plasma unit. To protect the camera, a technician wraps it in a folded cotton surgical drape before the cycle. The process indicator shows that sterilization was not achieved. Which of the following is the most likely reason?","options":["Heat-intolerant item","Inadequate aeration","Absorbent wrap material","Low cycle temperature","Short cycle time"],"correct":2,"why":"Gas plasma (hydrogen peroxide vapor plus energy) cannot penetrate absorbent materials such as paper, fabric, linen, wood, and some plastics, and it cannot penetrate lumens without a special adaptor. A cotton drape blocks the free radicals from reaching the camera. Otherwise gas plasma is the top option for heat-intolerant items: low temperature (below 50 C), fast (about 1 hour), and no aeration needed because the by-products are water vapor and oxygen.","wrong":{"0":"Some sterilization methods fail with heat-sensitive items. Gas plasma is the lecture's number-one option for exactly these items.","1":"Aeration is a critical step in ethylene oxide sterilization. Gas plasma needs no aeration because its by-products are water and oxygen.","3":"Low temperature sounds like a weakness. It is a design feature of gas plasma, which runs below 50 C.","4":"A short cycle sounds risky. Gas plasma is designed to sterilize in about 1 hour."}},{"lec":"Castration Procedures","stem":"An 8-month-old intact male Yorkshire terrier is presented for castration. Only the right testicle is in the scrotum, and no testicle can be palpated in the left inguinal region. Which of the following is the most appropriate next step to locate the retained testicle?","options":["Abdominal radiographs","Rectal palpation","Exploratory laparotomy","Abdominal ultrasound","Recheck at 2 years"],"correct":3,"why":"Ultrasound has a sensitivity above 96% for intra-abdominal and 100% for subcutaneous retained testicles, so it guides whether a prescrotal, inguinal (paramedian), or abdominal approach is needed. Removing a retained testicle matters because abdominal testicles are up to 14 times more likely to become neoplastic and are more prone to torsion. Cryptorchidism can be unilateral or bilateral, which is why JSAL checks for two scrotal testicles at admission.","wrong":{"0":"Radiographs are a familiar first abdominal image. Normal-sized gonads are not normally seen on abdominal radiographs.","1":"Rectal palpation is used in large animals. It cannot reliably locate a small retained testicle in a toy dog.","2":"Surgery will eventually be needed. Imaging first tells the surgeon which approach to use and may avoid an unnecessary laparotomy.","4":"Waiting for late descent sounds conservative. At 8 months the testicle is retained, and delay prolongs the neoplasia and torsion risk."}},{"lec":"Equine Anesthesia","stem":"A 4-year-old Quarter Horse gelding with no pain needs standing radiographs of a fetlock. The veterinarian gives morphine IV alone as the only premedication. Within minutes the horse becomes restless, paces in the stocks, and tosses his head. Which of the following best explains this response?","options":["Kappa-agonist dysphoria","Developing colic","Insufficient opioid dose","Hyperkalemic periodic paralysis","Mu-agonist excitement"],"correct":4,"why":"Mu-agonists such as morphine and methadone give strong analgesia in horses but carry a risk of excitement, restlessness, and increased locomotor activity (\"walking\"), especially in pain-free horses during standing procedures. The lecture's clinical pearl is to use opioids combined with alpha-2 agonists to improve analgesia and minimize excitation. Kappa-agonists such as butorphanol give more sedation with less excitement.","wrong":{"0":"Kappa effects in horses are the opposite: more sedation and less excitement.","1":"Opioids reduce GI motility and raise colic risk, so this is partly true. Restlessness within minutes of an IV opioid in a pain-free horse fits excitement, not ileus.","2":"More drug seems like the answer when a horse is not settled. Higher mu-agonist doses increase excitement; the fix is adding an alpha-2 agonist.","3":"Quarter Horses carry the HYPP mutation, so the breed is a clue. HYPP causes muscle weakness and respiratory muscle paralysis, not pacing."}},{"lec":"Surgical Asepsis and Sterility","stem":"A healthy 2-year-old intact male mixed-breed dog undergoes an elective castration. The procedure takes 25 minutes, aseptic technique is strict, and there are no breaks in sterility or complications. Which of the following postoperative antibiotic plans is most appropriate?","options":["24-hour postoperative course","5-day postoperative course","No postoperative antibiotics","Single broad-spectrum dose","10-day postoperative course"],"correct":2,"why":"The lecture states that clean surgeries do not require postoperative antibiotics. Prophylaxis is reserved for clean-contaminated or contaminated procedures, long procedures, orthopedic procedures, and immunocompromised patients, and even then it follows strict timing with a 24-hour rule. Antibiotics do not replace aseptic technique, and antimicrobial resistance is a One Health issue, so stewardship is ethical practice.","wrong":{"0":"The 24-hour rule is real good practice. It applies when prophylaxis is indicated, and a short, clean castration is not an indication.","1":"Postoperative courses are a common habit. The lecture lists 5-10 day courses after clean surgery as misuse.","3":"A single dose seems cautious. Broad-spectrum \"big guns\" without an indication are listed as misuse.","4":"Longer courses feel safer. They are misuse after clean surgery and drive resistance."}},{"lec":"CBL","stem":"A 7-month-old intact male domestic shorthair cat is premedicated IM with medetomidine and methadone before castration. Fifteen minutes later, he is still struggling and cannot be handled safely for IV catheter placement. Which of the following drugs is most appropriate to add to improve sedation?","options":["Ketamine","Additional methadone","Acepromazine","Midazolam","Atipamezole"],"correct":0,"why":"The CBL answer key states that if sedation with medetomidine and methadone is not adequate to handle the cat safely, ketamine (or alfaxalone) can be added. The premedication lecture lists alpha-2 agonist, opioid, and ketamine IM as a combination for cats and aggressive dogs that provides very strong sedation. The CBL plan then induces with propofol or alfaxalone, titrated slowly to minimize respiratory and cardiovascular depression.","wrong":{"1":"More opioid seems like a simple top-up. Opioid sedation is dose and drug dependent, and more methadone adds respiratory depression without reliably improving handling.","2":"Acepromazine is a common sedative, but its sedation is not reliable in cats.","3":"Midazolam is a common co-sedative. Alone in a healthy young cat it gives little sedation and may cause excitation.","4":"Atipamezole reverses the medetomidine, which would make the cat less sedated."}},{"lec":"Abdominal Radiographs I","stem":"An 11-year-old spayed female Dachshund has polyuria, polydipsia, a pot-bellied appearance, and bilateral flank alopecia. ALP is 1,250 U/L (RI 20-150 U/L). On the lateral abdominal radiograph, the liver extends well beyond the costal arch with a rounded caudoventral margin, and the gastric axis is displaced caudally. Which of the following best explains the liver change?","options":["Portosystemic shunt","Vacuolar hepatopathy","Hepatic lipidosis","Hepatic abscess","Cirrhosis"],"correct":1,"why":"Rounding of the caudoventral liver margin, extension beyond the costal arch, and caudal displacement of the gastric axis are signs of generalized hepatomegaly. In an older dog with polyuria, polydipsia, a pot belly, alopecia, and a high ALP, the lecture's endocrine cause fits: hyperadrenocorticism causing vacuolar hepatopathy. Other generalized causes include right heart failure (passive congestion), neoplasia, infiltrative disease, and lipidosis in cats.","wrong":{"0":"A portosystemic shunt is a classic liver disease. It causes microhepatia with cranial gastric axis displacement, usually in younger animals.","2":"Lipidosis is a listed cause of generalized hepatomegaly, but the lecture lists it for cats.","3":"An abscess is a liver lesion, so it is tempting. It would show focal change or intrahepatic gas, not generalized enlargement with an endocrine picture.","4":"Cirrhosis is common in older dogs. It shrinks the liver (microhepatia) rather than enlarging it."}},{"lec":"Suture Materials and Needles","stem":"A 6-year-old neutered male Bernese Mountain Dog weighing 50 kg is closing after an exploratory laparotomy. The surgeon needs a suture for the linea alba, a high-tension tissue that heals slowly. Which of the following is most appropriate?","options":["Polyglecaprone 25","Polyglactin 910","Chromic catgut","Polyglyconate","Polyglactin 910 rapid"],"correct":3,"why":"Slow-healing, high-tension tissues such as fascia and the abdominal wall need a slowly absorbed suture that keeps its strength for 6 weeks or longer. Polyglyconate (Maxon) is a synthetic monofilament with high tensile strength, slow absorption (about 180 days), minimal reactivity, and good knot security, and the lecture lists the abdominal wall and fascia among its uses. Polydioxanone is the other slow-absorbing option in the lecture.","wrong":{"0":"Polyglecaprone 25 has the highest initial tensile strength, so it sounds strong. It falls to about 20-30% by 2 weeks and is not suitable for high-tension or slow-healing tissue.","1":"Polyglactin 910 is a workhorse suture, but it is at about 50% strength by 2-3 weeks and not ideal for long-term healing.","2":"Chromic catgut lasts longer than plain gut, but its absorption is variable and it causes marked tissue reaction.","4":"The rapid form loses strength in 7-10 days and is meant for quickly healing tissue such as oral mucosa."}},{"lec":"Pig Anesthesia","stem":"A 5-month-old finishing pig on a commercial farm, destined for slaughter, needs IM sedation for a minor procedure. The pig is unrestrained in a pen. Which of the following injection sites is most appropriate?","options":["Gluteal muscles","Quadriceps muscles","Epaxial lumbar muscles","Subcutaneous flank","Lateral cervical muscles"],"correct":4,"why":"The lecture's preferred IM site in pigs is the lateral cervical muscle, using a 1.5-2 inch needle inserted perpendicular to the skin, with an extension line so the pig can stay unrestrained. Gluteal (\"ham\") and quadriceps muscles are avoided because of a higher risk of abscessation and because they are valuable meat cuts in production animals. Drug choice must also respect food-animal rules and withdrawal times.","wrong":{"0":"The gluteal muscles are a large target. They carry a higher abscess risk and are avoided in meat animals.","1":"The quadriceps is a common IM site in small animals. The lecture says to avoid it in meat production pigs.","2":"Epaxial muscles are a familiar IM site in dogs and cats. They are not the pig site the lecture recommends.","3":"Subcutaneous injection avoids muscle damage, which sounds kind. Pigs have very thick skin and fat, and IM drugs need to reach muscle."}},{"lec":"Surgical Asepsis and Sterility","stem":"While draping a dog for castration, a gowned and gloved student's hand brushes the edge of the non-sterile instrument table. Nothing visible is on the glove, and the student wants to keep going to save time. Which of the following is the most appropriate action?","options":["Wiping the glove with alcohol","Changing the glove","Continuing as is","Full re-scrub and re-gown","Chlorhexidine spray on the glove"],"correct":1,"why":"The lecture's principles are that sterile items touch only sterile items, that any item whose sterility is compromised is replaced, that gloves are changed if torn or contaminated, and that when in doubt, the item is considered contaminated. The breach is limited to the glove, so the glove is changed and the procedure continues. Breaks must be identified and corrected immediately, and work should not proceed with compromised materials.","wrong":{"0":"Alcohol is a fast antiseptic. Disinfecting a glove does not make it sterile again.","2":"No visible dirt makes it feel safe. \"When in doubt, consider it contaminated\" applies here.","3":"Starting over is thorough. The breach involved only the glove, so changing it corrects the problem.","4":"Chlorhexidine is the antiseptic used in prep. Spraying a contaminated glove does not restore sterility."}},{"lec":"JSAL Flow and Medical Records","stem":"After a JSAL castration, a student is drafting the ezyVet surgery report and must describe the first surgical step. The course rubric follows the lecture's general rule for surgery reports. Which of the following sentences is written correctly?","options":["I advanced the left testicle to the incision.","We advanced the left testicle to the incision.","The student surgeon advanced the left testicle.","The left testicle was advanced to the incision.","Advance the left testicle to the incision."],"correct":3,"why":"The lecture's rule is that surgery reports are written in third person, passive voice: they record what happened to the patient, not who did what. \"The left testicle was advanced to the incision\" meets both requirements. The surgery report is completed in ezyVet using the course template, alongside the hospitalization form, immunization form, post-operative SOAP, and discharge instructions.","wrong":{"0":"This is accurate and clear, but it is first person and active.","1":"This is accurate and clear, but it is first person plural and active.","2":"This is third person, which is half the rule, but it is active and names who did the step.","4":"This is written as an instruction, like a protocol, not a record of what happened."}},{"lec":"Equine Anesthesia","stem":"A 7-year-old Warmblood gelding recovers from 3 hours of general anesthesia in dorsal recumbency. In the recovery box, he repeatedly rises onto his forelimbs but cannot lift his hindquarters and sits in a \"dog-sitting\" position. His muscles are soft, he shows no signs of pain, and his urine is a normal color. Which of the following is the most likely diagnosis?","options":["Central neuropathy (myelomalacia)","Post-anesthetic myopathy","Peripheral neuropathy","Hyperkalemic periodic paralysis","Limb fracture"],"correct":0,"why":"A \"dog-sitting\" position after prolonged recumbency is the lecture's hallmark of central neuropathy (myelomalacia), caused by prolonged pressure on the spinal cord. It can progress to severe neurological deficits and carries a poor prognosis. Recovery is the most dangerous phase for horses, with 42% of perioperative deaths, from fractures, myopathy, and neuropathy.","wrong":{"1":"Myopathy follows long anesthesia with hypotension, so it is a strong suspect. It causes painful, weak muscles and may cause coffee-colored urine; this horse's muscles are soft and painless.","2":"Peripheral neuropathy is non-painful, like this case. It affects a single nerve (radial, femoral, facial), not both hindlimbs in a dog-sitting posture.","3":"HYPP causes weakness at recovery. It affects Quarter Horses with an SCN4A mutation, not Warmbloods.","4":"Fractures are a major cause of death in recovery. They are painful and usually affect a single limb."}}];
+var LET = ["A", "B", "C", "D", "E"];
+var N = QS.length;
+
+function pctOf(right, n) { return n ? Math.round(100 * right / n) : 0; }
+function band(p) { return p < 50 ? "under-50" : (p < 70 ? "50-69" : (p < 85 ? "70-84" : "85-up")); }
+function gc(name) { try { if (window.goatcounter && window.goatcounter.count) { window.goatcounter.count({ path: name, title: name, event: true }); } } catch (e) {} }
+function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function toTop() { try { window.scrollTo(0, 0); } catch (e) {} }
+function blank() { var a = []; for (var i = 0; i < N; i++) a.push(null); return a; }
+function allIdx() { var a = []; for (var i = 0; i < N; i++) a.push(i); return a; }
+
+// first: first-try answer per question for this attempt; answers: latest answer (retries update it)
+// round: question indices in the current pass; fired: GoatCounter events already sent this attempt
+function freshAttempt() { return { first: blank(), answers: blank(), round: allIdx(), retry: false, cur: 0, sel: null, done: false, fired: {}, roundDone: {} }; }
+var S = freshAttempt();
+S.screen = "disclaimer";
+var KEY = "t4-weekly-" + CFG.id;
+function store(val) { try { window.localStorage.setItem(KEY, JSON.stringify(val)); } catch (e) {} }
+function loadSaved() { try { var v = window.localStorage.getItem(KEY); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+function save() { store({ first: S.first, answers: S.answers, round: S.round, retry: S.retry, cur: S.cur, done: S.done, fired: S.fired, roundDone: S.roundDone || {} }); }
+function validSaved(v) { return v && v.first && v.first.length === N && v.answers && v.answers.length === N && v.round && v.round.length && v.fired; }
+function fire(ev) { if (S.fired[ev]) return; S.fired[ev] = true; gc(CFG.id + "-" + ev); }
+
+function roundAnswered() { return S.round.filter(function (i) { return isCheckedInRound(i); }).length; }
+function isCheckedInRound(i) { return S.retry ? !!(S.roundDone && S.roundDone[i]) : S.first[i] !== null; }
+function shownAnswer(i) { return S.retry && S.round.indexOf(i) >= 0 && !(S.roundDone && S.roundDone[i]) ? null : S.answers[i]; }
+
+function score() {
+  var R = { right: 0, now: 0, byLec: {}, order: [] };
+  QS.forEach(function (q, i) {
+    var ok = S.first[i] === q.correct;
+    if (ok) R.right++;
+    if (S.answers[i] === q.correct) R.now++;
+    if (!R.byLec[q.lec]) { R.byLec[q.lec] = { right: 0, n: 0 }; R.order.push(q.lec); }
+    R.byLec[q.lec].n++; if (ok) R.byLec[q.lec].right++;
+  });
+  R.pct = pctOf(R.right, N);
+  R.review = R.order.filter(function (l) { return R.byLec[l].right < R.byLec[l].n; });
+  return R;
+}
+function stillMissed() { var m = []; QS.forEach(function (q, i) { if (S.answers[i] !== q.correct) m.push(i); }); return m; }
+
+var app = document.getElementById("app");
+
+function disclaimerScreen() {
+  app.innerHTML = '<section class="sheet"><h2>Before you start</h2><div class="notice">' +
+    '<p>This practice set is a resource to help you pinpoint where to spend more time fixing knowledge gaps.</p>' +
+    '<p>The questions are AI generated and based on the lecture slides. Faculty are the experts. They likely shared more context in lecture that is not on the slides.</p>' +
+    '<p><b>Best practice:</b> review your class notes and talk with faculty about any topic you are unsure about.</p>' +
+    '<p>Think of this resource as a tool to help you decide how to spend your study time. Do not make this resource, or any AI resource, the only tool you use to prepare for your final exam.</p>' +
+    '<p><b>Your privacy:</b> your answers and scores are not collected, saved by us, or shared. They stay in this browser on your device. The site only counts visits anonymously, with no names or personal information.</p></div>' +
+    '<label class="agree"><input type="checkbox" id="agree"> I understand</label>' +
+    '<div class="navrow"><span></span><button class="primary" type="button" id="cont" disabled>Continue</button></div></section>';
+  var a = document.getElementById("agree"), c = document.getElementById("cont");
+  a.onchange = function () { c.disabled = !a.checked; };
+  c.onclick = function () {
+    if (!a.checked) return;
+    gc(CFG.id + "-disclaimer-ok");
+    var v = loadSaved();
+    if (validSaved(v) && (v.done || v.first.some(function (x) { return x !== null; }))) { S.screen = "resume"; S.saved = v; }
+    else beginAttempt();
+    render(); toTop();
+  };
+}
+
+function resumeScreen() {
+  var v = S.saved, n = v.first.filter(function (x) { return x !== null; }).length;
+  app.innerHTML = '<section class="sheet"><h2>' + esc(CFG.title) + '</h2>' +
+    '<p>' + (v.done ? "You finished this set on this device before." : "You have checked " + n + " of " + N + " questions in this set on this device.") + '</p>' +
+    '<div class="navrow"><button type="button" id="fresh">Start over</button><button class="primary" type="button" id="resume">' + (v.done ? "See your results" : "Resume where you left off") + '</button></div></section>';
+  document.getElementById("fresh").onclick = function () { beginAttempt(); render(); toTop(); };
+  document.getElementById("resume").onclick = function () {
+    S.first = v.first; S.answers = v.answers; S.round = v.round; S.retry = !!v.retry; S.cur = v.cur || 0; S.done = !!v.done; S.fired = v.fired; S.sel = null;
+    S.roundDone = {};
+    if (S.retry) S.round.forEach(function (i) { if (S.answers[i] !== null && v.roundDone && v.roundDone[i]) S.roundDone[i] = true; });
+    S.screen = S.done && !S.retry ? "results" : "quiz";
+    if (S.screen === "quiz") fire("start");
+    render(); toTop();
+  };
+}
+
+function beginAttempt() {
+  S = freshAttempt(); S.screen = "quiz";
+  fire("start"); save();
+}
+
+function gridHtml() {
+  var h = '<div class="grid">';
+  QS.forEach(function (q, i) {
+    var c = [], a = shownAnswer(i), out = S.retry && S.round.indexOf(i) < 0;
+    if (a !== null) c.push(a === q.correct ? "r-ok" : "r-bad");
+    if (out) c.push("skip");
+    if (S.screen === "quiz" && i === S.cur) c.push("cur");
+    var st = a === null ? "not answered" : (a === q.correct ? "correct" : "missed");
+    h += '<button type="button" class="' + c.join(" ") + '" data-go="' + i + '" aria-label="Question ' + (i + 1) + ', ' + st + '">' + (i + 1) + '</button>';
+  });
+  return h + '</div>';
+}
+function bindGrid() { Array.prototype.forEach.call(document.querySelectorAll("[data-go]"), function (b) { b.onclick = function () { S.cur = +b.getAttribute("data-go"); S.sel = null; S.screen = "quiz"; save(); render(); toTop(); }; }); }
+
+function nextUnanswered() { for (var k = 0; k < S.round.length; k++) { if (!isCheckedInRound(S.round[k])) return S.round[k]; } return -1; }
+
+function quizScreen() {
+  var i = S.cur, q = QS[i], a = shownAnswer(i), done = a !== null, inRound = S.round.indexOf(i) >= 0;
+  var cnt = roundAnswered(), tot = S.round.length;
+  var h = '<section class="sheet"><div class="qhead"><span class="qnum">Question ' + (i + 1) + ' of ' + N + '</span><span class="meta">' + (S.retry ? "Retry round: " : "") + cnt + ' of ' + tot + ' checked</span></div>' +
+    '<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="' + tot + '" aria-valuenow="' + cnt + '"><i style="width:' + pctOf(cnt, tot) + '%"></i></div>' +
+    '<p class="stem">' + esc(q.stem) + '</p>';
+  if (!done && !inRound) {
+    h += '<p class="meta">This question is not part of the retry round.</p>';
+  }
+  if (!done) {
+    q.options.forEach(function (o, j) { h += '<button type="button" class="opt' + (S.sel === j ? " sel" : "") + '" data-opt="' + j + '" aria-pressed="' + (S.sel === j) + '"' + (inRound ? "" : " disabled") + '><span class="let">' + LET[j] + '</span><span class="txt">' + esc(o) + '</span></button>'; });
+  } else {
+    q.options.forEach(function (o, j) {
+      var c = j === q.correct ? " correct" : (j === a ? " wrongpick" : "");
+      var tag = j === q.correct ? " (correct answer)" : (j === a ? " (your answer)" : "");
+      h += '<div class="opt' + c + '"><span class="let">' + LET[j] + '</span><span class="txt">' + esc(o) + '<b>' + tag + '</b></span></div>';
+    });
+    var ok = a === q.correct;
+    h += '<div class="callout' + (ok ? " ok" : "") + '" id="verdict"><b>' + (ok ? "Correct." : "Not quite. The answer is " + LET[q.correct] + ".") + '</b></div>' +
+      '<p><span class="meta">Lecture:</span> <span class="pill" id="lec">' + esc(q.lec) + '</span></p>' +
+      '<div class="why"><b>Why ' + LET[q.correct] + '. ' + esc(q.options[q.correct]) + ' is correct:</b> ' + esc(q.why) + '</div>';
+    if (!ok) h += '<div class="pick"><b>Why your answer, ' + LET[a] + '. ' + esc(q.options[a]) + ', misses:</b> ' + esc(q.wrong[a]) + '</div>';
+    h += '<details class="others" id="others"><summary>Why the other options miss</summary>';
+    q.options.forEach(function (o, j) { if (j !== q.correct) h += '<p><b>' + LET[j] + '. ' + esc(o) + ':</b> ' + esc(q.wrong[j]) + '</p>'; });
+    h += '</details>';
+  }
+  var nu = nextUnanswered(), pos = S.round.indexOf(i);
+  h += '<div class="navrow"><span></span>';
+  if (!done && inRound) h += '<button type="button" class="primary" id="check"' + (S.sel === null ? " disabled" : "") + '>Check answer</button>';
+  else if (nu < 0) h += '<button type="button" class="teal" id="finish">See results</button>';
+  else h += '<button type="button" class="primary" id="next">Next question</button>';
+  h += '</div></section>' +
+    '<section class="sheet"><h3 style="margin-top:0">Question navigator</h3>' + gridHtml() +
+    '<div class="legend">Green = correct, red = missed. Select a number to go to that question.</div></section>';
+  app.innerHTML = h;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-opt]"), function (b) { b.onclick = function () { S.sel = +b.getAttribute("data-opt"); render(); }; });
+  var ck = document.getElementById("check");
+  if (ck) ck.onclick = function () {
+    if (S.sel === null) return;
+    S.answers[i] = S.sel;
+    if (!S.retry) S.first[i] = S.sel; else S.roundDone[i] = true;
+    S.sel = null; save(); render();
+  };
+  var nx = document.getElementById("next");
+  if (nx) nx.onclick = function () {
+    var target = -1;
+    for (var k = pos + 1; k < S.round.length; k++) { if (!isCheckedInRound(S.round[k])) { target = S.round[k]; break; } }
+    if (target < 0) target = nu;
+    S.cur = target; S.sel = null; save(); render(); toTop();
+  };
+  var fn = document.getElementById("finish");
+  if (fn) fn.onclick = finish;
+  bindGrid();
+}
+
+function finish() {
+  S.done = true; S.screen = "results"; S.sel = null;
+  if (!S.fired.complete) { var R = score(); fire("complete"); fire("score-" + band(R.pct)); }
+  if (S.retry) S.lastRetry = { right: S.round.filter(function (i) { return S.answers[i] === QS[i].correct; }).length, n: S.round.length };
+  S.retry = false; S.round = allIdx(); S.roundDone = {};
+  save(); render(); toTop();
+}
+
+function resultsScreen() {
+  var R = score(), miss = stillMissed();
+  var h = '<section class="sheet"><h2>Your results</h2><div class="big" id="score">' + R.right + ' of ' + N + ' (' + R.pct + '%)</div>' +
+    '<p class="meta">First try on each question.' + (R.now !== R.right ? ' After retrying missed questions: ' + R.now + ' of ' + N + '.' : '') + '</p>';
+  if (S.lastRetry) h += '<p class="meta">Last retry round: ' + S.lastRetry.right + ' of ' + S.lastRetry.n + ' correct.</p>';
+  if (R.review.length) {
+    h += '<div class="callout" id="review"><b>Review these lectures</b><ul>';
+    R.review.forEach(function (l) { h += '<li>' + esc(l) + ' (' + R.byLec[l].right + ' of ' + R.byLec[l].n + ')</li>'; });
+    h += '</ul></div>';
+  } else h += '<div class="callout ok" id="review"><b>No misses in this set.</b> Try the other set for this week to keep testing yourself.</div>';
+  h += '<h3>Score by lecture</h3><table id="bylec"><tr><th class="c1">Lecture</th><th class="num c2">Score</th></tr>';
+  R.order.forEach(function (l) { var r = R.byLec[l]; h += '<tr class="' + (r.right < r.n ? "low" : "") + '"><td>' + esc(l) + '</td><td class="num">' + r.right + ' / ' + r.n + '</td></tr>'; });
+  h += '</table>' +
+    '<h3>What to do next</h3><ol class="steps"><li><b>Go back to the lectures listed above.</b> Check those topics against your class notes and bring questions to faculty.</li>' +
+    '<li><b>Retry your misses.</b> Read the last line of the question first, then read the case looking for the clues it asks about.</li>' +
+    '<li><b>Try the other set.</b> It covers the same week with new questions.</li></ol>' +
+    '<div class="navrow"><button type="button" id="again">Start over</button>' + (miss.length ? '<button type="button" class="primary" id="retry">Retry missed questions only (' + miss.length + ')</button>' : '<span></span>') + '</div>' +
+    '<div class="links"><a href="' + CFG.other + '">' + esc(CFG.otherLabel) + '</a><a href="index.html">All weekly sets</a></div></section>' +
+    '<section class="sheet"><h3 style="margin-top:0">Review any question</h3>' + gridHtml() + '<div class="legend">Green = correct, red = missed. Select a number to see the question and explanation.</div></section>';
+  app.innerHTML = h;
+  var rt = document.getElementById("retry");
+  if (rt) rt.onclick = function () {
+    S.round = stillMissed(); S.retry = true; S.roundDone = {}; S.done = false; S.cur = S.round[0]; S.sel = null; S.screen = "quiz"; S.lastRetry = null;
+    save(); render(); toTop();
+  };
+  document.getElementById("again").onclick = function () { beginAttempt(); render(); toTop(); };
+  bindGrid();
+}
+
+function render() {
+  if (S.screen === "disclaimer") disclaimerScreen();
+  else if (S.screen === "resume") resumeScreen();
+  else if (S.screen === "quiz") quizScreen();
+  else resultsScreen();
+}
+render();
+</script>
+<script data-goatcounter="https://learningwithdra.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="author" content="Dr. Renae Azziz">
+<title>Week 6 Systems 4 IIO: Set 1 | T4 Weekly Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root {
+  --navy:#14294B; --teal:#1F7A8C; --aqua:#E8F4F6; --yellow:#F5C518; --ink:#16202E; --muted:#4F5D6E; --rule:#C9D6DD;
+  --bg:#FBFCFC; --paper:#FFFFFF; --on:#FFFFFF; --red:#B8392F; --redbg:#FBECEA; --green:#2E7D4F; --greenbg:#E7F3EC;
+  --serif:Caladea, Cambria, Georgia, serif; --sans:"Source Sans 3", "Segoe UI", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --navy:#A9C7E8; --teal:#62B7C8; --aqua:#1A3140; --ink:#E4EAF0; --muted:#A6B4C2; --rule:#33465C;
+    --bg:#0F1826; --paper:#14202F; --on:#0F1826; --red:#F0948A; --redbg:#3A1F1E; --green:#86CDA2; --greenbg:#17301F;
+  }
+}
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; font-family:var(--serif); color:var(--ink); background:var(--bg); font-size:17px; line-height:1.55; overflow-wrap:break-word; }
+header { background:var(--bg); border-bottom:3px solid var(--navy); position:sticky; top:0; z-index:5; }
+.hwrap { max-width:760px; margin:0 auto; padding:10px 16px 9px; }
+.kicker { font-family:var(--sans); font-size:13px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--teal); text-decoration:none; }
+header h1 { font-size:21px; margin:0; color:var(--navy); line-height:1.25; }
+main { max-width:760px; margin:0 auto; padding:18px 16px 32px; }
+section.sheet { background:var(--paper); border:1px solid var(--rule); border-radius:2px; padding:22px 24px; margin-bottom:18px; }
+h2 { color:var(--navy); margin:0 0 12px; font-size:26px; line-height:1.25; }
+h3 { color:var(--navy); margin:22px 0 8px; font-size:19px; padding-bottom:4px; border-bottom:1px solid var(--rule); }
+p { margin:0 0 12px; }
+a { color:var(--teal); font-weight:600; }
+button, .btn { font-family:var(--sans); font-size:16px; font-weight:600; border-radius:3px; border:1px solid var(--navy); background:var(--paper); color:var(--navy); padding:9px 16px; cursor:pointer; line-height:1.3; text-decoration:none; display:inline-block; text-align:center; }
+button.primary { background:var(--navy); color:var(--on); }
+button.teal { background:var(--teal); border-color:var(--teal); color:var(--on); }
+button:disabled { opacity:.4; cursor:default; }
+button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible { outline:3px solid var(--yellow); outline-offset:2px; }
+ol.steps { padding-left:22px; }
+ol.steps li { margin-bottom:8px; }
+.notice { border-left:4px solid var(--yellow); background:var(--aqua); padding:14px 16px; margin:0 0 16px; }
+.notice p:last-child { margin-bottom:0; }
+.agree { font-family:var(--sans); font-size:17px; font-weight:600; display:flex; align-items:center; gap:10px; margin:6px 0 4px; cursor:pointer; }
+.agree input { width:22px; height:22px; margin:0; accent-color:var(--navy); }
+.qhead { display:flex; justify-content:space-between; align-items:baseline; gap:6px 12px; flex-wrap:wrap; margin-bottom:8px; }
+.qnum { color:var(--navy); font-weight:700; font-size:21px; }
+.meta { font-family:var(--sans); color:var(--muted); font-size:14px; }
+.prog { height:8px; background:var(--aqua); border:1px solid var(--rule); overflow:hidden; margin:0 0 14px; }
+.prog i { display:block; height:100%; background:var(--teal); }
+.stem { margin:0 0 16px; padding-top:10px; border-top:1px solid var(--rule); white-space:pre-wrap; }
+.opt { display:flex; align-items:flex-start; gap:12px; width:100%; text-align:left; border:1px solid var(--rule); background:var(--paper); color:var(--ink); border-radius:3px; padding:10px 12px; margin-bottom:8px; font-family:var(--serif); font-weight:400; font-size:inherit; }
+.opt .let { flex:0 0 30px; height:30px; border:1px solid var(--navy); border-radius:50%; color:var(--navy); font-family:var(--sans); font-weight:700; display:flex; align-items:center; justify-content:center; }
+.opt.sel { border-color:var(--navy); background:var(--aqua); box-shadow:inset 3px 0 0 var(--navy); }
+.opt.sel .let { background:var(--navy); color:var(--on); }
+.opt.correct { border-color:var(--green); background:var(--greenbg); }
+.opt.correct .let { background:var(--green); border-color:var(--green); color:var(--on); }
+.opt.wrongpick { border-color:var(--red); background:var(--redbg); }
+.opt.wrongpick .let { background:var(--red); border-color:var(--red); color:var(--on); }
+.opt .txt { padding-top:2px; min-width:0; }
+.navrow { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-top:16px; }
+.grid { display:grid; grid-template-columns:repeat(15, minmax(0, 1fr)); gap:5px; }
+.grid button { padding:6px 0; font-size:14px; font-weight:600; min-width:0; }
+.grid button.cur { outline:3px solid var(--teal); outline-offset:1px; }
+.grid button.r-ok { background:var(--greenbg); border-color:var(--green); color:var(--green); }
+.grid button.r-bad { background:var(--redbg); border-color:var(--red); color:var(--red); }
+.grid button.skip { opacity:.45; }
+.legend { font-family:var(--sans); font-size:14px; color:var(--muted); margin-top:8px; }
+.big { font-size:42px; font-weight:700; color:var(--navy); line-height:1.2; margin-bottom:6px; }
+table { table-layout:fixed; border-collapse:collapse; width:100%; font-size:16px; margin-bottom:10px; }
+th { font-family:var(--sans); font-size:14px; text-transform:uppercase; letter-spacing:.04em; color:var(--navy); text-align:left; padding:6px 8px; border-bottom:2px solid var(--navy); }
+td { border-bottom:1px solid var(--rule); padding:7px 8px; vertical-align:top; }
+td.num, th.num { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+th.c1 { width:70%; } th.c2 { width:30%; }
+tr.low td { background:var(--redbg); }
+tr.low td:first-child { box-shadow:inset 4px 0 0 var(--red); }
+.callout { border:1px solid var(--red); background:var(--redbg); padding:12px 14px; margin:12px 0; }
+.callout b { color:var(--red); }
+.callout.ok { border-color:var(--green); background:var(--greenbg); }
+.callout.ok b { color:var(--green); }
+.callout ul { margin:6px 0 0; padding-left:20px; }
+.why { background:var(--aqua); border-left:4px solid var(--navy); padding:12px 14px; margin-top:12px; }
+.why b { color:var(--navy); }
+.pick { border:1px solid var(--red); border-left-width:4px; padding:12px 14px; margin-top:10px; }
+details.others { margin-top:12px; }
+details.others summary { cursor:pointer; font-family:var(--sans); font-weight:600; color:var(--navy); }
+details.others p { margin:10px 0 0; }
+.pill { display:inline-block; font-family:var(--sans); border:1px solid var(--teal); color:var(--teal); border-radius:2px; padding:1px 8px; font-size:14px; font-weight:600; }
+.links { font-family:var(--sans); font-size:16px; margin:16px 0 0; display:flex; gap:8px 18px; flex-wrap:wrap; }
+.hidden { display:none !important; }
+footer { max-width:760px; margin:0 auto; text-align:center; color:var(--muted); font-size:14px; padding:14px 16px 28px; border-top:1px solid var(--rule); }
+@media (max-width:600px) {
+  body { font-size:16px; }
+  .grid { grid-template-columns:repeat(8, minmax(0, 1fr)); }
+  h2 { font-size:22px; }
+  .big { font-size:34px; }
+  section.sheet { padding:16px 14px; }
+  .navrow button { flex:1 1 40%; }
+  header h1 { font-size:18px; }
+  table { font-size:15px; }
+}
+@media print {
+  header { position:static; }
+  .navrow, .grid, .legend, .prog { display:none !important; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap"><a class="kicker" href="index.html">T4 Weekly Practice</a><h1>Week 6 Systems 4 IIO: Set 1</h1></div>
+</header>
+<main id="app"></main>
+<footer>Question design framework by Dr. R. Azziz, Board Review Strategist, SGU SVM. Study tool only.</footer>
+<script>
+var CFG = {"id":"w6s1","title":"Week 6 Systems 4 IIO: Set 1","other":"week-6-set-2.html","otherLabel":"Try Set 2 for Week 6"};
+var QS = [{"lec":"Antimicrobial Stewardship","stem":"A 6-year-old spayed female domestic shorthair cat is ready for discharge after a tick-borne infection was diagnosed. She will go home on oral doxycycline tablets given twice daily for several weeks. She is eating well, her hydration is normal, and her renal values are within reference intervals. The owner asks which side effect she should watch for most closely in a cat on this drug. Which of the following adverse effects should be the focus of discharge counseling?","options":["Keratoconjunctivitis sicca","Blindness","Esophageal stricture","Ototoxicity","Aplastic anemia in the owner"],"correct":2,"why":"Doxycycline in a cat points straight to esophageal stricture, which the lecture marks with three stars as the key doxycycline toxicity in cats. The lecture's toxicity slides pair each drug with its signature problem so you can match drug to side effect at discharge. The same slides list renal tubular disease and tooth enamel changes for tetracyclines as a class.","wrong":{"0":"KCS is the NAVLE-starred side effect on the lecture's slide, which makes it feel like the safe pick. It belongs to sulfonamides, along with blood dyscrasias and polyarthritis in Dobermans, not doxycycline.","1":"Blindness is a cat-specific drug toxicity in the lecture, so it is tempting for a feline case. It is listed under enrofloxacin, not doxycycline.","3":"Ototoxicity is a well-known antimicrobial toxicity. The lecture lists it, with nephrotoxicity, under aminoglycosides, which are \"not a first choice.\"","4":"Owner safety is part of the lecture's prescribing checklist, which makes this plausible. Aplastic anemia in humans is the chloramphenicol warning, not a doxycycline one."}},{"lec":"Systemic Fungal Infections","stem":"A 3-year-old intact male Labrador retriever used for duck hunting along a Tennessee river has a 4-week history of dry cough, weight loss, and a draining skin lesion. Physical exam shows generalized lymphadenopathy and anterior uveitis in the left eye. Total calcium is 13.1 mg/dL (reference interval 9.0-11.5 mg/dL). Lymph node cytology shows pyogranulomatous inflammation with broad-based budding yeast, and blastomycosis is diagnosed. Itraconazole is started with food. Which of the following is most useful for monitoring his response to treatment over the coming months?","options":["Urine antigen test","Paired antibody titers","Repeat fungal culture","Complement fixation titer","India ink cytology"],"correct":0,"why":"The dog fits the lecture's blastomycosis profile: a young, male, large sporting breed near water in an endemic state, with lungs, lymph nodes, eyes, and skin involved and possible hypercalcemia. On the diagnostics slide, the Mira Vista antigen test on urine is labeled \"useful for monitoring.\" Itraconazole is the treatment of choice, given for at least 3-6 months and continued until clinical signs are gone, so a repeatable test that tracks the infection is needed. Recurrence occurs in 20% of dogs, which is another reason to monitor.","wrong":{"1":"Serology is on the blastomycosis diagnostics slide, which makes this tempting. The slide says paired titers may be helpful early on, for diagnosis, not for monitoring.","2":"Culture is a definitive test on the slide. It can take weeks and carries zoonotic potential, so it is not a practical way to track treatment.","3":"Complement fixation is a fungal serology test in this lecture, but it measures IgG antibodies for coccidioidomycosis, not blastomycosis.","4":"India ink is a cytology stain in this lecture, so it sounds like a fungal monitoring tool. The slides list it for cryptococcosis, not blastomycosis."}},{"lec":"Meat Inspection","stem":"You are the public health veterinarian at a slaughter establishment. Four animals were designated suspect during ante-mortem inspection in the lairage and are held for your examination. You record rectal temperatures before deciding their disposition. Which of the following animals may be condemned ante-mortem on the basis of its temperature?","options":["Market hog at 105.8°F","Steer at 104.6°F","Market hog at 104.9°F","Horse at 104.8°F","Ewe at 105.2°F"],"correct":4,"why":"The lecture's temperature slide lists the levels at or above which a suspect animal may be condemned ante-mortem: cattle, sheep, and horses at 105.0°F or higher, and swine at 106.0°F or higher. The ewe at 105.2°F is above the sheep threshold. Temperature checks are part of the PHV's further examination of suspect animals, which are then slaughtered separately under supervision if not condemned.","wrong":{"0":"105.8°F would exceed the cattle, sheep, and horse cutoff, which makes it look like a condemnation. Swine have a higher threshold of 106.0°F, so this hog is below it.","1":"The steer is febrile, which is why it was suspect. The cattle threshold is 105.0°F, and 104.6°F is below it.","2":"Pigs have the highest threshold on the slide, 106.0°F. At 104.9°F this hog is well below it.","3":"Horses share the 105.0°F threshold with cattle and sheep. 104.8°F does not reach it."}},{"lec":"Prescribing in Livestock Species","stem":"A goat producer calls a veterinarian who last visited the farm 3 years ago and has not seen the current herd. The producer describes several goats with lameness by phone and asks the veterinarian to dispense an FDA-approved cattle product for extra-label use. No drug is labeled for this condition in goats, the product is not on any prohibited list, FARAD can supply a withdrawal interval, and the veterinarian keeps records for at least 2 years. Under AMDUCA, which of the following prevents legal extra-label use here?","options":["No FARAD withdrawal interval","No valid VCPR","Goats are a major species","Prohibited drug class","Short record retention"],"correct":1,"why":"The AMDUCA decision tree starts with one question: is there a valid VCPR? If not, ELDU is not allowed. A legal VCPR requires that the veterinarian has sufficient knowledge of the animals and has recently seen them or made timely visits to the premises. A veterinarian who has not been on the farm in 3 years and has not seen these goats does not meet it, no matter how well the other requirements are satisfied.","wrong":{"0":"A science-based withdrawal interval from FARAD is required, which makes this tempting. The stem says FARAD can supply one, so this requirement is met.","2":"Species status matters for labeling and residues. The lecture lists goats as a minor species; the major species are cattle, swine, chickens, and turkeys.","3":"Prohibited drugs would stop ELDU at a later step of the tree. The stem states the product is not on any prohibited list.","4":"AMDUCA does require ELDU records. The stem says they are kept at least 2 years, which is the lecture's requirement."}},{"lec":"Mast Cell Tumors","stem":"A 7-year-old neutered male Labrador retriever had a 1.5-cm dermal mass removed from the flank. Histopathology reports a low-grade (Grade I) mast cell tumor with incomplete margins. The dog is otherwise healthy, and the owner declines a second surgery. The owner asks whether chemotherapy should be started to lower the chance of regrowth. Which of the following is the most appropriate recommendation?","options":["Vinblastine and prednisone","Toceranib","Prednisone alone","No chemotherapy","Vinblastine, prednisone, and CCNU"],"correct":3,"why":"The lecture lists incompletely resected low-grade MCT under \"When is chemotherapy NOT indicated,\" because chemotherapy will not reduce recurrence risk and the recurrence risk is low overall. Chemotherapy is also not indicated after resection of a low-grade MCT or for low-grade MCT with early (HN1 or HN2) node metastasis if locoregional disease is controlled. Grade remains the main prognostic factor for dermal MCT.","wrong":{"0":"Vinblastine and prednisone is the lecture's post-operative protocol, which is why it comes to mind. It is indicated for high grade II or grade III tumors or negative prognostic factors, not a low-grade tumor.","1":"Toceranib appears in the lecture as a systemic option. It is listed for non-resectable MCT, not for a low-grade tumor that has been removed.","2":"Prednisone alone is the least aggressive option on the slide. It is listed for non-resectable MCT, with a response rate of 20%, not after resection of a low-grade tumor.","4":"This combination is one of the lecture's protocols for non-resectable MCT. This tumor was removed and is low grade."}},{"lec":"Public Health 2","stem":"Twenty-two residents and staff at a nursing home develop abdominal cramps and watery diarrhea, and all recover within 2 days. None has fever, vomiting, or neurologic signs. All ate beef stew at lunch. The stew was cooked in a large pot the evening before, left on the counter to cool slowly overnight, and reheated briefly before serving. Culture of the leftover stew grows a spore-forming anaerobe, and PCR detects an enterotoxin gene. Which of the following is the most likely cause?","options":["Staphylococcus aureus","Clostridium botulinum","Listeria monocytogenes","Clostridium perfringens","Escherichia coli O157:H7"],"correct":3,"why":"Every clue matches the lecture's C. perfringens slides: a spore-forming anaerobe, a meat dish cooked and allowed to cool slowly, and an institutional setting. Spores survive cooking and turn into the vegetative form, which replicates fast, so large numbers of bacteria are ingested. The illness is due to temperature abuse of food. Diagnosis is by culture of implicated foods or stool, or PCR of the enterotoxin.","wrong":{"0":"S. aureus is on the lecture's preformed-toxin list, which makes it a classic food poisoning choice. The slides tie spore-forming anaerobes and slowly cooled cooked meat dishes to C. perfringens instead.","1":"C. botulinum is another Clostridium, which makes it a close neighbor. The lecture describes a potent neuroparalytic toxin linked to canned foods and raw meats, and no one here has neurologic signs.","2":"Listeria is a serious foodborne pathogen in the lecture, which makes it tempting. It grows at refrigeration temperature and is linked to raw milk, soft cheeses, and RTE deli meats, not to slowly cooled cooked meat.","4":"O157:H7 is a cattle-associated pathogen, which fits beef. The lecture links it to raw or undercooked ground beef and HUS, not slowly cooled stew."}},{"lec":"Public Health 3","stem":"A state screens 2,000 cattle in a region where the prevalence of bovine TB is 10%. The screening test has a sensitivity of 80% and a specificity of 95%. A producer whose cow tested positive asks how likely it is that the cow is truly infected. What is the positive predictive value of the test in this population?","options":["80%","64%","95%","97.7%","36%"],"correct":1,"why":"With 10% prevalence, 200 of 2,000 cattle are infected and 1,800 are not. True positives are 80% of 200 = 160, so false negatives are 40. True negatives are 95% of 1,800 = 1,710, so false positives are 90. PPV = TP/(TP + FP) = 160/(160 + 90) = 160/250 = 64%. The lecture defines PPV as the proportion of animals with a positive test result that truly have the condition.","wrong":{"0":"80% is the sensitivity, TP/(TP + FN). It describes how well the test finds infected animals, not how likely a positive animal is infected.","2":"95% is the specificity, TN/(TN + FP). It is a property of the test, not the probability that this positive cow is infected.","3":"97.7% is the NPV, 1,710/(1,710 + 40). It answers the question for a negative animal, not a positive one.","4":"36% is the share of positive results that are false (90/250). The PPV is the share that are true."}},{"lec":"CBL","stem":"A 4-year-old Holstein cow is 9 days in milk. Her milk yield fell from 38 L to 12 L over a day, and she is refusing feed. She has lost weight since calving. Rectal temperature is 104.2°F, heart rate 104 beats/min, and she has a foul-smelling vaginal discharge with a uterus that has not involuted. Following the CBL's reasoning for an inappetent fresh cow, which of the following tests should be prioritized?","options":["Ketones and NEFA","Complete blood count","Biochemistry panel","Peritoneal tap","Thoracic ultrasound"],"correct":0,"why":"The CBL's test table selects blood ketones and NEFA for a fresh cow that is not eating and has lost weight, because inappetence puts her at risk of negative energy balance and fatty liver. The CBL also notes the result may be useful for prognosis. Its take-home point is to assume every fresh cow is in negative energy balance and support her accordingly. Uterine ultrasound and urinalysis were the other tests chosen to confirm the reproductive and urinary findings.","wrong":{"1":"A CBC is a routine first test, which makes it tempting. The CBL did not select it because the fever already indicates inflammation.","2":"Biochemistry screens for liver, renal, and electrolyte disease. The CBL did not select it because the risk period for periparturient metabolic disease had passed.","3":"A peritoneal tap looks for peritonitis or GIT torsion. The CBL did not select it because other differentials were the priority.","4":"Thoracic ultrasound checks for lung dysfunction or pleural effusion. The CBL did not select it because there was no evidence of lung dysfunction, and this cow's signs point elsewhere."}},{"lec":"Antimicrobial Stewardship","stem":"During an investigation of resistant Salmonella on a poultry farm, a laboratory shows that a resistance gene moved from one bacterial strain to another. The two strains never made direct contact, and no free DNA was present in the culture medium. Electron microscopy shows bacteriophage particles carrying the resistance gene into the recipient cells. Which of the following transfer mechanisms is this?","options":["Conjugation","Transformation","Chromosomal mutation","Efflux pump activation","Transduction"],"correct":4,"why":"The lecture lists three ways resistance is transferred between bacteria: conjugation (sex pilus), transformation (resistance DNA acquired from the environment), and transduction (bacteriophage). A phage carrying the gene into a new cell, without contact and without free DNA, is transduction. The horizontal gene transfer diagram shows the AMR gene moving from a phage into the transduced cell.","wrong":{"0":"Conjugation is a horizontal transfer mechanism, so it is a near neighbor. It requires direct contact through a sex pilus, which the stem rules out.","1":"Transformation also moves resistance DNA between bacteria. It uses DNA taken up from the environment, and no free DNA was present.","2":"Chromosomal mutation is a genetic cause of acquired resistance. It arises spontaneously in the bacterium's own DNA rather than being carried in from another strain.","3":"Efflux pumps are a biochemical resistance mechanism. They lower the drug concentration inside the cell and do not move genes between strains."}},{"lec":"Systemic Fungal Infections","stem":"An 8-year-old neutered male domestic shorthair cat that hunts around a barn used by pigeons has a 2-month history of sneezing, stertor, and a firm swelling over the bridge of the nose. This week he developed a head tilt and ataxia. Cytology of nasal discharge stained with India ink shows encapsulated yeast. Serum creatinine is 1.4 mg/dL (reference interval 0.8-2.4 mg/dL). Which of the following antifungal drugs is the best choice for this cat?","options":["Itraconazole","Topical clotrimazole","Fluconazole","Potassium iodide","Terbinafine and prednisone"],"correct":2,"why":"Nasal signs, a nasal swelling, pigeon exposure, and encapsulated yeast on India ink cytology fit cryptococcosis, the most common fungal infection of cats. The lecture lists local invasion to the CNS and notes that C. gattii is more CNS invasive. On the treatment slide, fluconazole is the drug to use \"if CNS.\" Treatment continues for 2 months past resolution of clinical signs, with serum antigen monitoring.","wrong":{"0":"Itraconazole is on the cryptococcosis treatment slide, which makes it a close neighbor. The slide specifies fluconazole when the CNS is involved, as it is here.","1":"Topical clotrimazole is a nasal fungal treatment in the lecture, which fits the nasal swelling. It is the aspergillosis treatment, not a cryptococcosis drug.","3":"Potassium iodide appears in the lecture as a fungal treatment. It is for sporotrichosis, and the slide says not in cats.","4":"This combination, with itraconazole, is the lecture's pythiosis treatment. It is not used for cryptococcosis."}},{"lec":"Meat Inspection","stem":"A 4-year-old beef steer arrives for slaughter with a hard, painless enlargement of the right mandible. He is bright and alert and is passed at ante-mortem inspection. At post-mortem inspection, the lesion is a chronic bony enlargement of the mandible consistent with actinomycosis. The lymph nodes, lungs, and other organs have no lesions, and there is no evidence of systemic involvement. Which of the following is the most appropriate post-mortem judgment?","options":["Entire carcass condemned","Head condemned, carcass passed","Affected lymph nodes condemned only","Condemned at ante-mortem","Passed with no trimming"],"correct":1,"why":"Actinomycosis (lumpy jaw), caused by Actinomyces bovis, affects bony tissue, especially the mandible and maxilla, causing hard, chronic enlargement (osteomyelitis). The lecture's post-mortem judgment is that the head is usually condemned, and the carcass may be passed if there is no systemic involvement. This steer has no systemic lesions.","wrong":{"0":"Whole-carcass condemnation appears on the same slide, which makes it tempting. It applies to systemic or generalized actinobacillosis, and this steer has no systemic involvement.","2":"Condemning only the affected tissues is the rule for localized actinobacillosis, a soft-tissue disease of the tongue and lymph nodes. Actinomycosis is judged by condemning the head.","3":"Ante-mortem condemnation is for conditions such as rabies, listeriosis, scrapie, BSE, heavy metal poisoning, and severe CNS disorders. A jaw swelling in a bright steer is not one of them.","4":"The steer was rightly passed ante-mortem, but the head lesion still requires a post-mortem judgment. The lecture says the head is usually condemned."}},{"lec":"Prescribing in Livestock Species","stem":"A dairy veterinarian with a valid VCPR diagnoses a bacterial infection in several lactating cows. An FDA-approved drug is labeled for this condition in lactating dairy cattle and has worked well on this farm. The producer asks the veterinarian to use a different, cheaper product extra-label instead, and offers to keep detailed treatment records. According to the AMDUCA decision tree, which of the following should the veterinarian do?","options":["ELDU with a FARAD interval","ELDU with 2-year records","ELDU after a written diagnosis","No treatment","Approved drug as labeled"],"correct":4,"why":"The AMDUCA decision tree asks, after a valid VCPR, whether an FDA-approved drug is available and clinically effective. If yes, use it as labeled. The lecture's AMDUCA guidelines state that ELDU is allowed only when no approved drug exists or when the approved drug is clinically ineffective. Here an approved, effective drug exists, so ELDU is not justified, however good the records are.","wrong":{"0":"A FARAD-based withdrawal interval is required for legal ELDU, which makes this sound compliant. ELDU is not reached at all when an approved, effective drug exists.","1":"Records of ELDU must be kept for at least 2 years. Good records do not create the need for ELDU when an approved drug works.","2":"A diagnosis must justify the medication under AMDUCA. A diagnosis alone does not permit ELDU when a labeled drug is available and effective.","3":"The cows have a diagnosed infection and an effective labeled drug. The decision tree directs use as labeled, not withholding treatment."}},{"lec":"Mast Cell Tumors","stem":"A 9-year-old spayed female mixed-breed dog had a 3-cm subcutaneous mass removed from the shoulder. Histopathology reports a subcutaneous mast cell tumor with an infiltrative growth pattern, multinucleated cells, and a mitotic count of 7 per 10 high-power fields. The dog is otherwise healthy. The owner asks what should happen next. Which of the following is the most appropriate recommendation?","options":["Monitoring only","Prednisone alone","Staging and systemic therapy","Intratumoral tigilanol tiglate","Prognostic panel to choose a drug"],"correct":2,"why":"Most subcutaneous MCTs behave well (4-6% metastatic rate), so the lecture asks which ones will metastasize. Its recommendations say to consider staging and systemic therapy when histopathology shows an infiltrative pattern, a high mitotic index (more than 4 per 10 hpf), marked anisocytosis and anisokaryosis, or lymph node metastasis. This tumor is infiltrative, has multinucleated cells, and has a mitotic count of 7. Each of these features makes recurrence or metastasis more likely.","wrong":{"0":"Monitoring fits most subcutaneous MCTs, which is why it is tempting. This tumor has several of the lecture's high-risk features.","1":"Prednisone alone is the least aggressive chemotherapy on the slides. It is listed for non-resectable MCT, not for a resected tumor with high-risk histopathology.","3":"Tigilanol tiglate (Stelfonta) appears in the non-resectable MCT section. This tumor has already been removed.","4":"Prognostic panels give more information on expected behavior, but the lecture states they will not predict response to therapy such as toceranib versus vinblastine."}},{"lec":"Public Health 2","stem":"A dairy herd has been fed corn from a bin that leaked during a warm, humid summer, and some kernels show mold growth. The cows look healthy, but the milk processor reports a positive aflatoxin screen on the bulk tank. Feed testing confirms aflatoxin from Aspergillus flavus. Which aflatoxin is the processor most likely to have detected in the milk?","options":["Aflatoxin M1","Aflatoxin B1","Aflatoxin B2","Aflatoxin G1","Aflatoxins G1 and G2"],"correct":0,"why":"Warm, humid storage encourages Aspergillus flavus and A. parasiticus to produce aflatoxins. In lactating cows, B1 is converted to the metabolite M1, which can be detected in milk, liver, kidney, and urine and is a milk-safety concern for humans. The lecture notes M1 is generally less toxic than the reactive metabolites, and that ruminants are more tolerant than monogastrics, which fits healthy-looking cows.","wrong":{"1":"B1 is the most common and most toxic aflatoxin, and it is what the cows ate. In lactating cows it is converted to M1, the form found in milk.","2":"B2 is one of the main aflatoxin types produced by the molds. The lecture identifies M1, from B1, as the milk residue.","3":"G1 is one of the four main types made in the feed (B1, B2, G1, G2). It is not the milk metabolite described in the lecture.","4":"G1 and G2 are among the four main types made in the feed. The lecture's milk-safety concern is M1."}},{"lec":"Public Health 3","stem":"An accredited veterinarian performs pre-movement caudal fold tuberculin (CFT) testing on 60 beef cows before an interstate sale. At about 72 hours, she reads every site herself by visual inspection and palpation. One cow has swelling, redness, and hardness at the injection site. The other 59 have no reaction. Which of the following should the veterinarian do next?","options":["Perform a comparative cervical test","Slaughter the cow as a reactor","Have a colleague reread the site","Notify the regulatory veterinarian","Depopulate the herd"],"correct":3,"why":"Swelling, redness, and hardness at the CFT site make the cow a TB responder: presumptive for exposure to Mycobacterium spp., not a confirmed case. The lecture states the animal requires further testing and the accredited veterinarian must inform the regulatory veterinarian immediately. Further testing (CCT or bovine interferon-gamma) is performed by regulatory veterinarians.","wrong":{"0":"The CCT is the right follow-up test, which makes this tempting. The lecture says further testing is performed by regulatory veterinarians, not the accredited veterinarian.","1":"A responder is not a reactor. The CFT is a screening test, and the cow needs further testing before any disposition.","2":"The lecture says the CFT is read at about 72 hours by the same person who gave it. A second reader breaks that rule.","4":"Depopulation is one option for a confirmed TB-affected herd under quarantine. A single CFT responder is not confirmation."}}];
+var LET = ["A", "B", "C", "D", "E"];
+var N = QS.length;
+
+function pctOf(right, n) { return n ? Math.round(100 * right / n) : 0; }
+function band(p) { return p < 50 ? "under-50" : (p < 70 ? "50-69" : (p < 85 ? "70-84" : "85-up")); }
+function gc(name) { try { if (window.goatcounter && window.goatcounter.count) { window.goatcounter.count({ path: name, title: name, event: true }); } } catch (e) {} }
+function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function toTop() { try { window.scrollTo(0, 0); } catch (e) {} }
+function blank() { var a = []; for (var i = 0; i < N; i++) a.push(null); return a; }
+function allIdx() { var a = []; for (var i = 0; i < N; i++) a.push(i); return a; }
+
+// first: first-try answer per question for this attempt; answers: latest answer (retries update it)
+// round: question indices in the current pass; fired: GoatCounter events already sent this attempt
+function freshAttempt() { return { first: blank(), answers: blank(), round: allIdx(), retry: false, cur: 0, sel: null, done: false, fired: {}, roundDone: {} }; }
+var S = freshAttempt();
+S.screen = "disclaimer";
+var KEY = "t4-weekly-" + CFG.id;
+function store(val) { try { window.localStorage.setItem(KEY, JSON.stringify(val)); } catch (e) {} }
+function loadSaved() { try { var v = window.localStorage.getItem(KEY); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+function save() { store({ first: S.first, answers: S.answers, round: S.round, retry: S.retry, cur: S.cur, done: S.done, fired: S.fired, roundDone: S.roundDone || {} }); }
+function validSaved(v) { return v && v.first && v.first.length === N && v.answers && v.answers.length === N && v.round && v.round.length && v.fired; }
+function fire(ev) { if (S.fired[ev]) return; S.fired[ev] = true; gc(CFG.id + "-" + ev); }
+
+function roundAnswered() { return S.round.filter(function (i) { return isCheckedInRound(i); }).length; }
+function isCheckedInRound(i) { return S.retry ? !!(S.roundDone && S.roundDone[i]) : S.first[i] !== null; }
+function shownAnswer(i) { return S.retry && S.round.indexOf(i) >= 0 && !(S.roundDone && S.roundDone[i]) ? null : S.answers[i]; }
+
+function score() {
+  var R = { right: 0, now: 0, byLec: {}, order: [] };
+  QS.forEach(function (q, i) {
+    var ok = S.first[i] === q.correct;
+    if (ok) R.right++;
+    if (S.answers[i] === q.correct) R.now++;
+    if (!R.byLec[q.lec]) { R.byLec[q.lec] = { right: 0, n: 0 }; R.order.push(q.lec); }
+    R.byLec[q.lec].n++; if (ok) R.byLec[q.lec].right++;
+  });
+  R.pct = pctOf(R.right, N);
+  R.review = R.order.filter(function (l) { return R.byLec[l].right < R.byLec[l].n; });
+  return R;
+}
+function stillMissed() { var m = []; QS.forEach(function (q, i) { if (S.answers[i] !== q.correct) m.push(i); }); return m; }
+
+var app = document.getElementById("app");
+
+function disclaimerScreen() {
+  app.innerHTML = '<section class="sheet"><h2>Before you start</h2><div class="notice">' +
+    '<p>This practice set is a resource to help you pinpoint where to spend more time fixing knowledge gaps.</p>' +
+    '<p>The questions are AI generated and based on the lecture slides. Faculty are the experts. They likely shared more context in lecture that is not on the slides.</p>' +
+    '<p><b>Best practice:</b> review your class notes and talk with faculty about any topic you are unsure about.</p>' +
+    '<p>Think of this resource as a tool to help you decide how to spend your study time. Do not make this resource, or any AI resource, the only tool you use to prepare for your final exam.</p>' +
+    '<p><b>Your privacy:</b> your answers and scores are not collected, saved by us, or shared. They stay in this browser on your device. The site only counts visits anonymously, with no names or personal information.</p></div>' +
+    '<label class="agree"><input type="checkbox" id="agree"> I understand</label>' +
+    '<div class="navrow"><span></span><button class="primary" type="button" id="cont" disabled>Continue</button></div></section>';
+  var a = document.getElementById("agree"), c = document.getElementById("cont");
+  a.onchange = function () { c.disabled = !a.checked; };
+  c.onclick = function () {
+    if (!a.checked) return;
+    gc(CFG.id + "-disclaimer-ok");
+    var v = loadSaved();
+    if (validSaved(v) && (v.done || v.first.some(function (x) { return x !== null; }))) { S.screen = "resume"; S.saved = v; }
+    else beginAttempt();
+    render(); toTop();
+  };
+}
+
+function resumeScreen() {
+  var v = S.saved, n = v.first.filter(function (x) { return x !== null; }).length;
+  app.innerHTML = '<section class="sheet"><h2>' + esc(CFG.title) + '</h2>' +
+    '<p>' + (v.done ? "You finished this set on this device before." : "You have checked " + n + " of " + N + " questions in this set on this device.") + '</p>' +
+    '<div class="navrow"><button type="button" id="fresh">Start over</button><button class="primary" type="button" id="resume">' + (v.done ? "See your results" : "Resume where you left off") + '</button></div></section>';
+  document.getElementById("fresh").onclick = function () { beginAttempt(); render(); toTop(); };
+  document.getElementById("resume").onclick = function () {
+    S.first = v.first; S.answers = v.answers; S.round = v.round; S.retry = !!v.retry; S.cur = v.cur || 0; S.done = !!v.done; S.fired = v.fired; S.sel = null;
+    S.roundDone = {};
+    if (S.retry) S.round.forEach(function (i) { if (S.answers[i] !== null && v.roundDone && v.roundDone[i]) S.roundDone[i] = true; });
+    S.screen = S.done && !S.retry ? "results" : "quiz";
+    if (S.screen === "quiz") fire("start");
+    render(); toTop();
+  };
+}
+
+function beginAttempt() {
+  S = freshAttempt(); S.screen = "quiz";
+  fire("start"); save();
+}
+
+function gridHtml() {
+  var h = '<div class="grid">';
+  QS.forEach(function (q, i) {
+    var c = [], a = shownAnswer(i), out = S.retry && S.round.indexOf(i) < 0;
+    if (a !== null) c.push(a === q.correct ? "r-ok" : "r-bad");
+    if (out) c.push("skip");
+    if (S.screen === "quiz" && i === S.cur) c.push("cur");
+    var st = a === null ? "not answered" : (a === q.correct ? "correct" : "missed");
+    h += '<button type="button" class="' + c.join(" ") + '" data-go="' + i + '" aria-label="Question ' + (i + 1) + ', ' + st + '">' + (i + 1) + '</button>';
+  });
+  return h + '</div>';
+}
+function bindGrid() { Array.prototype.forEach.call(document.querySelectorAll("[data-go]"), function (b) { b.onclick = function () { S.cur = +b.getAttribute("data-go"); S.sel = null; S.screen = "quiz"; save(); render(); toTop(); }; }); }
+
+function nextUnanswered() { for (var k = 0; k < S.round.length; k++) { if (!isCheckedInRound(S.round[k])) return S.round[k]; } return -1; }
+
+function quizScreen() {
+  var i = S.cur, q = QS[i], a = shownAnswer(i), done = a !== null, inRound = S.round.indexOf(i) >= 0;
+  var cnt = roundAnswered(), tot = S.round.length;
+  var h = '<section class="sheet"><div class="qhead"><span class="qnum">Question ' + (i + 1) + ' of ' + N + '</span><span class="meta">' + (S.retry ? "Retry round: " : "") + cnt + ' of ' + tot + ' checked</span></div>' +
+    '<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="' + tot + '" aria-valuenow="' + cnt + '"><i style="width:' + pctOf(cnt, tot) + '%"></i></div>' +
+    '<p class="stem">' + esc(q.stem) + '</p>';
+  if (!done && !inRound) {
+    h += '<p class="meta">This question is not part of the retry round.</p>';
+  }
+  if (!done) {
+    q.options.forEach(function (o, j) { h += '<button type="button" class="opt' + (S.sel === j ? " sel" : "") + '" data-opt="' + j + '" aria-pressed="' + (S.sel === j) + '"' + (inRound ? "" : " disabled") + '><span class="let">' + LET[j] + '</span><span class="txt">' + esc(o) + '</span></button>'; });
+  } else {
+    q.options.forEach(function (o, j) {
+      var c = j === q.correct ? " correct" : (j === a ? " wrongpick" : "");
+      var tag = j === q.correct ? " (correct answer)" : (j === a ? " (your answer)" : "");
+      h += '<div class="opt' + c + '"><span class="let">' + LET[j] + '</span><span class="txt">' + esc(o) + '<b>' + tag + '</b></span></div>';
+    });
+    var ok = a === q.correct;
+    h += '<div class="callout' + (ok ? " ok" : "") + '" id="verdict"><b>' + (ok ? "Correct." : "Not quite. The answer is " + LET[q.correct] + ".") + '</b></div>' +
+      '<p><span class="meta">Lecture:</span> <span class="pill" id="lec">' + esc(q.lec) + '</span></p>' +
+      '<div class="why"><b>Why ' + LET[q.correct] + '. ' + esc(q.options[q.correct]) + ' is correct:</b> ' + esc(q.why) + '</div>';
+    if (!ok) h += '<div class="pick"><b>Why your answer, ' + LET[a] + '. ' + esc(q.options[a]) + ', misses:</b> ' + esc(q.wrong[a]) + '</div>';
+    h += '<details class="others" id="others"><summary>Why the other options miss</summary>';
+    q.options.forEach(function (o, j) { if (j !== q.correct) h += '<p><b>' + LET[j] + '. ' + esc(o) + ':</b> ' + esc(q.wrong[j]) + '</p>'; });
+    h += '</details>';
+  }
+  var nu = nextUnanswered(), pos = S.round.indexOf(i);
+  h += '<div class="navrow"><span></span>';
+  if (!done && inRound) h += '<button type="button" class="primary" id="check"' + (S.sel === null ? " disabled" : "") + '>Check answer</button>';
+  else if (nu < 0) h += '<button type="button" class="teal" id="finish">See results</button>';
+  else h += '<button type="button" class="primary" id="next">Next question</button>';
+  h += '</div></section>' +
+    '<section class="sheet"><h3 style="margin-top:0">Question navigator</h3>' + gridHtml() +
+    '<div class="legend">Green = correct, red = missed. Select a number to go to that question.</div></section>';
+  app.innerHTML = h;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-opt]"), function (b) { b.onclick = function () { S.sel = +b.getAttribute("data-opt"); render(); }; });
+  var ck = document.getElementById("check");
+  if (ck) ck.onclick = function () {
+    if (S.sel === null) return;
+    S.answers[i] = S.sel;
+    if (!S.retry) S.first[i] = S.sel; else S.roundDone[i] = true;
+    S.sel = null; save(); render();
+  };
+  var nx = document.getElementById("next");
+  if (nx) nx.onclick = function () {
+    var target = -1;
+    for (var k = pos + 1; k < S.round.length; k++) { if (!isCheckedInRound(S.round[k])) { target = S.round[k]; break; } }
+    if (target < 0) target = nu;
+    S.cur = target; S.sel = null; save(); render(); toTop();
+  };
+  var fn = document.getElementById("finish");
+  if (fn) fn.onclick = finish;
+  bindGrid();
+}
+
+function finish() {
+  S.done = true; S.screen = "results"; S.sel = null;
+  if (!S.fired.complete) { var R = score(); fire("complete"); fire("score-" + band(R.pct)); }
+  if (S.retry) S.lastRetry = { right: S.round.filter(function (i) { return S.answers[i] === QS[i].correct; }).length, n: S.round.length };
+  S.retry = false; S.round = allIdx(); S.roundDone = {};
+  save(); render(); toTop();
+}
+
+function resultsScreen() {
+  var R = score(), miss = stillMissed();
+  var h = '<section class="sheet"><h2>Your results</h2><div class="big" id="score">' + R.right + ' of ' + N + ' (' + R.pct + '%)</div>' +
+    '<p class="meta">First try on each question.' + (R.now !== R.right ? ' After retrying missed questions: ' + R.now + ' of ' + N + '.' : '') + '</p>';
+  if (S.lastRetry) h += '<p class="meta">Last retry round: ' + S.lastRetry.right + ' of ' + S.lastRetry.n + ' correct.</p>';
+  if (R.review.length) {
+    h += '<div class="callout" id="review"><b>Review these lectures</b><ul>';
+    R.review.forEach(function (l) { h += '<li>' + esc(l) + ' (' + R.byLec[l].right + ' of ' + R.byLec[l].n + ')</li>'; });
+    h += '</ul></div>';
+  } else h += '<div class="callout ok" id="review"><b>No misses in this set.</b> Try the other set for this week to keep testing yourself.</div>';
+  h += '<h3>Score by lecture</h3><table id="bylec"><tr><th class="c1">Lecture</th><th class="num c2">Score</th></tr>';
+  R.order.forEach(function (l) { var r = R.byLec[l]; h += '<tr class="' + (r.right < r.n ? "low" : "") + '"><td>' + esc(l) + '</td><td class="num">' + r.right + ' / ' + r.n + '</td></tr>'; });
+  h += '</table>' +
+    '<h3>What to do next</h3><ol class="steps"><li><b>Go back to the lectures listed above.</b> Check those topics against your class notes and bring questions to faculty.</li>' +
+    '<li><b>Retry your misses.</b> Read the last line of the question first, then read the case looking for the clues it asks about.</li>' +
+    '<li><b>Try the other set.</b> It covers the same week with new questions.</li></ol>' +
+    '<div class="navrow"><button type="button" id="again">Start over</button>' + (miss.length ? '<button type="button" class="primary" id="retry">Retry missed questions only (' + miss.length + ')</button>' : '<span></span>') + '</div>' +
+    '<div class="links"><a href="' + CFG.other + '">' + esc(CFG.otherLabel) + '</a><a href="index.html">All weekly sets</a></div></section>' +
+    '<section class="sheet"><h3 style="margin-top:0">Review any question</h3>' + gridHtml() + '<div class="legend">Green = correct, red = missed. Select a number to see the question and explanation.</div></section>';
+  app.innerHTML = h;
+  var rt = document.getElementById("retry");
+  if (rt) rt.onclick = function () {
+    S.round = stillMissed(); S.retry = true; S.roundDone = {}; S.done = false; S.cur = S.round[0]; S.sel = null; S.screen = "quiz"; S.lastRetry = null;
+    save(); render(); toTop();
+  };
+  document.getElementById("again").onclick = function () { beginAttempt(); render(); toTop(); };
+  bindGrid();
+}
+
+function render() {
+  if (S.screen === "disclaimer") disclaimerScreen();
+  else if (S.screen === "resume") resumeScreen();
+  else if (S.screen === "quiz") quizScreen();
+  else resultsScreen();
+}
+render();
+</script>
+<script data-goatcounter="https://learningwithdra.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

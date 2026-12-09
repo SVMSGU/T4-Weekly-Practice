@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="author" content="Dr. Renae Azziz">
+<title>Week 12 Systems 4 SSI: Set 2 | T4 Weekly Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root {
+  --navy:#14294B; --teal:#1F7A8C; --aqua:#E8F4F6; --yellow:#F5C518; --ink:#16202E; --muted:#4F5D6E; --rule:#C9D6DD;
+  --bg:#FBFCFC; --paper:#FFFFFF; --on:#FFFFFF; --red:#B8392F; --redbg:#FBECEA; --green:#2E7D4F; --greenbg:#E7F3EC;
+  --serif:Caladea, Cambria, Georgia, serif; --sans:"Source Sans 3", "Segoe UI", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --navy:#A9C7E8; --teal:#62B7C8; --aqua:#1A3140; --ink:#E4EAF0; --muted:#A6B4C2; --rule:#33465C;
+    --bg:#0F1826; --paper:#14202F; --on:#0F1826; --red:#F0948A; --redbg:#3A1F1E; --green:#86CDA2; --greenbg:#17301F;
+  }
+}
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; font-family:var(--serif); color:var(--ink); background:var(--bg); font-size:17px; line-height:1.55; overflow-wrap:break-word; }
+header { background:var(--bg); border-bottom:3px solid var(--navy); position:sticky; top:0; z-index:5; }
+.hwrap { max-width:760px; margin:0 auto; padding:10px 16px 9px; }
+.kicker { font-family:var(--sans); font-size:13px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--teal); text-decoration:none; }
+header h1 { font-size:21px; margin:0; color:var(--navy); line-height:1.25; }
+main { max-width:760px; margin:0 auto; padding:18px 16px 32px; }
+section.sheet { background:var(--paper); border:1px solid var(--rule); border-radius:2px; padding:22px 24px; margin-bottom:18px; }
+h2 { color:var(--navy); margin:0 0 12px; font-size:26px; line-height:1.25; }
+h3 { color:var(--navy); margin:22px 0 8px; font-size:19px; padding-bottom:4px; border-bottom:1px solid var(--rule); }
+p { margin:0 0 12px; }
+a { color:var(--teal); font-weight:600; }
+button, .btn { font-family:var(--sans); font-size:16px; font-weight:600; border-radius:3px; border:1px solid var(--navy); background:var(--paper); color:var(--navy); padding:9px 16px; cursor:pointer; line-height:1.3; text-decoration:none; display:inline-block; text-align:center; }
+button.primary { background:var(--navy); color:var(--on); }
+button.teal { background:var(--teal); border-color:var(--teal); color:var(--on); }
+button:disabled { opacity:.4; cursor:default; }
+button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible { outline:3px solid var(--yellow); outline-offset:2px; }
+ol.steps { padding-left:22px; }
+ol.steps li { margin-bottom:8px; }
+.notice { border-left:4px solid var(--yellow); background:var(--aqua); padding:14px 16px; margin:0 0 16px; }
+.notice p:last-child { margin-bottom:0; }
+.agree { font-family:var(--sans); font-size:17px; font-weight:600; display:flex; align-items:center; gap:10px; margin:6px 0 4px; cursor:pointer; }
+.agree input { width:22px; height:22px; margin:0; accent-color:var(--navy); }
+.qhead { display:flex; justify-content:space-between; align-items:baseline; gap:6px 12px; flex-wrap:wrap; margin-bottom:8px; }
+.qnum { color:var(--navy); font-weight:700; font-size:21px; }
+.meta { font-family:var(--sans); color:var(--muted); font-size:14px; }
+.prog { height:8px; background:var(--aqua); border:1px solid var(--rule); overflow:hidden; margin:0 0 14px; }
+.prog i { display:block; height:100%; background:var(--teal); }
+.stem { margin:0 0 16px; padding-top:10px; border-top:1px solid var(--rule); white-space:pre-wrap; }
+.opt { display:flex; align-items:flex-start; gap:12px; width:100%; text-align:left; border:1px solid var(--rule); background:var(--paper); color:var(--ink); border-radius:3px; padding:10px 12px; margin-bottom:8px; font-family:var(--serif); font-weight:400; font-size:inherit; }
+.opt .let { flex:0 0 30px; height:30px; border:1px solid var(--navy); border-radius:50%; color:var(--navy); font-family:var(--sans); font-weight:700; display:flex; align-items:center; justify-content:center; }
+.opt.sel { border-color:var(--navy); background:var(--aqua); box-shadow:inset 3px 0 0 var(--navy); }
+.opt.sel .let { background:var(--navy); color:var(--on); }
+.opt.correct { border-color:var(--green); background:var(--greenbg); }
+.opt.correct .let { background:var(--green); border-color:var(--green); color:var(--on); }
+.opt.wrongpick { border-color:var(--red); background:var(--redbg); }
+.opt.wrongpick .let { background:var(--red); border-color:var(--red); color:var(--on); }
+.opt .txt { padding-top:2px; min-width:0; }
+.navrow { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-top:16px; }
+.grid { display:grid; grid-template-columns:repeat(15, minmax(0, 1fr)); gap:5px; }
+.grid button { padding:6px 0; font-size:14px; font-weight:600; min-width:0; }
+.grid button.cur { outline:3px solid var(--teal); outline-offset:1px; }
+.grid button.r-ok { background:var(--greenbg); border-color:var(--green); color:var(--green); }
+.grid button.r-bad { background:var(--redbg); border-color:var(--red); color:var(--red); }
+.grid button.skip { opacity:.45; }
+.legend { font-family:var(--sans); font-size:14px; color:var(--muted); margin-top:8px; }
+.big { font-size:42px; font-weight:700; color:var(--navy); line-height:1.2; margin-bottom:6px; }
+table { table-layout:fixed; border-collapse:collapse; width:100%; font-size:16px; margin-bottom:10px; }
+th { font-family:var(--sans); font-size:14px; text-transform:uppercase; letter-spacing:.04em; color:var(--navy); text-align:left; padding:6px 8px; border-bottom:2px solid var(--navy); }
+td { border-bottom:1px solid var(--rule); padding:7px 8px; vertical-align:top; }
+td.num, th.num { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+th.c1 { width:70%; } th.c2 { width:30%; }
+tr.low td { background:var(--redbg); }
+tr.low td:first-child { box-shadow:inset 4px 0 0 var(--red); }
+.callout { border:1px solid var(--red); background:var(--redbg); padding:12px 14px; margin:12px 0; }
+.callout b { color:var(--red); }
+.callout.ok { border-color:var(--green); background:var(--greenbg); }
+.callout.ok b { color:var(--green); }
+.callout ul { margin:6px 0 0; padding-left:20px; }
+.why { background:var(--aqua); border-left:4px solid var(--navy); padding:12px 14px; margin-top:12px; }
+.why b { color:var(--navy); }
+.pick { border:1px solid var(--red); border-left-width:4px; padding:12px 14px; margin-top:10px; }
+details.others { margin-top:12px; }
+details.others summary { cursor:pointer; font-family:var(--sans); font-weight:600; color:var(--navy); }
+details.others p { margin:10px 0 0; }
+.pill { display:inline-block; font-family:var(--sans); border:1px solid var(--teal); color:var(--teal); border-radius:2px; padding:1px 8px; font-size:14px; font-weight:600; }
+.links { font-family:var(--sans); font-size:16px; margin:16px 0 0; display:flex; gap:8px 18px; flex-wrap:wrap; }
+.hidden { display:none !important; }
+footer { max-width:760px; margin:0 auto; text-align:center; color:var(--muted); font-size:14px; padding:14px 16px 28px; border-top:1px solid var(--rule); }
+@media (max-width:600px) {
+  body { font-size:16px; }
+  .grid { grid-template-columns:repeat(8, minmax(0, 1fr)); }
+  h2 { font-size:22px; }
+  .big { font-size:34px; }
+  section.sheet { padding:16px 14px; }
+  .navrow button { flex:1 1 40%; }
+  header h1 { font-size:18px; }
+  table { font-size:15px; }
+}
+@media print {
+  header { position:static; }
+  .navrow, .grid, .legend, .prog { display:none !important; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap"><a class="kicker" href="index.html">T4 Weekly Practice</a><h1>Week 12 Systems 4 SSI: Set 2</h1></div>
+</header>
+<main id="app"></main>
+<footer>Question design framework by Dr. R. Azziz, Board Review Strategist, SGU SVM. Study tool only.</footer>
+<script>
+var CFG = {"id":"w12s2","title":"Week 12 Systems 4 SSI: Set 2","other":"week-12-set-1.html","otherLabel":"Try Set 1 for Week 12"};
+var QS = [{"lec":"Pruritic Diseases Part I","stem":"A 6-year-old neutered male Basset hound with atopic dermatitis has a musty odor, greasy keratosebaceous scale and erythema in the axillae and neck folds, and waxy brown exudate in the claw folds. His pruritus is severe. Which of the following is the most useful test to confirm the suspected secondary problem?","options":["Fungal culture","Tape cytology","Fine-needle aspirate","Deep skin scraping","Wood's lamp examination"],"correct":1,"why":"Greasy scale in intertriginous zones, claw fold exudate, malodor, and an underlying allergy point to Malassezia dermatitis. The lecture samples affected skin with tape, a toothpick, a swab, or an impression smear and reads the cytology. Results must be read with the clinical signs, because some hounds carry large numbers of Malassezia naturally (especially in ears and claw folds). Treat topically (for example chlorhexidine 3-4% or miconazole 2%) and address the underlying allergy.","wrong":{"0":"Fungal culture (Mackenzie toothbrush) is the sensitive test for dermatophytosis, not for Malassezia overgrowth.","2":"A fine-needle aspirate samples a mass or nodule. The lecture's Malassezia samples come from the skin surface by tape, swab, toothpick, or impression.","3":"Deep skin scraping finds follicular Demodex. It is not how surface yeast is sampled.","4":"The Wood's lamp detects fluorescence from Microsporum canis only. Yeast does not fluoresce."}},{"lec":"Erosive, Ulcerative, and Crusting Dermatoses","stem":"A 2-year-old Alaskan malamute eating a balanced commercial diet has scale, crusts, and alopecia around the eyes, mouth, and nasal planum, and on the elbows. Biopsy shows parakeratotic hyperkeratosis. Oral zinc methionine is started at 2-3 mg/kg elemental zinc. Which of the following should be monitored during treatment?","options":["Serum zinc concentration","Plasma amino acid levels","Plasma glucagon","Complete blood count","Ophthalmic exam"],"correct":3,"why":"Zinc responsive dermatosis syndrome I affects huskies, malamutes, and other Nordic breeds in young adulthood. A genetic defect causes poor intestinal zinc absorption, so it develops regardless of a balanced diet. Treatment is 2-3 mg/kg elemental zinc (zinc methionine or gluconate have the best bioavailability), and the lecture says to monitor the CBC because high-dose zinc carries a risk of hemolysis.","wrong":{"0":"Measuring zinc seems logical, but the lecture states that zinc levels are not helpful for diagnosis or management.","1":"Plasma amino acids document hypoaminoacidemia in superficial necrolytic dermatitis, a different crusting disease.","2":"Plasma glucagon is checked when a glucagonoma is suspected as the cause of SND.","4":"Ongoing eye rechecks belong to uveodermatologic syndrome, where the eyes may flare first as drugs are tapered."}},{"lec":"Equine Medical Respiratory Conditions","stem":"A 14-year-old Thoroughbred broodmare has a 2-year history of cough and increased respiratory effort that worsen each summer. Her temperature is normal, and a rebreathing exam is abnormal on both sides. Diffuse lower airway disease is suspected. Which of the following fluid sampling techniques is most appropriate to characterize her disease?","options":["Bronchoalveolar lavage","Transtracheal wash","Thoracocentesis","Nasopharyngeal swab for PCR","Guttural pouch culture"],"correct":0,"why":"An older horse with seasonal signs fits moderate to severe equine asthma (RAO), diagnosed with physical exam, CBC, BAL, and radiographs. BAL retrieves fluid from the distal airways and alveoli and is used to diagnose diffuse lower airway disorders, typically nonseptic conditions. The horse is sedated, a tube is passed through the nose and lodged at the bifurcation, the cuff is inflated, and fluid is instilled and retrieved.","wrong":{"1":"TTW also samples the lower airway (secretions from the distal trachea), but the lecture assigns BAL to diffuse lower airway disorders, and TTW carries a low risk of cellulitis at the incision.","2":"Thoracocentesis collects fluid from the pleural space, not from the airways.","3":"Nasopharyngeal swabs detect bacterial and viral agents by PCR. They do not sample the distal airways.","4":"Guttural pouch culture or PCR looks for strangles carriers, an upper airway problem."}},{"lec":"Cardiovascular and Respiratory Toxins","stem":"A 2-year-old Border collie chewed through his owner's albuterol inhaler 1 hour ago. He is agitated and tachypneic, with a heart rate of 210 beats/min and tremors. Serum potassium is 2.3 mEq/L (RI 3.5-5.8). Which of the following treatments is specifically indicated by his bloodwork?","options":["Vitamin K1","Methylene blue","N-acetylcysteine","Hydroxocobalamin (vitamin B12)","Potassium supplement"],"correct":4,"why":"Albuterol is a beta-2 agonist, but in overdose it also binds beta-1 receptors and shifts potassium and phosphorus into cells. The lecture supplements potassium when it is below 2.5 mEq/L and reruns bloodwork every 4-6 hours for the first 12-24 hours; it usually resolves as signs resolve. Propranolol (0.02 mg/kg IV) treats tachycardia, benzodiazepines control tremors, and hospitalization is usually 24-48 hours.","wrong":{"0":"Vitamin K1 treats anticoagulant rodenticide and sweet clover toxicosis, not hypokalemia.","1":"Methylene blue reverses methemoglobinemia from nitrate poisoning.","2":"N-acetylcysteine is the antioxidant used for paraquat.","3":"Hydroxocobalamin is a cyanide antidote."}},{"lec":"Pruritic Diseases Part II","stem":"A 2-year-old mostly indoor French bulldog has had pruritus for 1 year. Ectoparasites have been ruled out, infections treated, and a 10-week elimination diet with challenge was negative. You apply Favrot's criteria to support a diagnosis of atopic dermatitis. Which of the following exam findings supports the diagnosis?","options":["Affected ear margins","Affected dorsolumbar area","Affected front feet","Steroid-unresponsive pruritus","Pinnal-pedal reflex"],"correct":2,"why":"Favrot's criteria include onset before 3 years, mostly indoor living, corticosteroid-responsive pruritus, chronic or recurrent yeast infections, affected front feet, affected ear pinnae, non-affected ear margins, and a non-affected dorsolumbar area. With 5 criteria met, set 1 has a sensitivity of 85.4% and specificity of 79.1%. The criteria support, but do not replace, the diagnosis by exclusion.","wrong":{"0":"Pinnae are affected in cAD, but the ear margins are not. Pinnal margins are a classic scabies site.","1":"A non-affected dorsolumbar area is the criterion. Caudal-half (pants zone) pruritus points to flea allergy.","3":"The criterion is corticosteroid-responsive pruritus. Poor steroid response is a feature of sarcoptic mange.","4":"The pinnal-pedal reflex is seen in about 80% of dogs with sarcoptic mange."}},{"lec":"Focal-to-Multifocal Alopecia","stem":"A 9-year-old spayed Boxer has superficial pyoderma, and culture grows Staphylococcus pseudintermedius resistant to oxacillin. The owner lives with an elderly parent and a second, healthy dog and asks how to protect them. Which of the following is the most appropriate advice?","options":["Decolonize the second dog","Test the parent for MRSA","Treat both dogs with rifampin","Gloves and hand washing","Cephalexin for both dogs"],"correct":3,"why":"Oxacillin resistance defines MRSP, which carries the mecA gene (PBP2a) and is resistant to all beta-lactams. MRSP is not more virulent than MSSP, asymptomatic carriage occurs in healthy pets, and the risk of zoonotic transmission to people is low. The lecture says decolonization is impractical and impossible; normal hygiene (gloves, hand washing, alcohol-based sanitizer) is recommended instead.","wrong":{"0":"Decolonization feels protective, but the lecture calls it impractical and impossible.","1":"MRSP is not the same as MRSA, and the risk of MRSP transmission to people is low.","2":"Rifampin is a reserved drug, never prescribed without C&S and with high risk of side effects. The healthy dog is not infected.","4":"Cephalexin is a beta-lactam, and MRSP is resistant to all of them."}},{"lec":"Erosive, Ulcerative, and Crusting Dermatoses","stem":"A 6-year-old neutered male rough collie has loss of pigment and loss of the normal cobblestone texture on the nasal planum, with erosions and crusts that worsened over the summer. There are no pustules elsewhere, the ophthalmic exam is normal, and he is systemically well. Which of the following is the most appropriate first step?","options":["Systemic prednisone at 1-2 mg/kg","Treat secondary infection","Topical tacrolimus","Plasma amino acid levels","Ophthalmology referral"],"correct":1,"why":"A collie with facial depigmentation, loss of the cobblestone architecture, sun-related worsening, and no systemic signs fits discoid lupus erythematosus (\"collie nose\"). The lecture says you must first rule out mucocutaneous pyoderma and always treat secondary infections first. Biopsy then shows a lymphocytic interface dermatitis (\"lichenoid band\"), and treatment centers on sun protection and topical mometasone or tacrolimus.","wrong":{"0":"Systemic steroids are reserved for severe DLE as an adjunct to topicals, and only after mucocutaneous pyoderma is ruled out.","2":"Tacrolimus is a DLE treatment, but it comes after secondary infection is treated and the diagnosis is made.","3":"Amino acid levels support superficial necrolytic dermatitis, which targets footpads in older small-breed dogs.","4":"Referral fits uveodermatologic syndrome, where ocular signs come first. This dog's eyes are normal."}},{"lec":"Pruritic Diseases Part I","stem":"A 7-year-old spayed domestic shorthair cat that goes outdoors has papules, crusts, and excoriations over the caudal back and tail base. No live fleas are seen, but flea dirt is found on combing. For 6 months the owner has given only an oral insect growth regulator monthly. Which of the following is the most important change to the flea-control plan?","options":["Permethrin spot-on","Pyriproxyfen home spray","Prednisolone alone","Selenium sulfide shampoo","Rapid-kill adulticide"],"correct":4,"why":"Caudal-half lesions with flea dirt fit flea allergy dermatitis. The lecture says insect growth regulators (lufenuron, methoprene, pyriproxyfen) should not be used as sole therapy; every program must include a flea adulticide with a rapid speed of kill (under 24 hours). Nitenpyram kills in about 30 minutes, isoxazolines in about 1-2 hours, and topicals in about 12 hours. Add environmental control and treat every pet in the household.","wrong":{"0":"Permethrin spot-ons repel fleas, but they are toxic to cats.","1":"Pyriproxyfen is another insect growth regulator. Adding it still leaves the program without an adulticide.","2":"Prednisolone gives symptomatic relief but does nothing to prevent further flea bites.","3":"Selenium sulfide is a dogs-only Malassezia shampoo, and it does not control fleas."}},{"lec":"CBL","stem":"A student team is preparing for the first recheck of a pruritic dog. The full history (vaccines, preventive medications, home environment, and diet) was recorded at the initial consultation, and the owner reports no changes in any of these areas. Which of the following questions should take priority at the recheck?","options":["Itch level since last visit","Full vaccination history","Description of the home","Complete diet history","Preventive medication history"],"correct":0,"why":"Worksheet 1 explains that the recheck history differs from the initial full history. It focuses mainly on the original presenting complaint and any new issues the owner wants to discuss. Vaccines, preventive medications, environment, and diet should not need to be reviewed again unless something has changed. The recheck plan also includes a complete physical and dermatologic exam to assess changes in the lesions.","wrong":{"1":"Vaccine history was taken at the first visit and has not changed, so it need not be repeated.","2":"The environment is reviewed again only if it has changed.","3":"Diet is reviewed again only if there are changes; the owner reports none.","4":"Preventive medications are part of the health history that is not repeated without a change."}},{"lec":"Equine Medical Respiratory Conditions","stem":"A 5-year-old gelding on a training farm developed strangles 3 weeks ago. He has been afebrile for 10 days, his submandibular swelling has resolved, and he is eating well. The farm manager wants to return him to the main barn. Which of the following must be achieved before he leaves isolation?","options":["Normal temperature for 7 days","One negative swab PCR","3 negative PCRs or cultures","Resolved node swelling","SeM titer above 1600"],"correct":2,"why":"The ACVIM consensus points in the lecture state that a horse must have 3 negative PCRs or cultures before release. Shedding begins 2-3 days after fever and continues for 2-3 weeks, the organism may persist in the environment, and about 10% of horses become carriers, which is why culture or PCR is used to look for carriers and all new horses are quarantined.","wrong":{"0":"Temperatures are monitored to find new cases, but a normal temperature does not end shedding.","1":"One negative result is not enough; the standard is 3.","3":"Clinical recovery does not prove he has stopped shedding or is not a carrier.","4":"SeM serology helps judge vaccination need and recent infection; a titer above 1600 is a reason not to vaccinate, not a release test."}},{"lec":"Erosive, Ulcerative, and Crusting Dermatoses","stem":"A 4-year-old Siberian husky was treated by an ophthalmologist for bilateral uveitis with photophobia and blepharospasm 1 month ago. He now has whitening of the hair and loss of pigment on the nasal planum and lips, with ulcers and crusts. Biopsy shows a lichenoid interface infiltrate with melanophages containing dust-like melanin granules. Which of the following is the most likely diagnosis?","options":["Uveodermatologic syndrome","Discoid lupus erythematosus","Pemphigus foliaceus","Zinc responsive dermatosis","Mucocutaneous lupus"],"correct":0,"why":"Uveodermatologic (VKH-like) syndrome is an autoimmune attack on uveal and dermal melanocytes (tyrosinase) seen in arctic breeds and middle-aged dogs. Ocular signs typically precede the skin lesions, and depigmentation includes leukotrichia. Histopathology shows a histiocytic lichenoid interface with melanophages holding dust-like melanin. Early aggressive therapy (prednisone 1-2 mg/kg/day plus a second agent, with ophthalmology care) can help prevent blindness.","wrong":{"1":"DLE depigments the nose but has no ocular disease, occurs in collies and GSDs, and shows a lymphocytic interface.","2":"PF shows pustules with acantholytic keratinocytes, not uveitis and melanophages.","3":"ZRD also affects Nordic breeds and the face, but biopsy shows parakeratotic hyperkeratosis and there is no uveitis.","4":"Mucocutaneous lupus affects GSDs with ulcers at mucocutaneous junctions and no uveitis."}},{"lec":"Cardiovascular and Respiratory Toxins","stem":"After a storm, a group of heifers breaks into an orchard and eats wilted leaves and shoots from fallen wild cherry branches. Within an hour, three are found dead and another is in severe respiratory distress with bright cherry-red venous blood. Which of the following best describes the mechanism of this toxin?","options":["Phosphodiesterase inhibition","Methemoglobin formation","Vitamin K epoxide reductase inhibition","Type I pneumocyte destruction","Cytochrome c oxidase inhibition"],"correct":4,"why":"Prunus species contain cyanogenic glycosides (prunasin in leaves, bark, and shoots; amygdalin in seeds) that are metabolized to cyanide after chewing. Cyanide inhibits the mitochondrial enzyme cytochrome c oxidase and blocks cellular respiration, so hemoglobin cannot release oxygen and blood becomes supersaturated with oxyhemoglobin (cherry red). Death is usually sudden from respiratory failure; survivors receive hydroxocobalamin or sodium nitrite plus sodium thiosulfate.","wrong":{"0":"Phosphodiesterase inhibition is the methylxanthine (chocolate) mechanism.","1":"Methemoglobin from nitrite also kills cattle quickly, but blood is dark, not cherry red.","2":"This is the dicoumarol and warfarin mechanism, which causes bleeding over days.","3":"Destruction of type I pneumocytes is the 3-methylindole mechanism of fog fever after a switch to lush pasture."}},{"lec":"Pruritic Diseases Part I","stem":"A 5-month-old Persian kitten from a pet store has heavy scale over the dorsal and lateral trunk and small crusted papules along the back. The owner has new itchy red bumps on her forearms. Under a magnifying glass, the white flakes are moving. The household does not use flea preventives. Which of the following is the most likely diagnosis?","options":["Notoedric mange","Demodex gatoi","Cheyletiellosis","Malassezia dermatitis","Dermatophytosis"],"correct":2,"why":"Cheyletiella (\"walking dandruff\") causes multifocal heavy scale and crust on the dorsal and lateral trunk, miliary dermatitis in cats, and moving scale visible with a magnifying glass. It is highly contagious and zoonotic (transient infection in people), and it is common where flea preventives are not used regularly. Diagnose with broad superficial scrapings, acetate tape, or a fecal float, and treat all in-contact animals and the environment (mites survive off the host up to 10 days).","wrong":{"0":"Notoedres is also contagious and zoonotic, but it starts on the ears and head.","1":"D. gatoi causes overgrooming alopecia, mainly on the ventral abdomen and trunk.","3":"Malassezia in cats favors the claws, chin, neck, and ventral abdomen, and yeast does not move.","4":"Dermatophytosis is zoonotic and common in young Persians, but it starts as circular alopecia on the face and ears with mild pruritus."}},{"lec":"Focal-to-Multifocal Alopecia","stem":"A 10-month-old intact male rough collie has multifocal to generalized alopecia with erythema, comedones, and pustules on the face, forelimbs, and trunk. Deep skin scrapings show numerous Demodex canis mites, and cytology shows cocci with neutrophils. Which of the following is the treatment of choice for the mites?","options":["Daily oral ivermectin","Benign neglect","Weekly amitraz rinses","Single-agent isoxazoline","Triple-combination isoxazoline"],"correct":3,"why":"Generalized juvenile-onset demodicosis needs treatment, and the lecture names isoxazolines (topical or oral) as the treatment of choice, with a warning not to use the triple or quad combination products when treating mites. Treat the secondary pyoderma with topical and, if needed, systemic antimicrobials. Because the onset is juvenile, the dog should be neutered, and deep scrapings are repeated monthly from the same sites.","wrong":{"0":"Macrocyclic lactones are listed alternatives, but they require caution in MDR1 breeds such as collies.","1":"Benign neglect is for localized demodicosis, where about 90% resolve spontaneously.","2":"Amitraz is the only FDA-approved option but is antiquated, with depression, ataxia, and hypotension as adverse effects.","4":"The lecture specifically says not to use triple or quad products when using isoxazolines to treat mites."}},{"lec":"Pruritic Diseases Part II","stem":"A 6-year-old spayed Shar Pei with atopic dermatitis has chronic bilateral otitis and pododermatitis despite monthly lokivetmab. The owner wants a long-term daily oral drug and accepts a slow onset. Liver values are normal. Which of the following is the most appropriate long-term medication?","options":["Oclacitinib","Cyclosporine A","Long-term prednisone","Antihistamines","Tirnovetmab"],"correct":1,"why":"Cyclosporine is an immunosuppressive drug for chronic inflammation, and the lecture says it is more effective for managing otitis and pododermatitis. It has a very slow onset (2-4 weeks) and may need bridging with steroids or oclacitinib. Cautions are liver disease, CYP450 drug interactions, and common side effects (about 25% of dogs vomit); it is effective in about 85% of cases.","wrong":{"0":"Oclacitinib is fast and effective, but the lecture notes it may not adequately control severe otitis or pododermatitis.","2":"Glucocorticoids are great for short-term control but not ideal for long-term allergy management.","3":"Antihistamines are helpful in only a small percentage of allergic animals.","4":"Tirnovetmab is another IL-31 antibody, with the same limitation for severe otitis and pododermatitis as lokivetmab."}}];
+var LET = ["A", "B", "C", "D", "E"];
+var N = QS.length;
+
+function pctOf(right, n) { return n ? Math.round(100 * right / n) : 0; }
+function band(p) { return p < 50 ? "under-50" : (p < 70 ? "50-69" : (p < 85 ? "70-84" : "85-up")); }
+function gc(name) { try { if (window.goatcounter && window.goatcounter.count) { window.goatcounter.count({ path: name, title: name, event: true }); } } catch (e) {} }
+function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function toTop() { try { window.scrollTo(0, 0); } catch (e) {} }
+function blank() { var a = []; for (var i = 0; i < N; i++) a.push(null); return a; }
+function allIdx() { var a = []; for (var i = 0; i < N; i++) a.push(i); return a; }
+
+// first: first-try answer per question for this attempt; answers: latest answer (retries update it)
+// round: question indices in the current pass; fired: GoatCounter events already sent this attempt
+function freshAttempt() { return { first: blank(), answers: blank(), round: allIdx(), retry: false, cur: 0, sel: null, done: false, fired: {}, roundDone: {} }; }
+var S = freshAttempt();
+S.screen = "disclaimer";
+var KEY = "t4-weekly-" + CFG.id;
+function store(val) { try { window.localStorage.setItem(KEY, JSON.stringify(val)); } catch (e) {} }
+function loadSaved() { try { var v = window.localStorage.getItem(KEY); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+function save() { store({ first: S.first, answers: S.answers, round: S.round, retry: S.retry, cur: S.cur, done: S.done, fired: S.fired, roundDone: S.roundDone || {} }); }
+function validSaved(v) { return v && v.first && v.first.length === N && v.answers && v.answers.length === N && v.round && v.round.length && v.fired; }
+function fire(ev) { if (S.fired[ev]) return; S.fired[ev] = true; gc(CFG.id + "-" + ev); }
+
+function roundAnswered() { return S.round.filter(function (i) { return isCheckedInRound(i); }).length; }
+function isCheckedInRound(i) { return S.retry ? !!(S.roundDone && S.roundDone[i]) : S.first[i] !== null; }
+function shownAnswer(i) { return S.retry && S.round.indexOf(i) >= 0 && !(S.roundDone && S.roundDone[i]) ? null : S.answers[i]; }
+
+function score() {
+  var R = { right: 0, now: 0, byLec: {}, order: [] };
+  QS.forEach(function (q, i) {
+    var ok = S.first[i] === q.correct;
+    if (ok) R.right++;
+    if (S.answers[i] === q.correct) R.now++;
+    if (!R.byLec[q.lec]) { R.byLec[q.lec] = { right: 0, n: 0 }; R.order.push(q.lec); }
+    R.byLec[q.lec].n++; if (ok) R.byLec[q.lec].right++;
+  });
+  R.pct = pctOf(R.right, N);
+  R.review = R.order.filter(function (l) { return R.byLec[l].right < R.byLec[l].n; });
+  return R;
+}
+function stillMissed() { var m = []; QS.forEach(function (q, i) { if (S.answers[i] !== q.correct) m.push(i); }); return m; }
+
+var app = document.getElementById("app");
+
+function disclaimerScreen() {
+  app.innerHTML = '<section class="sheet"><h2>Before you start</h2><div class="notice">' +
+    '<p>This practice set is a resource to help you pinpoint where to spend more time fixing knowledge gaps.</p>' +
+    '<p>The questions are AI generated and based on the lecture slides. Faculty are the experts. They likely shared more context in lecture that is not on the slides.</p>' +
+    '<p><b>Best practice:</b> review your class notes and talk with faculty about any topic you are unsure about.</p>' +
+    '<p>Think of this resource as a tool to help you decide how to spend your study time. Do not make this resource, or any AI resource, the only tool you use to prepare for your final exam.</p>' +
+    '<p><b>Your privacy:</b> your answers and scores are not collected, saved by us, or shared. They stay in this browser on your device. The site only counts visits anonymously, with no names or personal information.</p></div>' +
+    '<label class="agree"><input type="checkbox" id="agree"> I understand</label>' +
+    '<div class="navrow"><span></span><button class="primary" type="button" id="cont" disabled>Continue</button></div></section>';
+  var a = document.getElementById("agree"), c = document.getElementById("cont");
+  a.onchange = function () { c.disabled = !a.checked; };
+  c.onclick = function () {
+    if (!a.checked) return;
+    gc(CFG.id + "-disclaimer-ok");
+    var v = loadSaved();
+    if (validSaved(v) && (v.done || v.first.some(function (x) { return x !== null; }))) { S.screen = "resume"; S.saved = v; }
+    else beginAttempt();
+    render(); toTop();
+  };
+}
+
+function resumeScreen() {
+  var v = S.saved, n = v.first.filter(function (x) { return x !== null; }).length;
+  app.innerHTML = '<section class="sheet"><h2>' + esc(CFG.title) + '</h2>' +
+    '<p>' + (v.done ? "You finished this set on this device before." : "You have checked " + n + " of " + N + " questions in this set on this device.") + '</p>' +
+    '<div class="navrow"><button type="button" id="fresh">Start over</button><button class="primary" type="button" id="resume">' + (v.done ? "See your results" : "Resume where you left off") + '</button></div></section>';
+  document.getElementById("fresh").onclick = function () { beginAttempt(); render(); toTop(); };
+  document.getElementById("resume").onclick = function () {
+    S.first = v.first; S.answers = v.answers; S.round = v.round; S.retry = !!v.retry; S.cur = v.cur || 0; S.done = !!v.done; S.fired = v.fired; S.sel = null;
+    S.roundDone = {};
+    if (S.retry) S.round.forEach(function (i) { if (S.answers[i] !== null && v.roundDone && v.roundDone[i]) S.roundDone[i] = true; });
+    S.screen = S.done && !S.retry ? "results" : "quiz";
+    if (S.screen === "quiz") fire("start");
+    render(); toTop();
+  };
+}
+
+function beginAttempt() {
+  S = freshAttempt(); S.screen = "quiz";
+  fire("start"); save();
+}
+
+function gridHtml() {
+  var h = '<div class="grid">';
+  QS.forEach(function (q, i) {
+    var c = [], a = shownAnswer(i), out = S.retry && S.round.indexOf(i) < 0;
+    if (a !== null) c.push(a === q.correct ? "r-ok" : "r-bad");
+    if (out) c.push("skip");
+    if (S.screen === "quiz" && i === S.cur) c.push("cur");
+    var st = a === null ? "not answered" : (a === q.correct ? "correct" : "missed");
+    h += '<button type="button" class="' + c.join(" ") + '" data-go="' + i + '" aria-label="Question ' + (i + 1) + ', ' + st + '">' + (i + 1) + '</button>';
+  });
+  return h + '</div>';
+}
+function bindGrid() { Array.prototype.forEach.call(document.querySelectorAll("[data-go]"), function (b) { b.onclick = function () { S.cur = +b.getAttribute("data-go"); S.sel = null; S.screen = "quiz"; save(); render(); toTop(); }; }); }
+
+function nextUnanswered() { for (var k = 0; k < S.round.length; k++) { if (!isCheckedInRound(S.round[k])) return S.round[k]; } return -1; }
+
+function quizScreen() {
+  var i = S.cur, q = QS[i], a = shownAnswer(i), done = a !== null, inRound = S.round.indexOf(i) >= 0;
+  var cnt = roundAnswered(), tot = S.round.length;
+  var h = '<section class="sheet"><div class="qhead"><span class="qnum">Question ' + (i + 1) + ' of ' + N + '</span><span class="meta">' + (S.retry ? "Retry round: " : "") + cnt + ' of ' + tot + ' checked</span></div>' +
+    '<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="' + tot + '" aria-valuenow="' + cnt + '"><i style="width:' + pctOf(cnt, tot) + '%"></i></div>' +
+    '<p class="stem">' + esc(q.stem) + '</p>';
+  if (!done && !inRound) {
+    h += '<p class="meta">This question is not part of the retry round.</p>';
+  }
+  if (!done) {
+    q.options.forEach(function (o, j) { h += '<button type="button" class="opt' + (S.sel === j ? " sel" : "") + '" data-opt="' + j + '" aria-pressed="' + (S.sel === j) + '"' + (inRound ? "" : " disabled") + '><span class="let">' + LET[j] + '</span><span class="txt">' + esc(o) + '</span></button>'; });
+  } else {
+    q.options.forEach(function (o, j) {
+      var c = j === q.correct ? " correct" : (j === a ? " wrongpick" : "");
+      var tag = j === q.correct ? " (correct answer)" : (j === a ? " (your answer)" : "");
+      h += '<div class="opt' + c + '"><span class="let">' + LET[j] + '</span><span class="txt">' + esc(o) + '<b>' + tag + '</b></span></div>';
+    });
+    var ok = a === q.correct;
+    h += '<div class="callout' + (ok ? " ok" : "") + '" id="verdict"><b>' + (ok ? "Correct." : "Not quite. The answer is " + LET[q.correct] + ".") + '</b></div>' +
+      '<p><span class="meta">Lecture:</span> <span class="pill" id="lec">' + esc(q.lec) + '</span></p>' +
+      '<div class="why"><b>Why ' + LET[q.correct] + '. ' + esc(q.options[q.correct]) + ' is correct:</b> ' + esc(q.why) + '</div>';
+    if (!ok) h += '<div class="pick"><b>Why your answer, ' + LET[a] + '. ' + esc(q.options[a]) + ', misses:</b> ' + esc(q.wrong[a]) + '</div>';
+    h += '<details class="others" id="others"><summary>Why the other options miss</summary>';
+    q.options.forEach(function (o, j) { if (j !== q.correct) h += '<p><b>' + LET[j] + '. ' + esc(o) + ':</b> ' + esc(q.wrong[j]) + '</p>'; });
+    h += '</details>';
+  }
+  var nu = nextUnanswered(), pos = S.round.indexOf(i);
+  h += '<div class="navrow"><span></span>';
+  if (!done && inRound) h += '<button type="button" class="primary" id="check"' + (S.sel === null ? " disabled" : "") + '>Check answer</button>';
+  else if (nu < 0) h += '<button type="button" class="teal" id="finish">See results</button>';
+  else h += '<button type="button" class="primary" id="next">Next question</button>';
+  h += '</div></section>' +
+    '<section class="sheet"><h3 style="margin-top:0">Question navigator</h3>' + gridHtml() +
+    '<div class="legend">Green = correct, red = missed. Select a number to go to that question.</div></section>';
+  app.innerHTML = h;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-opt]"), function (b) { b.onclick = function () { S.sel = +b.getAttribute("data-opt"); render(); }; });
+  var ck = document.getElementById("check");
+  if (ck) ck.onclick = function () {
+    if (S.sel === null) return;
+    S.answers[i] = S.sel;
+    if (!S.retry) S.first[i] = S.sel; else S.roundDone[i] = true;
+    S.sel = null; save(); render();
+  };
+  var nx = document.getElementById("next");
+  if (nx) nx.onclick = function () {
+    var target = -1;
+    for (var k = pos + 1; k < S.round.length; k++) { if (!isCheckedInRound(S.round[k])) { target = S.round[k]; break; } }
+    if (target < 0) target = nu;
+    S.cur = target; S.sel = null; save(); render(); toTop();
+  };
+  var fn = document.getElementById("finish");
+  if (fn) fn.onclick = finish;
+  bindGrid();
+}
+
+function finish() {
+  S.done = true; S.screen = "results"; S.sel = null;
+  if (!S.fired.complete) { var R = score(); fire("complete"); fire("score-" + band(R.pct)); }
+  if (S.retry) S.lastRetry = { right: S.round.filter(function (i) { return S.answers[i] === QS[i].correct; }).length, n: S.round.length };
+  S.retry = false; S.round = allIdx(); S.roundDone = {};
+  save(); render(); toTop();
+}
+
+function resultsScreen() {
+  var R = score(), miss = stillMissed();
+  var h = '<section class="sheet"><h2>Your results</h2><div class="big" id="score">' + R.right + ' of ' + N + ' (' + R.pct + '%)</div>' +
+    '<p class="meta">First try on each question.' + (R.now !== R.right ? ' After retrying missed questions: ' + R.now + ' of ' + N + '.' : '') + '</p>';
+  if (S.lastRetry) h += '<p class="meta">Last retry round: ' + S.lastRetry.right + ' of ' + S.lastRetry.n + ' correct.</p>';
+  if (R.review.length) {
+    h += '<div class="callout" id="review"><b>Review these lectures</b><ul>';
+    R.review.forEach(function (l) { h += '<li>' + esc(l) + ' (' + R.byLec[l].right + ' of ' + R.byLec[l].n + ')</li>'; });
+    h += '</ul></div>';
+  } else h += '<div class="callout ok" id="review"><b>No misses in this set.</b> Try the other set for this week to keep testing yourself.</div>';
+  h += '<h3>Score by lecture</h3><table id="bylec"><tr><th class="c1">Lecture</th><th class="num c2">Score</th></tr>';
+  R.order.forEach(function (l) { var r = R.byLec[l]; h += '<tr class="' + (r.right < r.n ? "low" : "") + '"><td>' + esc(l) + '</td><td class="num">' + r.right + ' / ' + r.n + '</td></tr>'; });
+  h += '</table>' +
+    '<h3>What to do next</h3><ol class="steps"><li><b>Go back to the lectures listed above.</b> Check those topics against your class notes and bring questions to faculty.</li>' +
+    '<li><b>Retry your misses.</b> Read the last line of the question first, then read the case looking for the clues it asks about.</li>' +
+    '<li><b>Try the other set.</b> It covers the same week with new questions.</li></ol>' +
+    '<div class="navrow"><button type="button" id="again">Start over</button>' + (miss.length ? '<button type="button" class="primary" id="retry">Retry missed questions only (' + miss.length + ')</button>' : '<span></span>') + '</div>' +
+    '<div class="links"><a href="' + CFG.other + '">' + esc(CFG.otherLabel) + '</a><a href="index.html">All weekly sets</a></div></section>' +
+    '<section class="sheet"><h3 style="margin-top:0">Review any question</h3>' + gridHtml() + '<div class="legend">Green = correct, red = missed. Select a number to see the question and explanation.</div></section>';
+  app.innerHTML = h;
+  var rt = document.getElementById("retry");
+  if (rt) rt.onclick = function () {
+    S.round = stillMissed(); S.retry = true; S.roundDone = {}; S.done = false; S.cur = S.round[0]; S.sel = null; S.screen = "quiz"; S.lastRetry = null;
+    save(); render(); toTop();
+  };
+  document.getElementById("again").onclick = function () { beginAttempt(); render(); toTop(); };
+  bindGrid();
+}
+
+function render() {
+  if (S.screen === "disclaimer") disclaimerScreen();
+  else if (S.screen === "resume") resumeScreen();
+  else if (S.screen === "quiz") quizScreen();
+  else resultsScreen();
+}
+render();
+</script>
+<script data-goatcounter="https://learningwithdra.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
